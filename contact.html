@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contatti · Peter Food Wine & Bar — Sondrio</title>
+  <meta name="description" content="Come raggiungerci, telefono, email, orari di apertura. Peter Food Wine & Bar, Via Stelvio 51, 23100 Sondrio. Stazione Sondrio a 8 min a piedi." />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ============ PAGINA CONTATTI ============ */
+
+    /* canali di contatto — griglia di card */
+    .ct-channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 880px) { .ct-channels { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .ct-channels { grid-template-columns: 1fr; } }
+    .ct-channel {
+      position: relative;
+      display: flex; flex-direction: column; gap: 12px;
+      padding: 28px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .3s var(--ease), transform .3s var(--ease), background .3s var(--ease);
+      overflow: hidden;
+    }
+    .ct-channel::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+      opacity: 0; transition: opacity .3s var(--ease);
+    }
+    .ct-channel:hover { border-color: var(--border-gold); transform: translateY(-4px); background: var(--bg-3); }
+    .ct-channel:hover::before { opacity: .8; }
+    .ct-channel .ico {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--bg-4); display: grid; place-items: center;
+    }
+    .ct-channel .ico svg { width: 22px; height: 22px; stroke: var(--accent-2); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .ct-channel .ct-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); }
+    .ct-channel .ct-value { font-size: 19px; font-weight: 300; color: var(--fg); letter-spacing: 0; line-height: 1.3; }
+    .ct-channel .ct-note { font-size: 13px; color: var(--fg-muted); line-height: 1.55; margin-top: auto; }
+    .ct-channel.is-wa::before { background: linear-gradient(90deg, #1faf54 0%, var(--accent-2) 100%); }
+    .ct-channel .ct-arrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); margin-top: 4px; transition: gap .3s var(--ease); }
+    .ct-channel:hover .ct-arrow { gap: 14px; }
+    .ct-channel .ct-arrow svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
+    /* social pills */
+    .ct-socials { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ct-social {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--border-strong); border-radius: 100px;
+      font-size: 14px; color: var(--fg);
+      transition: all .3s var(--ease);
+    }
+    .ct-social svg { width: 17px; height: 17px; fill: currentColor; }
+    .ct-social:hover { border-color: var(--border-gold); background: rgba(203,162,79,0.06); color: var(--accent-2); }
+
+    /* orari — tabella pulita */
+    .ct-hours { display: grid; gap: 0; }
+    .ct-hours .row {
+      display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+      padding: 15px 0;
+      border-top: 1px solid var(--border);
+      transition: background .25s var(--ease), padding .25s var(--ease);
+    }
+    .ct-hours .row:last-child { border-bottom: 1px solid var(--border); }
+    .ct-hours .row:hover { background: var(--bg-3); padding-left: 14px; padding-right: 14px; }
+    .ct-hours .row.is-today {
+      background: linear-gradient(90deg, rgba(203,162,79,0.10), transparent);
+      border-color: var(--border-gold);
+    }
+    .ct-hours .row.is-closed .time { color: var(--fg-dim); }
+    .ct-hours .day { font-size: 15px; color: var(--fg-muted); display: flex; align-items: center; gap: 12px; }
+    .ct-hours .day .tag-today {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--bg); background: var(--accent-2); padding: 3px 8px; border-radius: 100px;
+    }
+    .ct-hours .time { font-family: var(--font-mono); font-size: 14px; color: var(--fg); font-weight: 500; white-space: nowrap; }
+    .ct-status {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--fg-muted); margin-bottom: 22px;
+      padding: 9px 16px; border: 1px solid var(--border-strong); border-radius: 100px;
+    }
+    .ct-status .blip { width: 8px; height: 8px; border-radius: 50%; background: #1faf54; box-shadow: 0 0 0 4px rgba(31,175,84,0.18); }
+    .ct-status.is-shut .blip { background: var(--accent); box-shadow: 0 0 0 4px rgba(160,25,22,0.20); }
+    .ct-status strong { color: var(--fg); font-weight: 600; }
+
+    /* layout orari + indirizzo affiancati */
+    .ct-info-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+    @media (max-width: 880px) { .ct-info-split { grid-template-columns: 1fr; gap: 44px; } }
+    .ct-addr-card {
+      padding: 28px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .ct-addr-card .addr { font-size: 21px; font-weight: 300; line-height: 1.4; color: var(--fg); }
+    .ct-addr-card .addr .sub { display: block; color: var(--fg-muted); font-size: 15px; margin-top: 6px; }
+    .ct-addr-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    /* come arrivare */
+    .ct-arrive { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 980px) { .ct-arrive { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .ct-arrive { grid-template-columns: 1fr; } }
+    .ct-way {
+      padding: 26px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: border-color .3s var(--ease), background .3s var(--ease);
+    }
+    .ct-way:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .ct-way .ico { width: 42px; height: 42px; border-radius: 11px; background: var(--bg-4); display: grid; place-items: center; }
+    .ct-way .ico svg { width: 21px; height: 21px; stroke: var(--accent-2); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .ct-way h4 { font-size: 16px; font-weight: 500; display: flex; align-items: baseline; gap: 10px; }
+    .ct-way h4 .badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--accent-2); }
+    .ct-way p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.65; }
+
+    /* mappa + form affiancati */
+    .ct-map-form { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 56px); align-items: stretch; }
+    @media (max-width: 980px) { .ct-map-form { grid-template-columns: 1fr; } }
+    .ct-map-frame {
+      position: relative; overflow: hidden;
+      min-height: 420px; height: 100%;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .ct-map-frame iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.4) contrast(1.05) brightness(0.85); }
+    .ct-map-frame .pin {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%);
+      width: 14px; height: 14px; border-radius: 50%; background: var(--accent); pointer-events: none;
+      box-shadow: 0 0 0 6px rgba(160,25,22,0.32), 0 0 0 16px rgba(160,25,22,0.14);
+      animation: pulse 2s var(--ease) infinite;
+    }
+    .ct-map-frame .map-cap {
+      position: absolute; left: 16px; bottom: 16px; right: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px;
+      background: rgba(12,7,7,0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      pointer-events: none;
+    }
+    .ct-map-frame .map-cap span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
+    .ct-map-frame .map-cap a { pointer-events: auto; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); display: inline-flex; align-items: center; gap: 6px; }
+    .ct-map-frame .map-cap a svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+
+    .ct-form-card {
+      padding: clamp(28px, 4vw, 44px);
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; flex-direction: column;
+    }
+    .ct-form-card .ct-subjects { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ct-form-card .form-row { margin-bottom: 18px; }
+    .ct-fineprint { font-size: 12px; color: var(--fg-dim); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html" class="active">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO con foto reale della facciata -->
+<header class="hero" style="min-height: 80svh;">
+  <div class="hero-photo-bg" aria-hidden="true">
+    <img src="assets/img/hero image.png" alt="La facciata serale di Peter Food Wine &amp; Bar sull'angolo di Via Stelvio 51, Sondrio" />
+  </div>
+  <div class="hero-inner">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Contatti</span></div>
+      <span class="eyebrow"><span class="dot"></span>CONTATTI · VIA STELVIO 51, SONDRIO</span>
+    </div>
+    <h1 class="display reveal in">Passa a <em>trovarci</em>.<br/>Ti aspettiamo.</h1>
+    <p class="lede reveal in" style="max-width: 56ch;">
+      Sull'angolo di Via Stelvio, a otto minuti dalla stazione di Sondrio. Vetrina, dehors e parcheggio davanti alla porta. Qui trovi telefono, WhatsApp, indirizzo, orari e la mappa per raggiungerci — e un messaggio diretto a Peter.
+    </p>
+    <div class="hero-actions reveal in" style="margin-top: 28px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="tel:+393394478342" class="btn btn-primary">Chiama · 339 447 8342<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="https://wa.me/393394478342?text=Ciao%20Peter%2C%20vorrei%20un%27informazione" target="_blank" rel="noopener" class="btn btn-ghost">Scrivici su WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Via Stelvio 51 · Sondrio</span><span class="sep">·</span>
+    <span>Stazione a 8 min a piedi</span><span class="sep">·</span>
+    <span>Parcheggio davanti</span><span class="sep">·</span>
+    <span>339 447 8342</span><span class="sep">·</span>
+    <span>@peterfoodwinebar</span><span class="sep">·</span>
+    <span>Via Stelvio 51 · Sondrio</span><span class="sep">·</span>
+    <span>Stazione a 8 min a piedi</span><span class="sep">·</span>
+    <span>Parcheggio davanti</span><span class="sep">·</span>
+    <span>339 447 8342</span><span class="sep">·</span>
+    <span>@peterfoodwinebar</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- CANALI DI CONTATTO -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>PARLIAMO · 01</span>
+        <h2 class="h2" style="margin-top: 20px;">Il modo più veloce<br/>per raggiungerci.</h2>
+      </div>
+      <p class="lede">Telefono, WhatsApp o email — risponde Peter o chi è al bancone. Per prenotare un tavolo trovi il modulo dedicato in fondo alla pagina.</p>
+    </div>
+
+    <div class="ct-channels reveal">
+      <a href="tel:+393394478342" class="ct-channel">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="ct-label">Telefono</div>
+        <div class="ct-value">+39 339 447 8342</div>
+        <div class="ct-note">Per prenotazioni, ordini e informazioni. Negli orari di apertura.</div>
+        <span class="ct-arrow">Chiama ora<svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="https://wa.me/393394478342?text=Ciao%20Peter%2C%20vorrei%20un%27informazione" target="_blank" rel="noopener" class="ct-channel is-wa">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div class="ct-label">WhatsApp</div>
+        <div class="ct-value">Scrivici un messaggio</div>
+        <div class="ct-note">Il modo più comodo: una domanda al volo, una foto, una richiesta. Rispondiamo in giornata.</div>
+        <span class="ct-arrow">Apri la chat<svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="mailto:pietrosilvestri@gmail.com" class="ct-channel">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+        <div class="ct-label">Email</div>
+        <div class="ct-value">pietrosilvestri@gmail.com</div>
+        <div class="ct-note">Per eventi privati, aziende, stampa e collaborazioni. Risposta entro 24 ore.</div>
+        <span class="ct-arrow">Scrivi una mail<svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+
+    <div class="ct-socials reveal" style="margin-top: 28px;">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener" class="ct-social">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.42.37 1.06.42 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.17-1.06.37-2.23.42-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.42-.37-1.06-.42-2.23C2.2 15.58 2.2 15.2 2.2 12s0-3.58.07-4.85c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.17 1.06-.37 2.23-.42C8.42 2.2 8.8 2.2 12 2.2zm0 1.95c-3.15 0-3.5.01-4.74.07-.9.04-1.38.19-1.7.32-.43.16-.74.36-1.06.68-.32.32-.52.63-.68 1.06-.13.32-.28.8-.32 1.7-.06 1.24-.07 1.59-.07 4.74s.01 3.5.07 4.74c.04.9.19 1.38.32 1.7.16.43.36.74.68 1.06.32.32.63.52 1.06.68.32.13.8.28 1.7.32 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c.9-.04 1.38-.19 1.7-.32.43-.16.74-.36 1.06-.68.32-.32.52-.63.68-1.06.13-.32.28-.8.32-1.7.06-1.24.07-1.59.07-4.74s-.01-3.5-.07-4.74c-.04-.9-.19-1.38-.32-1.7a2.85 2.85 0 0 0-.68-1.06 2.85 2.85 0 0 0-1.06-.68c-.32-.13-.8-.28-1.7-.32-1.24-.06-1.59-.07-4.74-.07zm0 3.32a4.53 4.53 0 1 1 0 9.06 4.53 4.53 0 0 1 0-9.06zm0 1.95a2.58 2.58 0 1 0 0 5.16 2.58 2.58 0 0 0 0-5.16zm5.77-2.17a1.06 1.06 0 1 1-2.12 0 1.06 1.06 0 0 1 2.12 0z"/></svg>
+        @peterfoodwinebar
+      </a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener" class="ct-social">
+        <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+        Vineria Peter
+      </a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener" class="ct-social">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 14 2.5-5L13 14" fill="none" stroke="#0a0606" stroke-width="1.6"/></svg>
+        Tripadvisor · 4,4 ★
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ORARI + INDIRIZZO -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>QUANDO E DOVE · 02</span>
+        <h2 class="h2" style="margin-top: 20px;">Orari e indirizzo.</h2>
+      </div>
+      <p class="lede">Aperti dal mattino presto fino a sera, sette giorni su sette tranne il mercoledì. Il sabato si fa tardi.</p>
+    </div>
+
+    <div class="ct-info-split reveal">
+      <!-- ORARI -->
+      <div>
+        <div id="ct-status" class="ct-status"><span class="blip"></span><span>Verifica gli orari qui sotto</span></div>
+        <div class="ct-hours" id="ct-hours">
+          <div class="row" data-day="1"><span class="day">Lunedì</span><span class="time">07:00 — 21:00</span></div>
+          <div class="row" data-day="2"><span class="day">Martedì</span><span class="time">07:00 — 21:00</span></div>
+          <div class="row is-closed" data-day="3"><span class="day">Mercoledì</span><span class="time">Chiuso · riposo</span></div>
+          <div class="row" data-day="4"><span class="day">Giovedì</span><span class="time">07:00 — 21:00</span></div>
+          <div class="row" data-day="5"><span class="day">Venerdì</span><span class="time">07:00 — 21:00</span></div>
+          <div class="row" data-day="6"><span class="day">Sabato</span><span class="time">07:00 — 23:00</span></div>
+          <div class="row" data-day="0"><span class="day">Domenica</span><span class="time">07:00 — 21:00</span></div>
+        </div>
+        <p style="font-size: 13px; color: var(--fg-muted); margin-top: 18px; line-height: 1.6;">
+          Colazione, pranzo, aperitivo e cena: si entra a ogni ora. Per la cucina serale e i tavoli del sabato ti consigliamo di <a href="reservations.html" style="color: var(--accent-2);">prenotare in anticipo</a>.
+        </p>
+      </div>
+
+      <!-- INDIRIZZO -->
+      <div class="ct-addr-card">
+        <span class="eyebrow"><span class="dot"></span>INDIRIZZO</span>
+        <p class="addr" style="margin-top: 16px;">
+          Via Stelvio, 51
+          <span class="sub">23100 Sondrio (SO)<br/>Lombardia · Italia</span>
+        </p>
+        <div class="ct-addr-actions">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Peter+Food+Wine+Bar+Via+Stelvio+51+23100+Sondrio" target="_blank" rel="noopener" class="btn btn-primary">Apri in Google Maps<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="tel:+393394478342" class="btn btn-ghost">Chiama il locale</a>
+        </div>
+        <div style="margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--border); display: grid; gap: 18px;">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px;">Eventi privati &amp; aziende</div>
+            <a href="mailto:pietrosilvestri@gmail.com" style="font-size: 16px; color: var(--fg); font-weight: 300;">pietrosilvestri@gmail.com</a>
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px;">Seguici</div>
+            <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener" style="font-size: 16px; color: var(--fg); font-weight: 300;">@peterfoodwinebar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME ARRIVARE -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME ARRIVARE · 03</span>
+        <h2 class="h2" style="margin-top: 20px;">Più vicini<br/>di quanto pensi.</h2>
+      </div>
+      <p class="lede">In pieno centro a Sondrio, sull'asse di Via Stelvio. A piedi dalla stazione, comodo in auto, con parcheggio davanti alla porta.</p>
+    </div>
+
+    <div class="ct-arrive reveal">
+      <div class="ct-way">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 21l1.5-3M16 21l-1.5-3M8.5 7h7"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg></div>
+        <h4>Treno <span class="badge">8 MIN</span></h4>
+        <p>Dalla Stazione di Sondrio sono otto minuti a piedi: sali lungo Via Cesare Battisti e prendi a destra in Via Stelvio. Comodo da Milano, Lecco e Tirano.</p>
+      </div>
+      <div class="ct-way">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 17h14M6 17l-1.5-5.5A2 2 0 0 1 6.4 9h11.2a2 2 0 0 1 1.9 2.5L18 17M7 9l1-3.5A2 2 0 0 1 10 4h4a2 2 0 0 1 2 1.5L17 9"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div>
+        <h4>Auto <span class="badge">SS38</span></h4>
+        <p>Dalla Statale 38 dello Stelvio esci a Sondrio centro e segui Via Stelvio: siamo sull'angolo, ben visibili dalla strada. A pochi minuti dalla tangenziale.</p>
+      </div>
+      <div class="ct-way">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11a8 8 0 1 0-16 0c0 6.5 8 11 8 11z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+        <h4>Parcheggio <span class="badge">GRATIS</span></h4>
+        <p>Posti liberi davanti al locale e, a 250 metri, il piazzale di Via Bertacchi: ampio, gratuito e quasi sempre disponibile anche di sera.</p>
+      </div>
+      <div class="ct-way">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 4a2 2 0 1 0 0-.01M11 8l3 2 1 4M9 21l2-6-3-3-2 4M14 13l1 8"/></svg></div>
+        <h4>A piedi <span class="badge">CENTRO</span></h4>
+        <p>Dal centro storico e da Piazza Garibaldi si arriva in una passeggiata. Ingresso a raso e accessibile; due gradini per la cantina interna.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPPA + FORM -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>SCRIVICI · 04</span>
+        <h2 class="h2" style="margin-top: 20px;">Una domanda?<br/>Te la togliamo subito.</h2>
+      </div>
+      <p class="lede">Non è una prenotazione, solo un messaggio: una curiosità su un vino, un'informazione, un saluto. Ti rispondiamo via email il prima possibile.</p>
+    </div>
+
+    <div class="ct-map-form reveal">
+      <!-- MAPPA -->
+      <div class="ct-map-frame">
+        <iframe
+          title="Mappa · Peter Food Wine & Bar, Via Stelvio 51 Sondrio"
+          src="https://www.google.com/maps?q=Peter%20Food%20Wine%20Bar%2C%20Via%20Stelvio%2051%2C%2023100%20Sondrio&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="pin"></div>
+        <div class="map-cap">
+          <span>Via Stelvio 51 · Sondrio</span>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Peter+Food+Wine+Bar+Via+Stelvio+51+23100+Sondrio" target="_blank" rel="noopener">Indicazioni<svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="ct-form-card">
+        <span class="eyebrow"><span class="dot"></span>MESSAGGIO RAPIDO</span>
+        <h3 class="h3" style="margin: 14px 0 22px; font-size: 24px;">Scrivi a Peter</h3>
+        <form>
+          <div class="form-row"><div class="field"><label for="cname">Il tuo nome</label><input id="cname" name="nome" type="text" required placeholder="Samuele" /></div><div class="field"><label for="cemail">Email</label><input id="cemail" name="email" type="email" required placeholder="tua@email.it" /></div></div>
+          <div class="form-row single"><div class="field"><label for="csubject">Oggetto</label><div class="chip-group ct-subjects" id="ct-subjects">
+            <span class="chip selected" data-value="Informazioni">Informazioni</span>
+            <span class="chip" data-value="Un vino in particolare">Un vino</span>
+            <span class="chip" data-value="Eventi privati">Eventi privati</span>
+            <span class="chip" data-value="Aziende & B2B">Aziende</span>
+            <span class="chip" data-value="Altro">Altro</span>
+          </div><input id="csubject" name="oggetto" type="hidden" value="Informazioni" /></div></div>
+          <div class="form-row single"><div class="field"><label for="cmsg">Messaggio</label><textarea id="cmsg" name="messaggio" required placeholder="Una domanda, un feedback, un saluto…"></textarea></div></div>
+          <div class="form-submit"><button type="submit" class="btn btn-primary">Invia messaggio<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button><small class="ct-fineprint">Per prenotare un tavolo usa il <a href="reservations.html" style="color: var(--accent-2);">modulo prenotazioni</a>. Niente spam: i tuoi dati restano tra noi.</small></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL FOOTER -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>SEGUICI</span>
+        <h2 class="h2" style="margin-top: 20px;">Dove ci trovi,<br/>tra un servizio e l'altro.</h2>
+      </div>
+      <p class="lede">Su Instagram pubblichiamo un piatto al giorno e i vini appena arrivati. Il modo più vicino al nostro bancone, senza prenotarlo.</p>
+    </div>
+
+    <div class="signature-grid reveal">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener" class="signature-card"><img src="assets/img/ape.webp" alt="Tagliere di salumi e formaggi di Peter Food Wine &amp; Bar" loading="lazy" /><div class="info"><div class="num">@PETERFOODWINEBAR</div><div><div class="name">Il tagliere di oggi</div><span class="price">Instagram · seguici</span></div></div></a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener" class="signature-card"><img src="assets/img/bo.webp" alt="Due cocktail serviti al tavolo durante l'aperitivo da Peter Food Wine &amp; Bar" loading="lazy" /><div class="info"><div class="num">FACEBOOK · VINERIA PETER</div><div><div class="name">5,0 ★ · 34 recensioni</div><span class="price">@vineriaPeterr</span></div></div></a>
+      <a href="https://www.sluurpy.it/sondrio/ristorante/53311/peter-food-wine-bar" target="_blank" rel="noopener" class="signature-card"><img src="assets/img/vini.webp" alt="Scaffale con bottiglie selezionate nella cantina di Peter Food Wine &amp; Bar" loading="lazy" /><div class="info"><div class="num">SLUURPY</div><div><div class="name">4 / 5 · 1.700 voti</div><span class="price">Sluurpy</span></div></div></a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener" class="signature-card"><img src="assets/img/caffe.webp" alt="Caffe e dolce al tavolo dentro Peter Food Wine &amp; Bar" loading="lazy" /><div class="info"><div class="num">GOOGLE</div><div><div class="name">4,4 ★ · 528 recensioni</div><span class="price">Google Maps</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>SIEDITI AL BANCONE</span>
+  <h2 class="h1">Ti chiediamo<br/>solo <em>una sera</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Aperti tutti i giorni tranne il mercoledì. Le sere del sabato sono spesso piene — prenota in anticipo.</p>
+  <div class="actions">
+    <a href="reservations.html" class="btn btn-primary">Prenota un tavolo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="omakase.html" class="btn btn-ghost">Vai alla carta vini</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /><p>Enoteca, cucina e aperitivo. Via Stelvio 51, 23100 Sondrio (SO).</p></div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>Trovaci</h5><ul><li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li><li><a href="tel:+393394478342">+39 339 447 8342</a></li><li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li></ul></div>
+    <div class="footer-col"><h5>Orari</h5><ul><li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li><li><p>Sabato<br/>07:00 → 23:00</p></li><li><p>Mercoledì<br/>Riposo</p></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine & Bar · Sondrio</span>
+    <div class="socials"><a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a></div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script>
+  // Contatti — stato apertura live + evidenzia oggi negli orari + sync oggetto form
+  (function () {
+    var ranges = { 1:[7,21], 2:[7,21], 3:null, 4:[7,21], 5:[7,21], 6:[7,23], 0:[7,21] };
+    var names = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+    var now = new Date();
+    var d = now.getDay();
+    var h = now.getHours() + now.getMinutes() / 60;
+
+    // evidenzia la riga di oggi
+    var rows = document.querySelectorAll('#ct-hours .row');
+    rows.forEach(function (r) {
+      if (parseInt(r.getAttribute('data-day'), 10) === d) {
+        r.classList.add('is-today');
+        var day = r.querySelector('.day');
+        if (day && !day.querySelector('.tag-today')) {
+          var t = document.createElement('span');
+          t.className = 'tag-today';
+          t.textContent = 'oggi';
+          day.appendChild(t);
+        }
+      }
+    });
+
+    // badge stato
+    var badge = document.getElementById('ct-status');
+    if (badge) {
+      var span = badge.querySelector('span:last-child');
+      var today = ranges[d];
+      var open = today && h >= today[0] && h < today[1];
+      if (open) {
+        badge.classList.remove('is-shut');
+        span.innerHTML = '<strong>Aperto ora</strong> · oggi fino alle ' + today[1] + ':00';
+      } else {
+        badge.classList.add('is-shut');
+        // trova il prossimo giorno aperto
+        var nd = d, steps = 0, next = null;
+        while (steps < 7) {
+          nd = (nd + 1) % 7; steps++;
+          if (ranges[nd]) { next = nd; break; }
+        }
+        var label = 'Chiuso ora';
+        if (today && h < today[0]) {
+          label = '<strong>Chiuso ora</strong> · oggi apre alle ' + today[0] + ':00';
+        } else if (next !== null) {
+          label = '<strong>Chiuso ora</strong> · riapre ' + names[next] + ' alle ' + ranges[next][0] + ':00';
+        }
+        span.innerHTML = label;
+      }
+    }
+
+    // chip oggetto -> campo nascosto (lo stile .selected lo gestisce main.js)
+    var hidden = document.getElementById('csubject');
+    var group = document.getElementById('ct-subjects');
+    if (hidden && group) {
+      group.querySelectorAll('.chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          hidden.value = chip.getAttribute('data-value') || chip.textContent.trim();
+        });
+      });
+    }
+  })();
+</script>
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

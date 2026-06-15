@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confronta i vini · Peter Food Wine & Bar — comparatore enoteca Sondrio</title>
+  <meta name="description" content="Metti a confronto fino a 3 vini della cantina di Peter: regione, vitigno, annata, gradazione, prezzo, note di degustazione e abbinamenti, fianco a fianco. Scegli il tuo e aggiungilo al carrello." />
+  <meta name="keywords" content="confronta vini, comparatore vino, Valtellina, Sassella, Sforzato, enoteca online Sondrio, Peter Food Wine" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Confronta i vini · Enoteca Peter" />
+  <meta property="og:description" content="Il comparatore di Peter: metti a confronto fino a 3 vini fianco a fianco e scegli il tuo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ===== CONFRONTA — comparatore vini ===== */
+    .cmp-hero { position: relative; padding: clamp(120px, 16vw, 200px) 0 clamp(36px, 5vw, 60px); overflow: hidden; }
+    .cmp-hero .hero-glow { position: absolute; inset: 0; background: radial-gradient(60% 80% at 70% 0%, rgba(160,25,22,0.20), transparent 70%); pointer-events: none; }
+    .cmp-pickers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+    .cmp-picker { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; position: relative; transition: border-color .3s var(--ease); }
+    .cmp-picker:hover { border-color: var(--border-gold); }
+    .cmp-picker .pk-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent-2); letter-spacing: 2px; text-transform: uppercase; }
+    .cmp-picker label { display: block; font-size: 12px; color: var(--fg-dim); margin: 10px 0 6px; letter-spacing: .04em; text-transform: uppercase; }
+    .cmp-picker select { width: 100%; background: var(--bg-3); color: var(--fg); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 12px 14px; font-family: var(--font-sans); font-size: 14px; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cba24f' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; }
+    .cmp-picker select:focus { outline: none; border-color: var(--accent-2); }
+    .cmp-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
+    .cmp-bar .btn-mini { font-family: var(--font-mono); font-size: 12px; letter-spacing: .05em; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--fg-muted); cursor: pointer; transition: all .3s var(--ease); }
+    .cmp-bar .btn-mini:hover { border-color: var(--border-gold); color: var(--fg); }
+
+    /* table */
+    .cmp-table-wrap { overflow-x: auto; margin-top: clamp(28px, 4vw, 44px); border: 1px solid var(--border); border-radius: 8px; background: var(--bg-2); }
+    table.cmp-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    table.cmp-table th, table.cmp-table td { text-align: left; padding: 18px 20px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.cmp-table thead th { position: sticky; top: 0; background: var(--bg-3); z-index: 2; }
+    table.cmp-table tbody tr:last-child td { border-bottom: none; }
+    .cmp-row-key { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--fg-dim); white-space: nowrap; width: 168px; background: rgba(255,255,255,0.012); }
+    .cmp-col-head { min-width: 220px; }
+    .cmp-bottle { width: 46px; height: 132px; display: block; margin-bottom: 12px; }
+    .cmp-ch-prod { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-2); }
+    .cmp-ch-name { font-size: 20px; font-weight: 400; letter-spacing: 0; margin: 4px 0 2px; line-height: 1.15; }
+    .cmp-ch-name a { transition: color .3s var(--ease); }
+    .cmp-ch-name a:hover { color: var(--accent-2); }
+    .cmp-ch-sub { font-size: 12.5px; color: var(--fg-dim); }
+    .cmp-badge { display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border-gold); color: var(--accent-2); margin-top: 10px; }
+    .cmp-badge.peter { border-color: var(--accent); color: #e88; }
+    .cmp-price { font-size: 26px; font-weight: 300; letter-spacing: 0; }
+    .cmp-price .cur { color: var(--accent-2); font-size: .6em; vertical-align: super; margin-right: 2px; }
+    .cmp-price-sub { font-size: 11.5px; color: var(--fg-dim); margin-top: 2px; }
+    .cmp-tn { font-size: 13px; color: var(--fg-muted); line-height: 1.5; }
+    .cmp-tn b { color: var(--fg); font-weight: 500; }
+    .cmp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cmp-tag { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: var(--bg-4); color: var(--fg-muted); border: 1px solid var(--border); }
+    .cmp-best { color: var(--accent-2); font-weight: 500; }
+    .cmp-empty { color: var(--fg-dim); font-style: italic; }
+    .cmp-add { width: 100%; }
+    .cmp-add .btn { width: 100%; justify-content: center; }
+    .cmp-note { margin-top: 20px; font-size: 13px; color: var(--fg-dim); }
+    .cmp-note a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 720px) {
+      .cmp-pickers { grid-template-columns: 1fr; }
+    }
+
+    /* ===== x100 polish — additive, non rompe nulla ===== */
+    /* hero: texture cantina + alone caldo, sopra il .hero-glow esistente */
+    .cmp-hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(90% 70% at 12% 110%, rgba(203,162,79,0.10) 0%, transparent 60%),
+        repeating-linear-gradient(90deg, rgba(245,235,208,0.022) 0 1px, transparent 1px 52px),
+        linear-gradient(180deg, #160c0c 0%, var(--bg) 72%);
+    }
+    .cmp-hero .wrap { position: relative; z-index: 1; }
+    .cmp-hero .h1 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    /* striscia metriche sotto il lede */
+    .cmp-stats { display: flex; flex-wrap: wrap; gap: 0; margin-top: 30px; border-top: 1px solid var(--border); }
+    .cmp-stat { padding: 18px 30px 4px 0; margin-right: 30px; }
+    .cmp-stat .v { font-size: clamp(26px, 3vw, 34px); font-weight: 200; letter-spacing: 0; color: var(--fg); line-height: 1; }
+    .cmp-stat .v .u { font-family: var(--font-mono); font-size: 13px; color: var(--accent-2); margin-left: 5px; }
+    .cmp-stat .l { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-top: 10px; }
+
+    /* picker: numero come pastiglia oro, micro-lift, indicatore "pronto" */
+    .cmp-picker { overflow: hidden; }
+    .cmp-picker::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      transform: scaleY(0); transform-origin: top; transition: transform .45s var(--ease);
+    }
+    .cmp-picker:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,0.34); }
+    .cmp-picker:hover::before, .cmp-picker:focus-within::before { transform: scaleY(1); }
+    .cmp-picker { transition: border-color .3s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease); }
+    .cmp-picker .pk-num {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border-gold); border-radius: 999px; padding: 4px 12px;
+    }
+    .cmp-picker .pk-num::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-2); }
+
+    /* striscia "come funziona il confronto" — decorativa, riusa font/var */
+    .cmp-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: clamp(28px, 4vw, 40px); }
+    .cmp-step {
+      position: relative; padding: 22px 22px 20px; background: var(--bg-2);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      display: flex; gap: 14px; align-items: flex-start;
+      transition: border-color .4s var(--ease), background .4s var(--ease);
+    }
+    .cmp-step:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .cmp-step .n {
+      flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border-gold); display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 12px; color: var(--accent-2);
+    }
+    .cmp-step h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; letter-spacing: 0; }
+    .cmp-step p { font-size: 13px; color: var(--fg-muted); line-height: 1.55; }
+    @media (max-width: 720px) { .cmp-how { grid-template-columns: 1fr; } }
+
+    /* table: bordo oro, zebra leggera, hover riga, glow colonna scelta-da-Peter */
+    .cmp-table-wrap { box-shadow: 0 24px 60px rgba(0,0,0,0.34); border-color: var(--border-gold); position: relative; }
+    table.cmp-table tbody tr:nth-child(odd) td:not(.cmp-row-key) { background: rgba(245,235,208,0.012); }
+    table.cmp-table tbody tr { transition: background .25s var(--ease); }
+    table.cmp-table tbody tr:hover td:not(.cmp-row-key) { background: rgba(203,162,79,0.05); }
+    table.cmp-table thead th { box-shadow: inset 0 -1px 0 var(--border-gold); }
+    .cmp-best { position: relative; }
+    .cmp-best::after {
+      content: "▾ migliore"; display: block; margin-top: 3px;
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent-2); opacity: 0.85;
+    }
+    .cmp-tag { transition: border-color .25s var(--ease), color .25s var(--ease); }
+    .cmp-tag:hover { border-color: var(--border-gold); color: var(--fg); }
+    .cmp-add .btn { box-shadow: 0 8px 22px rgba(160,25,22,0.18); }
+
+    /* leggenda sotto la barra picker */
+    .cmp-legend {
+      display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center;
+      margin-top: 18px; font-family: var(--font-mono); font-size: 10.5px;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-dim);
+    }
+    .cmp-legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .cmp-legend .mk { width: 10px; height: 10px; border-radius: 50%; }
+    .cmp-legend .mk.gold { background: var(--accent-2); }
+    .cmp-legend .mk.peter { background: var(--accent); }
+
+    /* trust-strip di chiusura sopra la CTA */
+    .cmp-trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .cmp-trust .ct { padding: 30px 28px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .cmp-trust .ct:last-child { border-right: none; }
+    .cmp-trust .ct .ic { width: 28px; height: 28px; color: var(--accent-2); }
+    .cmp-trust .ct .ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .cmp-trust .ct h4 { font-size: 16px; font-weight: 400; letter-spacing: 0; }
+    .cmp-trust .ct p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; }
+    @media (max-width: 768px) { .cmp-trust { grid-template-columns: 1fr; } .cmp-trust .ct { border-right: none; border-bottom: 1px solid var(--border); } .cmp-trust .ct:last-child { border-bottom: none; } }
+</style>
+</head>
+<body>
+
+<!-- FREE SHIPPING BAR -->
+<div class="ship-bar">
+  Spedizione assicurata <strong>gratis sopra &euro; 80</strong>
+  <span class="sb-sep sb-extra">&middot;</span><span class="sb-extra">Cartone da 6 bottiglie <strong>&minus;15%</strong></span>
+  <span class="sb-sep sb-extra">&middot;</span><span class="sb-extra">Imballo anti-rottura per ogni bottiglia</span>
+</div>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO + PICKERS -->
+<header class="cmp-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><a href="enoteca.html">Enoteca</a><span class="sep">/</span><span>Confronta vini</span></div>
+    <span class="eyebrow"><span class="dot"></span>STRUMENTO &middot; IL COMPARATORE DI PETER</span>
+    <h1 class="h1">Confronta<br/><em>fianco a fianco</em>.</h1>
+    <p class="lede" style="margin-top: 18px;">Scegli fino a tre etichette dalla cantina e mettile a confronto: regione, vitigno, annata, gradazione, prezzo, note di degustazione e abbinamenti. Poi aggiungi al carrello quella che ti convince &mdash; come faresti al banco, con Peter accanto.</p>
+
+    <div class="cmp-stats">
+      <div class="cmp-stat"><div class="v">3<span class="u">etichette</span></div><div class="l">A confronto insieme</div></div>
+      <div class="cmp-stat"><div class="v">14<span class="u">criteri</span></div><div class="l">Riga per riga</div></div>
+      <div class="cmp-stat"><div class="v">0<span class="u">dubbi</span></div><div class="l">Il giusto in evidenza</div></div>
+    </div>
+
+    <div class="cmp-pickers">
+      <div class="cmp-picker">
+        <span class="pk-num">Vino 01</span>
+        <label for="sel-0">Seleziona un'etichetta</label>
+        <select id="sel-0" data-slot="0"></select>
+      </div>
+      <div class="cmp-picker">
+        <span class="pk-num">Vino 02</span>
+        <label for="sel-1">Seleziona un'etichetta</label>
+        <select id="sel-1" data-slot="1"></select>
+      </div>
+      <div class="cmp-picker">
+        <span class="pk-num">Vino 03 <span style="color:var(--fg-dim)">· opzionale</span></span>
+        <label for="sel-2">Seleziona un'etichetta</label>
+        <select id="sel-2" data-slot="2"></select>
+      </div>
+    </div>
+    <div class="cmp-bar">
+      <button class="btn-mini" id="cmp-random">Sorprendimi &mdash; confronto casuale</button>
+      <button class="btn-mini" id="cmp-reset">Azzera</button>
+    </div>
+    <div class="cmp-legend">
+      <span><span class="mk gold"></span>Oro = il valore migliore del confronto</span>
+      <span><span class="mk peter"></span>&starf; = scelto da Peter in degustazione</span>
+      <span>Scorri la tabella &rarr; per vedere tutte le righe</span>
+    </div>
+
+    <div class="cmp-how">
+      <div class="cmp-step"><span class="n">1</span><div><h3>Scegli le etichette</h3><p>Fino a tre vini dai menu qui sopra, divisi per regione e cantina.</p></div></div>
+      <div class="cmp-step"><span class="n">2</span><div><h3>Leggi le differenze</h3><p>Prezzo, vitigno, annata, gradazione e note di degustazione, una riga alla volta.</p></div></div>
+      <div class="cmp-step"><span class="n">3</span><div><h3>Aggiungi al carrello</h3><p>Trovata quella giusta? La metti nel carrello senza perdere il confronto.</p></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- TABLE -->
+<section style="padding: 0 0 clamp(48px, 6vw, 80px);">
+  <div class="wrap">
+    <div class="cmp-table-wrap">
+      <table class="cmp-table" id="cmp-table" aria-label="Tabella di confronto vini">
+        <!-- popolato da JS -->
+      </table>
+    </div>
+    <p class="cmp-note">Prezzi e disponibilità indicativi, IVA inclusa. I valori evidenziati in <span class="cmp-best">oro</span> indicano il prezzo più basso e la gradazione più contenuta del confronto. Vuoi un consiglio su misura? <a href="trova-vino.html">Prova il quiz &ldquo;Trova il tuo vino&rdquo;</a> o scrivi a Peter su <a href="https://wa.me/393394478342" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section style="padding: 0 0 clamp(48px, 6vw, 80px);">
+  <div class="wrap">
+    <div class="cmp-trust">
+      <div class="ct">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h4>Imballo anti-rottura</h4>
+        <p>Ogni bottiglia parte protetta singolarmente. Spedizione assicurata e tracciata in 48&ndash;72 h.</p>
+      </div>
+      <div class="ct">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 4 7-4V8"/></svg></span>
+        <h4>Cartone da 6: &minus;15%</h4>
+        <p>Anche misto, scegliendo etichette diverse dal confronto. Spedizione gratis sopra &euro;&nbsp;80.</p>
+      </div>
+      <div class="ct">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <h4>Un consiglio in diretta</h4>
+        <p>Indeciso tra due? Scrivi a Peter su WhatsApp: ti dice quale apre meglio per la tua serata.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>NON SAI ANCORA QUALE SCEGLIERE?</span>
+  <h2 class="h1">Lascia che Peter<br/>scelga <em>per te</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Raccontaci la serata o il regalo e ti prepariamo una selezione su misura &mdash; anche cassette miste ed etichette personalizzate.</p>
+  <div class="actions">
+    <a href="trova-vino.html" class="btn btn-primary">Fai il quiz del vino<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="enoteca.html" class="btn btn-ghost">Vai all'enoteca</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Spedizione vini in tutta Italia.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="vignaioli.html">I Vignaioli</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="confronta.html">Confronta vini</a></li>
+        <li><a href="trova-vino.html">Trova il tuo vino</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Spedizioni</h5>
+      <ul>
+        <li><p>Gratis sopra &euro; 80</p></li>
+        <li><p>Altrimenti &euro; 9 assicurata</p></li>
+        <li><p>Consegna in 48&ndash;72 h</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Peter Food Wine &amp; Bar &middot; Sondrio &middot; Vendita vietata ai minori di 18 anni</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <span>P.IVA &middot; Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+(function () {
+  'use strict';
+  var VINI = (window.PETER_VINI || []).slice().sort(function (a, b) {
+    if (a.regione !== b.regione) return a.regione.localeCompare(b.regione);
+    return a.cantina.localeCompare(b.cantina);
+  });
+  var byId = function (id) { return VINI.find(function (v) { return v.id === id; }); };
+  var euro = function (n) { return Number(n).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var tipoLabel = { rosso: 'Rosso', bianco: 'Bianco', bollicine: 'Bollicine', dolce: 'Dolce / Passito' };
+  var glassColor = { rosso: '#7d1b16', bollicine: '#3a3216', bianco: '#4a4018', dolce: '#5e3a18' };
+
+  var slots = [null, null, null];
+  var selects = Array.prototype.slice.call(document.querySelectorAll('.cmp-picker select'));
+  var table = document.getElementById('cmp-table');
+
+  // populate dropdowns grouped by region
+  function buildOptions() {
+    var regions = {};
+    VINI.forEach(function (v) { (regions[v.regione] = regions[v.regione] || []).push(v); });
+    var html = '<option value="">— scegli un vino —</option>';
+    Object.keys(regions).forEach(function (reg) {
+      html += '<optgroup label="' + reg + '">';
+      regions[reg].forEach(function (v) {
+        var an = v.annata ? ' ' + v.annata : '';
+        html += '<option value="' + v.id + '">' + v.cantina + ' — ' + v.nome + an + ' (€' + v.prezzo + ')</option>';
+      });
+      html += '</optgroup>';
+    });
+    selects.forEach(function (s) { s.innerHTML = html; });
+  }
+
+  function bottle(v) {
+    var c = glassColor[v.tipo] || '#7d1b16';
+    return '<svg class="cmp-bottle" viewBox="0 0 40 120" aria-hidden="true"><rect x="14" y="2" width="12" height="8" rx="1.5" fill="#cba24f"/><path d="M14 8h12v6c0 4 1 7 4 12 3 5 4 9 4 16v70c0 4-3 6-6 6H12c-3 0-6-2-6-6V42c0-7 1-11 4-16 3-5 4-8 4-12z" fill="' + c + '" stroke="rgba(255,255,255,0.1)"/><rect x="9" y="60" width="22" height="30" rx="1" fill="#f5ebd0" opacity="0.95"/><text x="20" y="78" text-anchor="middle" fill="#a01916" font-family="Geist Mono, monospace" font-size="7" font-weight="600">' + (v.cantina.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'PW') + '</text></svg>';
+  }
+
+  function render() {
+    var chosen = slots.map(function (id) { return id ? byId(id) : null; });
+    var active = chosen.filter(Boolean);
+    var cols = chosen.slice(0, 2).concat(slots[2] ? [chosen[2]] : []); // always 2 cols, 3rd if picked
+    // determine best price / lowest grad among active
+    var minPrice = active.length ? Math.min.apply(null, active.map(function (v) { return v.prezzo; })) : null;
+    var minGrad = active.length ? Math.min.apply(null, active.map(function (v) { return v.gradazione; })) : null;
+
+    var nCols = cols.length;
+    function cells(fn) {
+      return cols.map(function (v) { return '<td' + (nCols === 2 ? ' style="width:40%"' : '') + '>' + (v ? fn(v) : '<span class="cmp-empty">—</span>') + '</td>'; }).join('');
+    }
+
+    var rows = '';
+    // head row
+    rows += '<thead><tr><th class="cmp-row-key">Etichetta</th>' + cols.map(function (v) {
+      if (!v) return '<th class="cmp-col-head"><span class="cmp-empty">Nessun vino selezionato</span></th>';
+      var an = v.annata ? ' ' + v.annata : ' · s.a.';
+      var det = v.dettaglio || 'enoteca.html';
+      var badge = v.consigliatoPeter ? '<span class="cmp-badge peter">★ Scelto da Peter</span>' : '<span class="cmp-badge">' + v.sottozona + '</span>';
+      return '<th class="cmp-col-head">' + bottle(v) +
+        '<div class="cmp-ch-prod">' + v.cantina + '</div>' +
+        '<div class="cmp-ch-name"><a href="' + det + '">' + v.nome + '</a></div>' +
+        '<div class="cmp-ch-sub">' + v.regione + (v.sottozona ? ' · ' + v.sottozona : '') + an + '</div>' +
+        badge + '</th>';
+    }).join('') + '</tr></thead>';
+
+    rows += '<tbody>';
+    rows += '<tr><td class="cmp-row-key">Regione</td>' + cells(function (v) { return v.regione + (v.paese && v.paese !== 'Italia' ? ' · ' + v.paese : ''); }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Tipologia</td>' + cells(function (v) { return tipoLabel[v.tipo] || v.tipo; }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Sottozona / Zona</td>' + cells(function (v) { return v.sottozona || '—'; }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Vitigno</td>' + cells(function (v) { return v.vitigno; }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Annata</td>' + cells(function (v) { return v.annata ? v.annata : 'Senza annata'; }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Gradazione</td>' + cells(function (v) {
+      var hot = (v.gradazione === minGrad && active.length > 1);
+      return '<span class="' + (hot ? 'cmp-best' : '') + '">' + String(v.gradazione).replace('.', ',') + '% vol</span>';
+    }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Formato</td>' + cells(function (v) { return v.formato === 'magnum' ? 'Magnum 1,5 L' : v.formato; }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Prezzo</td>' + cells(function (v) {
+      var hot = (v.prezzo === minPrice && active.length > 1);
+      return '<div class="cmp-price ' + (hot ? 'cmp-best' : '') + '"><span class="cur">€</span>' + euro(v.prezzo) + '</div><div class="cmp-price-sub">Cartone 6: € ' + euro(v.prezzoCartone) + ' · −15%</div>';
+    }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Vista</td>' + cells(function (v) { return '<div class="cmp-tn">' + v.tastingNotes.vista + '</div>'; }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Naso</td>' + cells(function (v) { return '<div class="cmp-tn">' + v.tastingNotes.naso + '</div>'; }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Palato</td>' + cells(function (v) { return '<div class="cmp-tn">' + v.tastingNotes.palato + '</div>'; }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Abbinamenti</td>' + cells(function (v) {
+      return '<div class="cmp-tags">' + v.abbinamenti.map(function (a) { return '<span class="cmp-tag">' + a + '</span>'; }).join('') + '</div>';
+    }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Premi</td>' + cells(function (v) {
+      return v.premi && v.premi.length ? '<div class="cmp-tn">' + v.premi.join(' · ') + '</div>' : '<span class="cmp-empty">—</span>';
+    }) + '</tr>';
+    rows += '<tr><td class="cmp-row-key">Acquista</td>' + cells(function (v) {
+      return '<div class="cmp-add"><button class="btn btn-accent" data-add="' + v.id + '">Aggiungi al carrello<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>';
+    }) + '</tr>';
+    rows += '</tbody>';
+
+    table.innerHTML = rows;
+
+    // wire add buttons to the real cart engine
+    table.querySelectorAll('[data-add]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (window.PeterShop && window.PeterShop.addToCart) window.PeterShop.addToCart(b.dataset.add, 1, b);
+      });
+    });
+  }
+
+  selects.forEach(function (s) {
+    s.addEventListener('change', function () {
+      slots[+s.dataset.slot] = s.value || null;
+      render();
+    });
+  });
+
+  document.getElementById('cmp-reset').addEventListener('click', function () {
+    slots = [null, null, null];
+    selects.forEach(function (s) { s.value = ''; });
+    render();
+  });
+
+  document.getElementById('cmp-random').addEventListener('click', function () {
+    var pool = VINI.slice();
+    // pick 2 random distinct, prefer some variety
+    var pick = [];
+    while (pick.length < 2 && pool.length) {
+      pick.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
+    slots = [pick[0] ? pick[0].id : null, pick[1] ? pick[1].id : null, null];
+    selects[0].value = slots[0] || '';
+    selects[1].value = slots[1] || '';
+    selects[2].value = '';
+    render();
+  });
+
+  // init: preselect two flagship Valtellina wines for an instant demo
+  buildOptions();
+  var def0 = byId('arpepe-rocce-rosse') || VINI[0];
+  var def1 = byId('dirupi-grumello') || VINI[1];
+  slots = [def0 ? def0.id : null, def1 ? def1.id : null, null];
+  if (def0) selects[0].value = def0.id;
+  if (def1) selects[1].value = def1.id;
+  render();
+})();
+</script>
+</body>
+</html>

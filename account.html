@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Il mio account — Ordini, Cantina e Wine Club · Peter Food Wine & Bar Sondrio</title>
+  <meta name="description" content="Area cliente di Peter Food Wine & Bar: storico ordini, La mia Cantina con i vini salvati, stato dell'abbonamento Wine Club, dati personali e saldo gift card. Accedi o registrati allo shop dell'enoteca di Sondrio." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Il mio account — Peter Food Wine & Bar" />
+  <meta property="og:description" content="Ordini, vini salvati, Wine Club, gift card e dati personali. L'area cliente dell'enoteca di Peter a Sondrio." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ====== ACCOUNT — page layer ====== */
+    .acc-shell { padding-top: 132px; }
+
+    /* ---- AUTH (login / registrazione) ---- */
+    .auth-wrap { min-height: 70vh; display: flex; align-items: center; padding: 60px 0; }
+    .auth-card {
+      max-width: 460px; margin: 0 auto; width: 100%;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: clamp(32px, 4vw, 52px);
+    }
+    .auth-card .auth-logo { height: 52px; width: auto; margin-bottom: 26px; }
+    .auth-card h1 { font-size: clamp(28px, 3vw, 36px); font-weight: 300; letter-spacing: 0; margin-bottom: 8px; }
+    .auth-card .auth-sub { color: var(--fg-muted); font-size: 14.5px; margin-bottom: 30px; }
+    .auth-tabs { display: flex; gap: 4px; margin-bottom: 28px; background: var(--bg); border: 1px solid var(--border); border-radius: 100px; padding: 4px; }
+    .auth-tabs button { flex: 1; padding: 11px; border-radius: 100px; font-size: 13.5px; font-weight: 500; color: var(--fg-muted); transition: all 0.3s var(--ease); }
+    .auth-tabs button.active { background: var(--fg); color: var(--bg); }
+    .auth-form { display: none; flex-direction: column; gap: 16px; }
+    .auth-form.active { display: flex; }
+    .auth-form .field input { background: var(--bg); }
+    .auth-form .forgot { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); align-self: flex-end; }
+    .auth-form .forgot:hover { color: var(--accent-2); }
+    .auth-form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+    .auth-card .auth-demo { font-size: 12px; color: var(--fg-dim); margin-top: 22px; text-align: center; line-height: 1.5; }
+    .auth-card .auth-social { display: flex; gap: 10px; margin-top: 18px; }
+    .auth-card .auth-social button { flex: 1; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: 13px; color: var(--fg-muted); transition: all 0.3s var(--ease); }
+    .auth-card .auth-social button:hover { border-color: var(--border-gold); color: var(--fg); }
+    .auth-or { display: flex; align-items: center; gap: 14px; margin: 22px 0 4px; color: var(--fg-dim); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
+    .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+    /* ---- DASHBOARD ---- */
+    .dash { display: none; }
+    .dash.active { display: block; }
+    .dash-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      padding: 30px 0 34px; border-bottom: 1px solid var(--border); margin-bottom: 0;
+    }
+    .dash-head .dh-left { display: flex; align-items: center; gap: 20px; }
+    .dash-head .dh-ava {
+      width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(150deg, var(--accent), var(--accent-deep));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 300; color: var(--fg); letter-spacing: 0;
+      box-shadow: 0 0 0 3px rgba(160,25,22,0.3);
+    }
+    .dash-head .dh-info .dh-hi { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-2); }
+    .dash-head .dh-info .dh-name { font-size: clamp(24px, 2.6vw, 32px); font-weight: 300; letter-spacing: 0; margin-top: 4px; }
+    .dash-head .dh-info .dh-mail { font-size: 13.5px; color: var(--fg-muted); margin-top: 4px; }
+    .dash-head .dh-logout { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); border: 1px solid var(--border-strong); padding: 11px 18px; border-radius: 100px; transition: all 0.3s var(--ease); }
+    .dash-head .dh-logout:hover { color: var(--fg); border-color: var(--border-gold); }
+
+    /* member badges */
+    .dash-badges { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 6px; }
+    .dash-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border: 1px solid var(--border-gold); border-radius: 100px; font-size: 12.5px; color: var(--fg-muted); }
+    .dash-badge strong { color: var(--fg); font-weight: 500; }
+    .dash-badge .bdot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); }
+
+    /* layout tabs + panel */
+    .dash-layout { display: grid; grid-template-columns: 248px 1fr; gap: clamp(28px, 4vw, 56px); padding: 40px 0 0; align-items: start; }
+    @media (max-width: 880px) { .dash-layout { grid-template-columns: 1fr; gap: 0; } }
+    .dash-nav { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 2px; }
+    @media (max-width: 880px) {
+      .dash-nav { position: static; flex-direction: row; overflow-x: auto; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    }
+    .dash-nav button {
+      display: flex; align-items: center; gap: 13px; padding: 14px 16px; border-radius: var(--radius);
+      font-size: 14.5px; color: var(--fg-muted); text-align: left; white-space: nowrap;
+      transition: all 0.3s var(--ease); border: 1px solid transparent;
+    }
+    .dash-nav button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; flex-shrink: 0; }
+    .dash-nav button:hover { color: var(--fg); background: var(--bg-2); }
+    .dash-nav button.active { color: var(--fg); background: var(--bg-2); border-color: var(--border-gold); }
+    .dash-nav button.active svg { stroke: var(--accent-2); }
+    .dash-nav button .tag { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--accent-2); background: rgba(203,162,79,0.12); padding: 2px 8px; border-radius: 100px; }
+    @media (max-width: 880px) { .dash-nav button .tag { display: none; } }
+
+    .dash-panel { display: none; min-height: 400px; }
+    .dash-panel.active { display: block; }
+    .panel-title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 300; letter-spacing: 0; margin-bottom: 6px; }
+    .panel-sub { color: var(--fg-muted); font-size: 14px; margin-bottom: 30px; }
+
+    /* ORDERS */
+    .order { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-2); margin-bottom: 14px; overflow: hidden; }
+    .order-top { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 18px; padding: 22px 26px; align-items: center; }
+    @media (max-width: 620px) { .order-top { grid-template-columns: 1fr 1fr; } }
+    .order-top .ot-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px; }
+    .order-top .ot-v { font-size: 15px; color: var(--fg); font-weight: 400; }
+    .order-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 13px; border-radius: 100px; }
+    .order-status .sdot { width: 7px; height: 7px; border-radius: 50%; }
+    .order-status.delivered { color: #7fc99a; border: 1px solid rgba(127,201,154,0.35); } .order-status.delivered .sdot { background: #7fc99a; }
+    .order-status.shipped { color: var(--accent-2); border: 1px solid var(--border-gold); } .order-status.shipped .sdot { background: var(--accent-2); }
+    .order-status.processing { color: var(--fg-muted); border: 1px solid var(--border-strong); } .order-status.processing .sdot { background: var(--fg-muted); }
+    .order-items { padding: 0 26px 22px; border-top: 1px solid var(--border); }
+    .order-line { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .order-line:last-child { border-bottom: none; }
+    .order-line .ol-name { color: var(--fg); } .order-line .ol-name span { color: var(--fg-muted); font-size: 12.5px; }
+    .order-line .ol-price { color: var(--fg-muted); white-space: nowrap; font-family: var(--font-mono); font-size: 13px; }
+    .order-foot { display: flex; justify-content: space-between; align-items: center; padding: 16px 26px; background: var(--bg-3); flex-wrap: wrap; gap: 12px; }
+    .order-foot .of-total { font-size: 15px; color: var(--fg); } .order-foot .of-total strong { font-weight: 500; }
+    .order-foot .of-actions { display: flex; gap: 10px; }
+    .btn-tiny { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 15px; border: 1px solid var(--border-strong); border-radius: 100px; color: var(--fg-muted); transition: all 0.3s var(--ease); }
+    .btn-tiny:hover { color: var(--fg); border-color: var(--border-gold); }
+
+    /* CANTINA (wishlist) */
+    .cellar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 980px) { .cellar-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .cellar-grid { grid-template-columns: 1fr; } }
+    .cellar-card { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 18px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); align-items: center; transition: border-color 0.4s var(--ease); }
+    .cellar-card:hover { border-color: var(--border-gold); }
+    .cellar-card .cc-bottle { width: 64px; height: 92px; display: flex; align-items: flex-end; justify-content: center; }
+    .cellar-card .cc-bottle svg { height: 92px; width: auto; }
+    .cellar-card .cc-region { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); }
+    .cellar-card .cc-name { font-size: 15px; font-weight: 400; color: var(--fg); margin: 4px 0 2px; line-height: 1.25; }
+    .cellar-card .cc-cantina { font-size: 12.5px; color: var(--fg-muted); }
+    .cellar-card .cc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+    .cellar-card .cc-price { font-family: var(--font-mono); font-size: 13px; color: var(--fg); }
+    .cellar-card .cc-remove { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--fg-dim); border: 1px solid var(--border); transition: all 0.3s var(--ease); }
+    .cellar-card .cc-remove svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .cellar-card .cc-remove:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* empty state */
+    .empty-state { text-align: center; padding: 56px 24px; border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+    .empty-state .es-ico { width: 48px; height: 48px; margin: 0 auto 18px; color: var(--fg-dim); }
+    .empty-state .es-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; }
+    .empty-state h4 { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+    .empty-state p { color: var(--fg-muted); font-size: 14px; margin-bottom: 22px; max-width: 42ch; margin-left: auto; margin-right: auto; }
+
+    /* WINE CLUB panel */
+    .club-status { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: clamp(26px, 3vw, 38px); border: 1px solid var(--border-gold); border-radius: var(--radius); background: linear-gradient(165deg, rgba(160,25,22,0.14), var(--bg-2) 70%); margin-bottom: 16px; }
+    @media (max-width: 620px) { .club-status { grid-template-columns: 1fr; } }
+    .club-status .cs-plan { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-2); }
+    .club-status .cs-title { font-size: clamp(24px, 2.6vw, 32px); font-weight: 300; letter-spacing: 0; margin: 8px 0; }
+    .club-status .cs-meta { font-size: 14px; color: var(--fg-muted); }
+    .club-status .cs-meta strong { color: var(--fg); }
+    .club-status .cs-price { text-align: right; }
+    .club-status .cs-price .v { font-size: 34px; font-weight: 200; letter-spacing: 0; color: var(--fg); }
+    .club-status .cs-price .p { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); }
+    .club-next { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 620px) { .club-next { grid-template-columns: 1fr; } }
+    .club-next .cn { padding: 24px; background: var(--bg-2); border: 1px solid var(--border); }
+    .club-next .cn .cn-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 10px; }
+    .club-next .cn .cn-v { font-size: 18px; color: var(--fg); font-weight: 300; }
+    .club-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+
+    /* PROFILE form */
+    .profile-form { max-width: 640px; }
+    .form-section-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-2); margin: 30px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .form-section-label:first-child { margin-top: 0; }
+    .pref-toggles { display: flex; flex-direction: column; gap: 14px; }
+    .pref-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .pref-row .pr-t { font-size: 14.5px; color: var(--fg); } .pref-row .pr-s { font-size: 12.5px; color: var(--fg-muted); margin-top: 3px; }
+    .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch .sl { position: absolute; inset: 0; background: var(--bg-4); border: 1px solid var(--border-strong); border-radius: 100px; transition: 0.3s var(--ease); }
+    .switch .sl::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: var(--fg-muted); border-radius: 50%; transition: 0.3s var(--ease); }
+    .switch input:checked + .sl { background: var(--accent); border-color: var(--accent); }
+    .switch input:checked + .sl::before { transform: translateX(20px); background: var(--fg); }
+
+    /* GIFT CARD */
+    .gift-display {
+      position: relative; max-width: 460px; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden;
+      padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(135deg, #1c0f0f 0%, #2a1414 45%, #3a1d1d 100%);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+    .gift-display::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 80% 0%, rgba(203,162,79,0.18), transparent 60%); pointer-events: none; }
+    .gift-display .gd-logo { height: 38px; width: auto; position: relative; z-index: 1; }
+    .gift-display .gd-bal { position: relative; z-index: 1; }
+    .gift-display .gd-bal .gb-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-muted); }
+    .gift-display .gd-bal .gb-v { font-size: clamp(38px, 5vw, 52px); font-weight: 200; letter-spacing: 0; color: var(--fg); margin-top: 4px; }
+    .gift-display .gd-code { position: relative; z-index: 1; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.2em; color: var(--accent-2); }
+    .gift-actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+    .gift-redeem { display: flex; gap: 10px; margin-top: 16px; max-width: 460px; }
+    .gift-redeem input { flex: 1; background: var(--bg); border: 1px solid var(--border-strong); padding: 13px 16px; border-radius: var(--radius); color: var(--fg); font-size: 14px; }
+    .gift-redeem input:focus { outline: none; border-color: var(--accent-2); }
+    .gift-history { margin-top: 30px; }
+    .gift-history .gh-row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .gift-history .gh-row .ghr-d { color: var(--fg-muted); font-family: var(--font-mono); font-size: 12px; }
+    .gift-history .gh-row .ghr-v.plus { color: #7fc99a; } .gift-history .gh-row .ghr-v.minus { color: var(--fg-muted); }
+
+    /* ====== UPGRADE LAYER — additive polish, nessuna logica toccata ====== */
+
+    /* auth: lato sinistro narrativo accanto alla card */
+    .auth-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(40px, 6vw, 96px); align-items: center; width: 100%; }
+    @media (max-width: 920px) { .auth-grid { grid-template-columns: 1fr; gap: 48px; } }
+    @media (max-width: 920px) { .auth-aside { order: 2; } }
+    .auth-aside .eyebrow { margin-bottom: 22px; }
+    .auth-aside h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 200; letter-spacing: 0; line-height: 1.08; margin-bottom: 20px; }
+    .auth-aside h2 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .auth-aside .auth-lede { color: var(--fg-muted); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; font-weight: 300; max-width: 46ch; margin-bottom: 34px; }
+    .auth-perks { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--border); }
+    .auth-perk { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .auth-perk .ap-ico { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-gold); color: var(--accent-2); }
+    .auth-perk .ap-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .auth-perk .ap-t { font-size: 15px; color: var(--fg); }
+    .auth-perk .ap-s { font-size: 13px; color: var(--fg-muted); margin-top: 3px; line-height: 1.45; }
+
+    /* dashboard: barra statistiche sintetiche */
+    .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 26px 0 4px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    @media (max-width: 720px) { .dash-stats { grid-template-columns: repeat(2, 1fr); } }
+    .dash-stat { padding: 22px 24px; background: var(--bg-2); position: relative; }
+    .dash-stat + .dash-stat { box-shadow: -1px 0 0 var(--border); }
+    @media (max-width: 720px) { .dash-stat + .dash-stat { box-shadow: none; } .dash-stat { border-top: 1px solid var(--border); } .dash-stat:nth-child(-n+2) { border-top: none; } }
+    .dash-stat .ds-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .dash-stat .ds-k svg { width: 14px; height: 14px; fill: none; stroke: var(--accent-2); stroke-width: 1.4; }
+    .dash-stat .ds-v { font-size: clamp(26px, 3vw, 34px); font-weight: 200; letter-spacing: 0; color: var(--fg); line-height: 1; }
+    .dash-stat .ds-s { font-size: 12px; color: var(--fg-dim); margin-top: 8px; }
+    .dash-stat .ds-s b { color: #7fc99a; font-weight: 500; }
+
+    /* fedeltà: barra progresso verso il livello successivo */
+    .loyalty { margin: 30px 0 6px; padding: clamp(22px, 3vw, 30px); background: linear-gradient(150deg, rgba(203,162,79,0.10), var(--bg-2) 72%); border: 1px solid var(--border-gold); border-radius: var(--radius); }
+    .loyalty-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .loyalty-top .lt-l { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); }
+    .loyalty-top .lt-r { font-size: 13.5px; color: var(--fg-muted); }
+    .loyalty-top .lt-r strong { color: var(--fg); font-weight: 500; }
+    .loyalty-bar { height: 8px; border-radius: 100px; background: var(--bg-4); overflow: hidden; border: 1px solid var(--border); }
+    .loyalty-bar i { display: block; height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .loyalty-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-dim); }
+
+    /* mini-suggerimento "consigliati da Peter" sotto la cantina */
+    .cellar-tip { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 18px 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-2); flex-wrap: wrap; }
+    .cellar-tip .ct-ico { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(160,25,22,0.16); color: var(--accent-2); }
+    .cellar-tip .ct-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .cellar-tip .ct-body { flex: 1; min-width: 200px; }
+    .cellar-tip .ct-t { font-size: 14.5px; color: var(--fg); }
+    .cellar-tip .ct-s { font-size: 12.5px; color: var(--fg-muted); margin-top: 3px; }
+    .cellar-tip .btn-tiny { white-space: nowrap; }
+
+    /* club: vini in arrivo nella prossima box */
+    .club-bottles { margin-top: 20px; }
+    .club-bottles .cb-head { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .club-bottles .cb-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .club-bottles .cb-list { grid-template-columns: 1fr; } }
+    .club-bottles .cb { padding: 18px 20px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); }
+    .club-bottles .cb .cb-r { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); }
+    .club-bottles .cb .cb-n { font-size: 14.5px; color: var(--fg); margin: 6px 0 2px; line-height: 1.25; }
+    .club-bottles .cb .cb-c { font-size: 12.5px; color: var(--fg-muted); }
+
+    /* supporto rapido in coda alla dashboard */
+    .dash-help { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 48px; padding: clamp(22px, 3vw, 30px) clamp(24px, 3vw, 34px); border-top: 1px solid var(--border); }
+    .dash-help .dh-txt .dh-t { font-size: 17px; font-weight: 400; color: var(--fg); }
+    .dash-help .dh-txt .dh-s { font-size: 13.5px; color: var(--fg-muted); margin-top: 4px; }
+    .dash-help .dh-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<main class="acc-shell">
+  <div class="wrap">
+
+    <!-- ============ VISTA AUTH (login / registrazione) ============ -->
+    <section class="auth-wrap" id="view-auth">
+     <div class="auth-grid">
+      <div class="auth-aside reveal in">
+        <div class="eyebrow"><span class="dot"></span>Area cliente · Peter Food Wine &amp; Bar</div>
+        <h2>La tua cantina <em>personale</em>, sempre a portata di mano.</h2>
+        <p class="auth-lede">Un unico posto per i tuoi ordini, i vini che hai messo da parte e l'abbonamento Wine Club. Entra e ritrova tutto come l'avevi lasciato.</p>
+        <div class="auth-perks">
+          <div class="auth-perk">
+            <div class="ap-ico"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+            <div><div class="ap-t">Ordini e tracking in tempo reale</div><div class="ap-s">Segui ogni spedizione e riordina i tuoi preferiti in un tocco.</div></div>
+          </div>
+          <div class="auth-perk">
+            <div class="ap-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 11c0 5.4-8 10-8 10z"/></svg></div>
+            <div><div class="ap-t">La mia Cantina</div><div class="ap-s">I vini salvati con il cuore dall'enoteca, pronti quando lo sei tu.</div></div>
+          </div>
+          <div class="auth-perk">
+            <div class="ap-ico"><svg viewBox="0 0 24 24"><path d="M8 22h8M12 16v6M5 3h14l-1 9a6 6 0 0 1-12 0z"/></svg></div>
+            <div><div class="ap-t">Wine Club &amp; gift card</div><div class="ap-s">Gestisci abbonamento, prossima box e saldo regalo senza chiamare.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-card reveal in">
+        <img class="auth-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+        <h1 id="auth-title">Bentornato</h1>
+        <p class="auth-sub" id="auth-sub">Accedi alla tua area cliente per vedere ordini, vini salvati e Wine Club.</p>
+
+        <div class="auth-tabs">
+          <button class="active" data-auth="login">Accedi</button>
+          <button data-auth="register">Registrati</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form class="auth-form active" id="form-login" novalidate>
+          <div class="field"><label>Email</label><input type="email" placeholder="nome@email.it" autocomplete="email" /></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="••••••••" autocomplete="current-password" /></div>
+          <a href="#" class="forgot">Password dimenticata?</a>
+          <button type="submit" class="btn btn-accent">Accedi<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          <div class="auth-or">oppure</div>
+          <div class="auth-social">
+            <button type="button">Google</button>
+            <button type="button">Apple</button>
+          </div>
+        </form>
+
+        <!-- REGISTER -->
+        <form class="auth-form" id="form-register" novalidate>
+          <div class="field"><label>Nome e cognome</label><input type="text" placeholder="Mario Rossi" autocomplete="name" /></div>
+          <div class="field"><label>Email</label><input type="email" placeholder="nome@email.it" autocomplete="email" /></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="Almeno 8 caratteri" autocomplete="new-password" /></div>
+          <div class="field" style="flex-direction: row; align-items: flex-start; gap: 11px;">
+            <input type="checkbox" id="reg-age" style="width: auto; margin-top: 4px;" />
+            <label for="reg-age" style="text-transform: none; letter-spacing: 0; font-family: var(--font-sans); font-size: 12.5px; color: var(--fg-muted); line-height: 1.5;">Confermo di avere almeno 18 anni e accetto le condizioni. La vendita di alcolici ai minori di 18 anni è vietata dalla legge.</label>
+          </div>
+          <button type="submit" class="btn btn-accent">Crea account<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+        </form>
+
+        <p class="auth-demo">Area dimostrativa: l'accesso è simulato e nessun dato viene inviato. Premi "Accedi" per esplorare la dashboard.</p>
+      </div>
+     </div>
+    </section>
+
+    <!-- ============ VISTA DASHBOARD ============ -->
+    <section class="dash" id="view-dash">
+
+      <div class="dash-head">
+        <div class="dh-left">
+          <div class="dh-ava">MR</div>
+          <div class="dh-info">
+            <div class="dh-hi">La tua area cliente</div>
+            <div class="dh-name">Ciao, Mario</div>
+            <div class="dh-mail">mario.rossi@email.it · cliente dal 2023</div>
+          </div>
+        </div>
+        <button class="dh-logout" id="btn-logout">Esci</button>
+      </div>
+
+      <div class="dash-badges">
+        <span class="dash-badge"><span class="bdot"></span><strong>Wine Club</strong> · Valle mensile</span>
+        <span class="dash-badge"><span class="bdot"></span><strong>8</strong> ordini totali</span>
+        <span class="dash-badge"><span class="bdot"></span>Gift card <strong>€ 50,00</strong></span>
+      </div>
+
+      <div class="dash-stats">
+        <div class="dash-stat">
+          <div class="ds-k"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg>Speso con Peter</div>
+          <div class="ds-v">€ 1.284</div>
+          <div class="ds-s">su 8 ordini · da gennaio 2023</div>
+        </div>
+        <div class="dash-stat">
+          <div class="ds-k"><svg viewBox="0 0 24 24"><path d="M8 2h8M9 2v4.5L5 14a4 4 0 0 0 3.7 5.5h6.6A4 4 0 0 0 19 14l-4-7.5V2"/></svg>Bottiglie ricevute</div>
+          <div class="ds-v">62</div>
+          <div class="ds-s">di cui 42 dalla Valtellina</div>
+        </div>
+        <div class="dash-stat">
+          <div class="ds-k"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 6 20.4l1.4-6.8L2.3 9l6.9-.7z"/></svg>Punti Carta Peter</div>
+          <div class="ds-v">640</div>
+          <div class="ds-s"><b>+ 142</b> dall'ultimo ordine</div>
+        </div>
+        <div class="dash-stat">
+          <div class="ds-k"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M3 7l3-4h12l3 4M12 11v5"/></svg>Prossima box</div>
+          <div class="ds-v">1 giu</div>
+          <div class="ds-s">Nebbiolo di montagna</div>
+        </div>
+      </div>
+
+      <div class="loyalty">
+        <div class="loyalty-top">
+          <div class="lt-l">Carta Peter · livello Sassella</div>
+          <div class="lt-r"><strong>360 punti</strong> al livello Sforzato</div>
+        </div>
+        <div class="loyalty-bar"><i style="width: 64%;"></i></div>
+        <div class="loyalty-foot">
+          <span>640 / 1000 punti</span>
+          <span>Sforzato → spedizione prioritaria sempre gratuita</span>
+        </div>
+      </div>
+
+      <div class="dash-layout">
+
+        <!-- NAV TAB -->
+        <nav class="dash-nav">
+          <button class="active" data-tab="ordini">
+            <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+            Ordini<span class="tag">8</span>
+          </button>
+          <button data-tab="cantina">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 11c0 5.4-8 10-8 10z"/></svg>
+            La mia Cantina<span class="tag" id="tab-wish-count">0</span>
+          </button>
+          <button data-tab="club">
+            <svg viewBox="0 0 24 24"><path d="M8 22h8M12 16v6M5 3h14l-1 9a6 6 0 0 1-12 0z"/></svg>
+            Wine Club
+          </button>
+          <button data-tab="dati">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            Dati personali
+          </button>
+          <button data-tab="gift">
+            <svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7S9 2 6.5 4 9 7 12 7zM12 7s3-5 5.5-3S15 7 12 7z"/></svg>
+            Gift Card
+          </button>
+        </nav>
+
+        <!-- PANNELLI -->
+        <div class="dash-panels">
+
+          <!-- ORDINI -->
+          <div class="dash-panel active" data-panel="ordini">
+            <h2 class="panel-title">I miei ordini</h2>
+            <p class="panel-sub">Storico dei tuoi acquisti nell'enoteca di Peter. Tocca un ordine per i dettagli.</p>
+
+            <div class="order">
+              <div class="order-top">
+                <div><div class="ot-k">Ordine</div><div class="ot-v">#PW-2026-0148</div></div>
+                <div><div class="ot-k">Data</div><div class="ot-v">18 mag 2026</div></div>
+                <div><div class="ot-k">Totale</div><div class="ot-v">€ 142,80</div></div>
+                <div><span class="order-status shipped"><span class="sdot"></span>In consegna</span></div>
+              </div>
+              <div class="order-items">
+                <div class="order-line"><div class="ol-name">Sassella Stella Retica <span>· Ar.Pe.Pe. · ×2</span></div><div class="ol-price">€ 68,00</div></div>
+                <div class="order-line"><div class="ol-name">Sforzato di Valtellina <span>· Nino Negri · ×1</span></div><div class="ol-price">€ 46,00</div></div>
+                <div class="order-line"><div class="ol-name">Trento DOC Brut <span>· Ferrari · ×1</span></div><div class="ol-price">€ 28,80</div></div>
+              </div>
+              <div class="order-foot">
+                <div class="of-total">Totale ordine <strong>€ 142,80</strong> · spedizione gratuita</div>
+                <div class="of-actions"><button class="btn-tiny">Traccia spedizione</button><button class="btn-tiny">Riordina</button></div>
+              </div>
+            </div>
+
+            <div class="order">
+              <div class="order-top">
+                <div><div class="ot-k">Ordine</div><div class="ot-v">#PW-2026-0102</div></div>
+                <div><div class="ot-k">Data</div><div class="ot-v">2 apr 2026</div></div>
+                <div><div class="ot-k">Totale</div><div class="ot-v">€ 89,00</div></div>
+                <div><span class="order-status delivered"><span class="sdot"></span>Consegnato</span></div>
+              </div>
+              <div class="order-items">
+                <div class="order-line"><div class="ol-name">Inferno Riserva <span>· Conti Sertoli Salis · ×2</span></div><div class="ol-price">€ 56,00</div></div>
+                <div class="order-line"><div class="ol-name">Grumello <span>· Rainoldi · ×1</span></div><div class="ol-price">€ 33,00</div></div>
+              </div>
+              <div class="order-foot">
+                <div class="of-total">Totale ordine <strong>€ 89,00</strong> · spedizione gratuita</div>
+                <div class="of-actions"><button class="btn-tiny">Scarica fattura</button><button class="btn-tiny">Riordina</button></div>
+              </div>
+            </div>
+
+            <div class="order">
+              <div class="order-top">
+                <div><div class="ot-k">Ordine</div><div class="ot-v">#PW-2025-0917</div></div>
+                <div><div class="ot-k">Data</div><div class="ot-v">12 dic 2025</div></div>
+                <div><div class="ot-k">Totale</div><div class="ot-v">€ 234,00</div></div>
+                <div><span class="order-status delivered"><span class="sdot"></span>Consegnato</span></div>
+              </div>
+              <div class="order-items">
+                <div class="order-line"><div class="ol-name">Cofanetto regalo "Valle" <span>· 3 bottiglie · ×4</span></div><div class="ol-price">€ 196,00</div></div>
+                <div class="order-line"><div class="ol-name">Sciatt box + Bitto DOP <span>· ×1</span></div><div class="ol-price">€ 38,00</div></div>
+              </div>
+              <div class="order-foot">
+                <div class="of-total">Totale ordine <strong>€ 234,00</strong> · regali di Natale</div>
+                <div class="of-actions"><button class="btn-tiny">Scarica fattura</button><button class="btn-tiny">Riordina</button></div>
+              </div>
+            </div>
+
+            <div class="order">
+              <div class="order-top">
+                <div><div class="ot-k">Ordine</div><div class="ot-v">#PW-2025-0744</div></div>
+                <div><div class="ot-k">Data</div><div class="ot-v">3 ott 2025</div></div>
+                <div><div class="ot-k">Totale</div><div class="ot-v">€ 61,00</div></div>
+                <div><span class="order-status delivered"><span class="sdot"></span>Consegnato</span></div>
+              </div>
+              <div class="order-items">
+                <div class="order-line"><div class="ol-name">Rosso di Valtellina <span>· Mamete Prevostini · ×3</span></div><div class="ol-price">€ 51,00</div></div>
+                <div class="order-line"><div class="ol-name">Spedizione <span>· sotto soglia</span></div><div class="ol-price">€ 9,00</div></div>
+              </div>
+              <div class="order-foot">
+                <div class="of-total">Totale ordine <strong>€ 61,00</strong></div>
+                <div class="of-actions"><button class="btn-tiny">Scarica fattura</button><button class="btn-tiny">Riordina</button></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CANTINA (wishlist da localStorage) -->
+          <div class="dash-panel" data-panel="cantina">
+            <h2 class="panel-title">La mia Cantina</h2>
+            <p class="panel-sub">I vini che hai salvato dall'enoteca toccando il cuore. Aggiungili al carrello quando vuoi.</p>
+            <div id="cellar-mount"></div>
+            <div class="cellar-tip">
+              <div class="ct-ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+              <div class="ct-body">
+                <div class="ct-t">Non sai da dove ripartire?</div>
+                <div class="ct-s">Lascia che sia Peter a guidarti: rispondi a tre domande e trova l'etichetta giusta per stasera.</div>
+              </div>
+              <a href="trova-vino.html" class="btn-tiny">Trova il tuo vino</a>
+            </div>
+          </div>
+
+          <!-- WINE CLUB -->
+          <div class="dash-panel" data-panel="club">
+            <h2 class="panel-title">Abbonamento Wine Club</h2>
+            <p class="panel-sub">Lo stato del tuo abbonamento, la prossima box e le opzioni di gestione.</p>
+
+            <div class="club-status">
+              <div>
+                <div class="cs-plan"><span class="dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent-2);margin-right:8px;vertical-align:middle;"></span>ABBONAMENTO ATTIVO</div>
+                <div class="cs-title">Piano Valle · mensile</div>
+                <div class="cs-meta">3 bottiglie al mese selezionate da Peter · prossimo rinnovo <strong>1 giugno 2026</strong></div>
+              </div>
+              <div class="cs-price">
+                <div class="v">€ 49</div>
+                <div class="p">/ mese</div>
+              </div>
+            </div>
+
+            <div class="club-next">
+              <div class="cn"><div class="cn-k">Prossima box</div><div class="cn-v">1 giu 2026</div></div>
+              <div class="cn"><div class="cn-k">Tema del mese</div><div class="cn-v">Nebbiolo di montagna</div></div>
+              <div class="cn"><div class="cn-k">Box ricevute</div><div class="cn-v">14 consegne</div></div>
+            </div>
+
+            <div class="club-bottles">
+              <div class="cb-head">Anteprima · cosa trovi nella box di giugno</div>
+              <div class="cb-list">
+                <div class="cb"><div class="cb-r">Sassella · 2019</div><div class="cb-n">Le Tense</div><div class="cb-c">Ar.Pe.Pe. · Nebbiolo</div></div>
+                <div class="cb"><div class="cb-r">Grumello · 2020</div><div class="cb-n">Buon Consiglio</div><div class="cb-c">Rainoldi · Nebbiolo</div></div>
+                <div class="cb"><div class="cb-r">Valtellina · 2021</div><div class="cb-n">Inferno</div><div class="cb-c">Conti Sertoli Salis · Nebbiolo</div></div>
+              </div>
+            </div>
+
+            <div class="club-actions">
+              <a href="wine-club.html" class="btn btn-ghost">Cambia piano</a>
+              <button class="btn-tiny">Salta la prossima box</button>
+              <button class="btn-tiny">Metti in pausa</button>
+              <button class="btn-tiny">Disdici</button>
+            </div>
+          </div>
+
+          <!-- DATI PERSONALI -->
+          <div class="dash-panel" data-panel="dati">
+            <h2 class="panel-title">Dati personali</h2>
+            <p class="panel-sub">Aggiorna i tuoi dati di contatto, spedizione e le preferenze di comunicazione.</p>
+
+            <form class="profile-form">
+              <div class="form-section-label">Anagrafica</div>
+              <div class="form-row">
+                <div class="field"><label>Nome</label><input type="text" value="Mario" /></div>
+                <div class="field"><label>Cognome</label><input type="text" value="Rossi" /></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label>Email</label><input type="email" value="mario.rossi@email.it" /></div>
+                <div class="field"><label>Telefono</label><input type="tel" value="+39 333 12 34 567" /></div>
+              </div>
+
+              <div class="form-section-label">Indirizzo di spedizione</div>
+              <div class="form-row single">
+                <div class="field"><label>Indirizzo</label><input type="text" value="Via Roma 12" /></div>
+              </div>
+              <div class="form-row triple">
+                <div class="field"><label>CAP</label><input type="text" value="23100" /></div>
+                <div class="field"><label>Città</label><input type="text" value="Sondrio" /></div>
+                <div class="field"><label>Provincia</label><input type="text" value="SO" /></div>
+              </div>
+
+              <div class="form-section-label">Preferenze</div>
+              <div class="pref-toggles">
+                <div class="pref-row">
+                  <div><div class="pr-t">Newsletter di Peter</div><div class="pr-s">Nuovi arrivi, degustazioni e codici sconto.</div></div>
+                  <label class="switch"><input type="checkbox" checked /><span class="sl"></span></label>
+                </div>
+                <div class="pref-row">
+                  <div><div class="pr-t">Avvisi "torna disponibile"</div><div class="pr-s">Ti avvisiamo quando un vino salvato torna in stock.</div></div>
+                  <label class="switch"><input type="checkbox" checked /><span class="sl"></span></label>
+                </div>
+                <div class="pref-row">
+                  <div><div class="pr-t">Promozioni via SMS</div><div class="pr-s">Offerte lampo e anteprime sul cellulare.</div></div>
+                  <label class="switch"><input type="checkbox" /><span class="sl"></span></label>
+                </div>
+              </div>
+
+              <div class="form-submit">
+                <button type="submit" class="btn btn-accent">Salva modifiche<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+                <small>Area dimostrativa: le modifiche non vengono salvate.</small>
+              </div>
+            </form>
+          </div>
+
+          <!-- GIFT CARD -->
+          <div class="dash-panel" data-panel="gift">
+            <h2 class="panel-title">Gift Card</h2>
+            <p class="panel-sub">Il saldo della tua gift card Peter e lo storico dei movimenti.</p>
+
+            <div class="gift-display">
+              <img class="gd-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+              <div class="gd-bal">
+                <div class="gb-k">Saldo disponibile</div>
+                <div class="gb-v">€ 50,00</div>
+              </div>
+              <div class="gd-code">PW-GIFT-7K4M-2026</div>
+            </div>
+
+            <div class="gift-actions">
+              <a href="enoteca.html" class="btn btn-accent">Usa nello shop<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+              <a href="gift-card.html" class="btn btn-ghost">Acquista una gift card</a>
+            </div>
+
+            <div style="margin-top: 30px;">
+              <div class="form-section-label">Aggiungi una gift card</div>
+              <div class="gift-redeem">
+                <input type="text" placeholder="Inserisci il codice (es. PW-GIFT-XXXX-XXXX)" />
+                <button class="btn btn-ghost">Riscatta</button>
+              </div>
+            </div>
+
+            <div class="gift-history">
+              <div class="form-section-label">Movimenti</div>
+              <div class="gh-row"><div><div>Ricarica gift card</div><div class="ghr-d">10 mag 2026</div></div><div class="ghr-v plus">+ € 50,00</div></div>
+              <div class="gh-row"><div><div>Ordine #PW-2026-0102</div><div class="ghr-d">2 apr 2026</div></div><div class="ghr-v minus">− € 30,00</div></div>
+              <div class="gh-row"><div><div>Regalo ricevuto da A. Bianchi</div><div class="ghr-d">15 mar 2026</div></div><div class="ghr-v plus">+ € 30,00</div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="dash-help">
+        <div class="dh-txt">
+          <div class="dh-t">Ti serve una mano con un ordine?</div>
+          <div class="dh-s">Peter e il team rispondono di persona, da Sondrio. Scrivici o passa a trovarci in Via Stelvio 51.</div>
+        </div>
+        <div class="dh-cta">
+          <a href="contact.html" class="btn btn-ghost">Contatta Peter</a>
+          <a href="faq.html" class="btn-tiny">Vai alle FAQ</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="account.html">Area cliente</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Assistenza</h5>
+      <ul>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contatti</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio · Bevi responsabilmente · Vietata la vendita ai minori di 18 anni</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+<script>
+/* ============================================================
+   ACCOUNT — area cliente demo
+   - switch login/registrazione + accesso simulato → dashboard
+   - tab dashboard (ordini, cantina, club, dati, gift)
+   - "La mia Cantina" legge la wishlist reale da localStorage
+     (peter_wishlist_v1) e i dati da window.PETER_VINI
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---- AUTH tabs (accedi / registrati) ---- */
+  const authBtns = document.querySelectorAll('.auth-tabs button');
+  const formLogin = document.getElementById('form-login');
+  const formRegister = document.getElementById('form-register');
+  const authTitle = document.getElementById('auth-title');
+  const authSub = document.getElementById('auth-sub');
+
+  authBtns.forEach(b => b.addEventListener('click', () => {
+    authBtns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const reg = b.dataset.auth === 'register';
+    formLogin.classList.toggle('active', !reg);
+    formRegister.classList.toggle('active', reg);
+    authTitle.textContent = reg ? 'Crea il tuo account' : 'Bentornato';
+    authSub.textContent = reg
+      ? 'Registrati per salvare i tuoi vini, seguire gli ordini e gestire il Wine Club.'
+      : 'Accedi alla tua area cliente per vedere ordini, vini salvati e Wine Club.';
+  }));
+
+  /* ---- accesso simulato → mostra dashboard ---- */
+  const viewAuth = document.getElementById('view-auth');
+  const viewDash = document.getElementById('view-dash');
+  function showDash() {
+    viewAuth.classList.remove('active'); viewAuth.style.display = 'none';
+    viewDash.classList.add('active');
+    renderCellar();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function showAuth() {
+    viewDash.classList.remove('active');
+    viewAuth.style.display = ''; viewAuth.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  // I form usano il submit demo di main.js (mostra "inviata"); qui agganciamo
+  // l'ingresso in dashboard in capture, prima che main.js resetti il form.
+  [formLogin, formRegister].forEach(f => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    showDash();
+  }, true));
+  document.getElementById('btn-logout').addEventListener('click', showAuth);
+
+  /* ---- TAB dashboard ---- */
+  const tabBtns = document.querySelectorAll('.dash-nav button');
+  const panels = document.querySelectorAll('.dash-panel');
+  tabBtns.forEach(b => b.addEventListener('click', () => {
+    tabBtns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const t = b.dataset.tab;
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === t));
+  }));
+
+  /* ---- LA MIA CANTINA — wishlist reale da localStorage ---- */
+  const VINI = window.PETER_VINI || [];
+  function readWishlist() {
+    try { return JSON.parse(localStorage.getItem('peter_wishlist_v1')) || []; }
+    catch (e) { return []; }
+  }
+  function writeWishlist(arr) {
+    try { localStorage.setItem('peter_wishlist_v1', JSON.stringify(arr)); } catch (e) {}
+  }
+  const euroShort = (n) => '€ ' + Number(n).toLocaleString('it-IT', { minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2 });
+
+  // mini bottiglia SVG (autoconsistente, niente dipendenze da shop.js interno)
+  function miniBottle(v) {
+    const glass = { rosso: '#3a0f10', bollicine: '#1f1a0c', bianco: '#2a2410', dolce: '#3a2410' }[v.tipo] || '#3a0f10';
+    const glass2 = { rosso: '#5e1416', bollicine: '#3a3216', bianco: '#4a4018', dolce: '#5e3a18' }[v.tipo] || '#5e1416';
+    const initials = (v.cantina || '').replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'PW';
+    return `<svg viewBox="0 0 74 230" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${v.nome}">
+      <defs><linearGradient id="ga-${v.id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${glass}"/><stop offset="0.5" stop-color="${glass2}"/><stop offset="1" stop-color="${glass}"/></linearGradient></defs>
+      <rect x="30" y="26" width="14" height="46" rx="3" fill="url(#ga-${v.id})"/>
+      <rect x="29" y="20" width="16" height="18" rx="2" fill="#7a5a2a" opacity="0.92"/>
+      <path d="M22 70 q0 -8 15 -8 q15 0 15 8 l0 128 q0 14 -15 14 l-15 0 q-15 0 -15 -14 z" fill="url(#ga-${v.id})" stroke="rgba(245,235,208,0.08)"/>
+      <rect x="26" y="78" width="5" height="110" rx="3" fill="rgba(245,235,208,0.10)"/>
+      <rect x="18" y="124" width="38" height="58" rx="2" fill="#f5ebd0" opacity="0.95"/>
+      <rect x="18" y="124" width="38" height="58" rx="2" fill="none" stroke="#cba24f" stroke-width="0.8"/>
+      <text x="37" y="148" text-anchor="middle" fill="#a01916" font-family="Geist, sans-serif" font-size="13" font-weight="600">${initials}</text>
+      <line x1="24" y1="154" x2="50" y2="154" stroke="#cba24f" stroke-width="0.7"/>
+      <text x="37" y="170" text-anchor="middle" fill="#6b1418" font-family="Geist Mono, monospace" font-size="6" letter-spacing="0.5">${(v.sottozona||'').toUpperCase().slice(0,12)}</text>
+    </svg>`;
+  }
+
+  function renderCellar() {
+    const mount = document.getElementById('cellar-mount');
+    const tabCount = document.getElementById('tab-wish-count');
+    if (!mount) return;
+    const ids = readWishlist();
+    const list = ids.map(id => VINI.find(v => v.id === id)).filter(Boolean);
+    if (tabCount) tabCount.textContent = list.length;
+
+    if (list.length === 0) {
+      mount.innerHTML = `
+        <div class="empty-state">
+          <div class="es-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 11c0 5.4-8 10-8 10z"/></svg></div>
+          <h4>La tua cantina è ancora vuota</h4>
+          <p>Salva i vini che ti incuriosiscono toccando il cuore sulle schede dell'enoteca: li ritrovi qui.</p>
+          <a href="enoteca.html" class="btn btn-accent">Esplora l'enoteca<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>`;
+      return;
+    }
+
+    mount.innerHTML = '<div class="cellar-grid">' + list.map(v => `
+      <article class="cellar-card" data-id="${v.id}">
+        <div class="cc-bottle">${miniBottle(v)}</div>
+        <div class="cc-body">
+          <div class="cc-region">${v.sottozona || v.regione}${v.annata ? ' · ' + v.annata : ''}</div>
+          <div class="cc-name">${v.nome}</div>
+          <div class="cc-cantina">${v.cantina}</div>
+          <div class="cc-foot">
+            <span class="cc-price">${euroShort(v.prezzo)}</span>
+            <button class="cc-remove" data-remove="${v.id}" aria-label="Rimuovi dalla cantina" title="Rimuovi">
+              <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>`).join('') + '</div>';
+
+    mount.querySelectorAll('[data-remove]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.remove;
+      writeWishlist(readWishlist().filter(x => x !== id));
+      // sincronizza eventuali bottoni cuore aperti altrove
+      document.querySelectorAll('[data-wish="' + id + '"]').forEach(b => b.classList.remove('active'));
+      renderCellar();
+    }));
+  }
+
+  // se l'utente è già "loggato" in questa sessione potremmo auto-mostrare la dash;
+  // per la demo partiamo sempre dalla schermata di accesso.
+})();
+</script>
+</body>
+</html>

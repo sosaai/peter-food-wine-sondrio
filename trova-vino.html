@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trova il tuo vino · Peter Food Wine & Bar — il quiz del sommelier</title>
+  <meta name="description" content="Rispondi a 5 domande e il sommelier Peter ti suggerisce il vino giusto dalla sua cantina: occasione, gusto, piatto e budget. Suggerimenti personalizzati con scheda e acquisto immediato." />
+  <meta name="keywords" content="trova vino, quiz vino, consiglio vino, abbinamento vino piatto, regalo vino, Valtellina, enoteca Sondrio, Peter Food Wine" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Trova il tuo vino · Il quiz di Peter" />
+  <meta property="og:description" content="5 domande e Peter ti suggerisce il vino giusto dalla sua cantina. Provalo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ===== TROVA-VINO — quiz (upgrade cosmetico, hook invariati) ===== */
+    .quiz-hero { position: relative; padding: clamp(120px, 16vw, 200px) 0 clamp(24px, 3vw, 44px); overflow: hidden; text-align: center; }
+    .quiz-hero .hero-glow { position: absolute; inset: 0; background:
+        radial-gradient(60% 80% at 50% 0%, rgba(160,25,22,0.24), transparent 70%),
+        radial-gradient(40% 60% at 78% 18%, rgba(203,162,79,0.10), transparent 70%); pointer-events: none; }
+    .quiz-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-gold), transparent); opacity: .6; }
+    .quiz-hero .wrap { position: relative; z-index: 1; }
+    .quiz-hero .eyebrow { justify-content: center; display: inline-block; }
+    .quiz-hero .h1 { margin-top: 6px; }
+    .quiz-hero .h1 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+
+    /* hero trust row */
+    .quiz-trust { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; margin: 26px auto 0; }
+    .quiz-trust .qt { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); }
+    .quiz-trust .qt svg { width: 15px; height: 15px; fill: none; stroke: var(--accent-2); stroke-width: 1.6; }
+    .quiz-trust .qt-sep { width: 1px; height: 14px; background: var(--border-strong); }
+
+    /* "come funziona" framing strip */
+    .quiz-how { padding: clamp(36px, 5vw, 60px) 0 0; }
+    .quiz-how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 980px; margin: 0 auto; }
+    .qh-step { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 24px 24px 26px; transition: border-color .35s var(--ease), transform .35s var(--ease); }
+    .qh-step:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+    .qh-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: var(--accent-2); }
+    .qh-step h3 { font-size: 18px; font-weight: 500; letter-spacing: 0; margin: 10px 0 6px; }
+    .qh-step p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; }
+
+    .quiz-stage { padding: clamp(28px, 4vw, 48px) 0 clamp(60px, 8vw, 110px); }
+    .quiz-shell { max-width: 860px; margin: 0 auto; }
+
+    /* progress */
+    .quiz-progress { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+    .qp-track { flex: 1; height: 5px; background: var(--bg-4); border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,.45); }
+    .qp-fill { height: 100%; width: 20%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; transition: width .55s var(--ease); box-shadow: 0 0 14px rgba(203,162,79,.45); }
+    .qp-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--fg-dim); white-space: nowrap; }
+
+    /* question card */
+    .quiz-card { position: relative; background:
+        linear-gradient(180deg, var(--bg-3), var(--bg-2)); border: 1px solid var(--border-strong); border-radius: 16px; padding: clamp(28px, 4vw, 52px);
+      box-shadow: 0 30px 70px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(245,235,208,.04); animation: qfade .5s var(--ease); }
+    .quiz-card::before { content: ""; position: absolute; inset: 0; border-radius: 16px; padding: 1px; pointer-events: none;
+      background: linear-gradient(140deg, rgba(203,162,79,.30), transparent 38%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .quiz-step-num { font-family: var(--font-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-2); }
+    .quiz-q { font-size: clamp(26px, 3.4vw, 42px); font-weight: 300; letter-spacing: 0; line-height: 1.08; margin: 10px 0 6px; }
+    .quiz-q-sub { color: var(--fg-muted); font-size: 15px; margin-bottom: 28px; max-width: 56ch; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .quiz-opt { position: relative; text-align: left; background: var(--bg-3); border: 1px solid var(--border-strong); border-radius: 12px; padding: 20px 22px; cursor: pointer; transition: all .25s var(--ease); display: flex; gap: 16px; align-items: flex-start; overflow: hidden; }
+    .quiz-opt::after { content: ""; position: absolute; right: 18px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; border: 1.5px solid var(--border-strong); transition: all .25s var(--ease); }
+    .quiz-opt:hover { border-color: var(--border-gold); transform: translateY(-2px); background: var(--bg-4); box-shadow: 0 16px 36px -24px rgba(0,0,0,.9); }
+    .quiz-opt:hover::after { border-color: var(--accent-2); }
+    .quiz-opt.sel { border-color: var(--accent-2); background: rgba(203,162,79,0.08); }
+    .quiz-opt.sel::after { border-color: var(--accent-2); background: radial-gradient(circle, var(--accent-2) 0 38%, transparent 42%); box-shadow: 0 0 12px rgba(203,162,79,.5); }
+    .qo-ico { flex: none; width: 42px; height: 42px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); display: grid; place-items: center; transition: border-color .25s var(--ease), background .25s var(--ease); }
+    .quiz-opt:hover .qo-ico, .quiz-opt.sel .qo-ico { border-color: var(--border-gold); background: rgba(203,162,79,.06); }
+    .qo-ico svg { width: 22px; height: 22px; fill: none; stroke: var(--accent-2); stroke-width: 1.6; }
+    .qo-txt { padding-right: 22px; }
+    .qo-txt b { display: block; font-size: 16px; font-weight: 500; letter-spacing: 0; }
+    .qo-txt span { font-size: 13px; color: var(--fg-dim); line-height: 1.4; }
+    .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+    .quiz-back { background: none; border: none; color: var(--fg-dim); font-family: var(--font-sans); font-size: 14px; cursor: pointer; padding: 8px 4px; transition: color .3s var(--ease); }
+    .quiz-back:hover { color: var(--fg); }
+    .quiz-back[disabled] { opacity: 0; pointer-events: none; }
+    .quiz-hint { font-size: 13px; color: var(--fg-dim); display: inline-flex; align-items: center; gap: 8px; }
+    .quiz-hint::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 8px rgba(203,162,79,.6); animation: qpulse 2.4s var(--ease) infinite; }
+    @keyframes qpulse { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+    /* results */
+    .quiz-results { display: none; }
+    .quiz-results.show { display: block; animation: qfade .6s var(--ease); }
+    @keyframes qfade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .qr-head { text-align: center; margin-bottom: 8px; }
+    .qr-head .eyebrow { justify-content: center; display: inline-block; }
+    .qr-profile { text-align: center; color: var(--fg-muted); font-size: clamp(16px,1.5vw,18px); max-width: 62ch; margin: 0 auto clamp(28px,4vw,44px); line-height: 1.6; }
+    .qr-profile b { color: var(--accent-2); font-weight: 500; }
+    .qr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .qr-card { background: linear-gradient(180deg, var(--bg-2), var(--bg-3)); border: 1px solid var(--border); border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; transition: all .3s var(--ease); position: relative; overflow: hidden; }
+    .qr-card:hover { border-color: var(--border-gold); transform: translateY(-4px); box-shadow: 0 26px 56px -34px rgba(0,0,0,.9); }
+    .qr-rank { position: absolute; top: 14px; right: 16px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; color: var(--fg-dim); }
+    .qr-card.top { border-color: var(--border-gold); box-shadow: 0 0 0 1px var(--border-gold), 0 30px 64px -36px rgba(160,25,22,.7); }
+    .qr-card.top::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 50% at 50% 0%, rgba(203,162,79,.12), transparent 70%); }
+    .qr-card.top::before { content: "LA SCELTA DI PETER"; position: absolute; top: 0; left: 0; z-index: 1; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 1.5px; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: var(--fg); padding: 5px 13px; border-radius: 0 0 10px 0; box-shadow: 0 6px 16px -6px rgba(160,25,22,.8); }
+    .qr-bottle { width: 56px; height: 152px; align-self: center; margin: 18px 0 16px; position: relative; z-index: 1; filter: drop-shadow(0 18px 22px rgba(0,0,0,.6)); transition: transform .4s var(--ease); }
+    .qr-card:hover .qr-bottle { transform: translateY(-3px) rotate(-1deg); }
+    .qr-prod { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-2); position: relative; z-index: 1; }
+    .qr-name { font-size: 21px; font-weight: 400; letter-spacing: 0; margin: 4px 0 6px; line-height: 1.15; position: relative; z-index: 1; }
+    .qr-name a:hover { color: var(--accent-2); }
+    .qr-meta { font-size: 12.5px; color: var(--fg-dim); margin-bottom: 12px; position: relative; z-index: 1; }
+    .qr-why { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; flex: 1; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 16px; position: relative; z-index: 1; }
+    .qr-why b { color: var(--accent-2); font-weight: 500; }
+    .qr-priceline { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; position: relative; z-index: 1; }
+    .qr-price { font-size: 25px; font-weight: 300; }
+    .qr-price .cur { color: var(--accent-2); font-size: .55em; vertical-align: super; margin-right: 2px; }
+    .qr-detail { font-size: 12.5px; color: var(--fg-dim); text-decoration: underline; text-underline-offset: 3px; }
+    .qr-detail:hover { color: var(--accent-2); }
+    .qr-card .btn { width: 100%; justify-content: center; position: relative; z-index: 1; }
+    .quiz-restart { text-align: center; margin-top: clamp(32px,4vw,48px); display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .quiz-restart .btn { margin: 0 !important; }
+
+    /* reassurance strip under results / quiz */
+    .quiz-assure { max-width: 860px; margin: clamp(40px,5vw,64px) auto 0; padding-top: clamp(32px,4vw,44px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .qa-item { display: flex; gap: 14px; align-items: flex-start; }
+    .qa-item svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--accent-2); stroke-width: 1.5; margin-top: 2px; }
+    .qa-item b { display: block; font-size: 14.5px; font-weight: 500; margin-bottom: 3px; }
+    .qa-item p { font-size: 13px; color: var(--fg-dim); line-height: 1.5; }
+
+    /* closing CTA */
+    .quiz-cta { padding: clamp(60px,8vw,110px) 0; }
+    .quiz-cta-inner { position: relative; overflow: hidden; max-width: 1000px; margin: 0 auto; text-align: center; background: linear-gradient(160deg, var(--bg-3), var(--bg-2)); border: 1px solid var(--border-strong); border-radius: 20px; padding: clamp(40px,6vw,72px) clamp(24px,5vw,64px); }
+    .quiz-cta-inner::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 50% 0%, rgba(160,25,22,.20), transparent 70%); pointer-events: none; }
+    .quiz-cta-inner .eyebrow { justify-content: center; display: inline-block; position: relative; }
+    .quiz-cta-inner h2 { position: relative; margin: 14px 0 14px; }
+    .quiz-cta-inner h2 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .quiz-cta-inner .lede { position: relative; margin: 0 auto 30px; }
+    .quiz-cta-actions { position: relative; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+    @media (max-width: 760px) {
+      .quiz-how-grid { grid-template-columns: 1fr; }
+      .quiz-opts { grid-template-columns: 1fr; }
+      .qr-grid { grid-template-columns: 1fr; }
+      .quiz-assure { grid-template-columns: 1fr; gap: 22px; }
+      .quiz-trust .qt-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FREE SHIPPING BAR -->
+<div class="ship-bar">
+  Spedizione assicurata <strong>gratis sopra &euro; 80</strong>
+  <span class="sb-sep sb-extra">&middot;</span><span class="sb-extra">Cartone da 6 bottiglie <strong>&minus;15%</strong></span>
+  <span class="sb-sep sb-extra">&middot;</span><span class="sb-extra">Imballo anti-rottura per ogni bottiglia</span>
+</div>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="quiz-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumb" style="justify-content:center;"><a href="index.html">Home</a><span class="sep">/</span><a href="enoteca.html">Enoteca</a><span class="sep">/</span><span>Trova il tuo vino</span></div>
+    <span class="eyebrow"><span class="dot"></span>STRUMENTO &middot; IL QUIZ DEL SOMMELIER</span>
+    <h1 class="h1">Trova il<br/><em>tuo vino</em>.</h1>
+    <p class="lede" style="margin: 18px auto 0;">Cinque domande, trenta secondi. Raccontaci l'occasione, i tuoi gusti e cosa porti in tavola: Peter, sommelier AIS, sceglie per te le tre etichette giuste dalla sua cantina.</p>
+    <div class="quiz-trust" aria-hidden="true">
+      <span class="qt"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>Selezione del sommelier AIS</span>
+      <span class="qt-sep"></span>
+      <span class="qt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Risultato in 30 secondi</span>
+      <span class="qt-sep"></span>
+      <span class="qt"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Etichette davvero in cantina</span>
+    </div>
+  </div>
+</header>
+
+<!-- COME FUNZIONA -->
+<section class="quiz-how">
+  <div class="wrap">
+    <div class="quiz-how-grid reveal">
+      <div class="qh-step">
+        <span class="qh-num">01 — RACCONTACI</span>
+        <h3>Rispondi a 5 domande</h3>
+        <p>Occasione, gusto, piatto, budget e quanto ami il territorio. Niente termini da addetti ai lavori.</p>
+      </div>
+      <div class="qh-step">
+        <span class="qh-num">02 — PETER SCEGLIE</span>
+        <h3>Il sommelier abbina</h3>
+        <p>Lo stesso metodo che Peter usa in sala incrocia le tue risposte con la cantina, etichetta per etichetta.</p>
+      </div>
+      <div class="qh-step">
+        <span class="qh-num">03 — PORTI A CASA</span>
+        <h3>Tre vini, pronti da ordinare</h3>
+        <p>Tre proposte con il perché di ognuna, la scheda completa e l'acquisto immediato. Spedizione assicurata.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-stage">
+  <div class="wrap">
+    <div class="quiz-shell">
+
+      <!-- progress -->
+      <div class="quiz-progress" id="quiz-progress">
+        <span class="qp-label" id="qp-label">Domanda 1 / 5</span>
+        <div class="qp-track"><div class="qp-fill" id="qp-fill"></div></div>
+      </div>
+
+      <!-- question -->
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-step-num" id="quiz-step-num">Passo 01</div>
+        <h2 class="quiz-q" id="quiz-q">Domanda</h2>
+        <p class="quiz-q-sub" id="quiz-q-sub"></p>
+        <div class="quiz-opts" id="quiz-opts"></div>
+        <div class="quiz-nav">
+          <button class="quiz-back" id="quiz-back" disabled>&larr; Indietro</button>
+          <span class="quiz-hint">Tocca una risposta per continuare</span>
+        </div>
+      </div>
+
+      <!-- results -->
+      <div class="quiz-results" id="quiz-results">
+        <div class="qr-head">
+          <span class="eyebrow"><span class="dot"></span>IL VERDETTO DI PETER</span>
+        </div>
+        <p class="qr-profile" id="qr-profile"></p>
+        <div class="qr-grid" id="qr-grid"></div>
+        <div class="quiz-restart">
+          <button class="btn btn-ghost" id="quiz-restart">Rifai il quiz</button>
+          <a href="enoteca.html" class="btn btn-primary" style="margin-left:10px;">Esplora tutta l'enoteca<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <!-- reassurance -->
+      <div class="quiz-assure reveal">
+        <div class="qa-item">
+          <svg viewBox="0 0 24 24"><path d="M3 8h13l5 5v3h-3M3 8v9h2"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
+          <div><b>Spedizione assicurata</b><p>Gratis sopra &euro; 80, imballo anti-rottura per ogni bottiglia. Consegna in 48&ndash;72 h.</p></div>
+        </div>
+        <div class="qa-item">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <div><b>Un dubbio sull'abbinamento?</b><p>Scrivi a Peter: ti risponde di persona e affina il consiglio sul tuo menu.</p></div>
+        </div>
+        <div class="qa-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2 9.2 8.6 2 9.3l5.4 4.8L5.8 21 12 17.3 18.2 21l-1.6-6.9L22 9.3l-7.2-.7z"/></svg>
+          <div><b>Solo etichette selezionate</b><p>Niente algoritmo cieco: ogni vino in cantina è scelto e assaggiato dal sommelier.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="quiz-cta">
+  <div class="wrap">
+    <div class="quiz-cta-inner reveal">
+      <span class="eyebrow"><span class="dot"></span>NON SOLO ALGORITMI</span>
+      <h2 class="h2">Il consiglio giusto<br/>nasce da una <em>persona</em>.</h2>
+      <p class="lede" style="text-align:center;">Il quiz ti orienta in trenta secondi. Ma se cerchi il vino perfetto per una serata speciale, Peter &mdash; sommelier AIS &mdash; ascolta, assaggia e sceglie con te. In enoteca o per la tua tavola.</p>
+      <div class="quiz-cta-actions">
+        <a href="contact.html" class="btn btn-primary">Chiedi a Peter<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a href="degustazioni.html" class="btn btn-ghost">Prenota una degustazione</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- alcohol disclaimer -->
+<div class="age-disclaimer">
+  <div class="inner">
+    <div class="badge18">18+</div>
+    <p>La vendita di alcolici è vietata ai minori di 18 anni. <strong>Bevi responsabilmente.</strong> I suggerimenti del quiz sono indicativi e pensati per orientare la scelta; per un consiglio su misura scrivi a Peter. Prezzi e disponibilità possono variare.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Spedizione vini in tutta Italia.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="vignaioli.html">I Vignaioli</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="confronta.html">Confronta vini</a></li>
+        <li><a href="trova-vino.html">Trova il tuo vino</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Spedizioni</h5>
+      <ul>
+        <li><p>Gratis sopra &euro; 80</p></li>
+        <li><p>Altrimenti &euro; 9 assicurata</p></li>
+        <li><p>Consegna in 48&ndash;72 h</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Peter Food Wine &amp; Bar &middot; Sondrio &middot; Vendita vietata ai minori di 18 anni</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <span>P.IVA &middot; Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+(function () {
+  'use strict';
+  var VINI = window.PETER_VINI || [];
+  var byId = function (id) { return VINI.find(function (v) { return v.id === id; }); };
+  var euro = function (n) { return Number(n).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var glassColor = { rosso: '#7d1b16', bollicine: '#3a3216', bianco: '#4a4018', dolce: '#5e3a18' };
+
+  var ICONS = {
+    cena: '<svg viewBox="0 0 24 24"><path d="M3 3v7a3 3 0 0 0 3 3v8M6 3v6M9 3v6M9 3v18M17 3c-2 0-3 2-3 5s1 4 3 4v9"/></svg>',
+    regalo: '<svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7S9 2 6.5 3.5 12 7 12 7zM12 7s3-5 5.5-3.5S12 7 12 7z"/></svg>',
+    aperitivo: '<svg viewBox="0 0 24 24"><path d="M5 3h14l-7 9zM12 12v7M8 21h8"/></svg>',
+    meditazione: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 3v9l6 3"/></svg>',
+    rosso_strut: '<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a4 4 0 0 1-6 0zM12 14v5M9 21h6"/></svg>',
+    fresco: '<svg viewBox="0 0 24 24"><path d="M12 2v20M5 5l14 14M5 19 19 5M2 12h20"/></svg>',
+    bolle: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="1.5"/><circle cx="14" cy="6" r="1.2"/><circle cx="12" cy="11" r="1"/><path d="M7 14h10l-1 6H8z"/></svg>',
+    dolce: '<svg viewBox="0 0 24 24"><path d="M5 10h14l-1.5 10h-11zM7 10a5 5 0 0 1 10 0M12 3v3"/></svg>',
+    pesce: '<svg viewBox="0 0 24 24"><path d="M3 12c4-5 12-5 16 0-4 5-12 5-16 0zM18 12l3-3v6zM8 12h.01"/></svg>',
+    carne: '<svg viewBox="0 0 24 24"><path d="M15 4a6 6 0 0 0-6 8l-4 4a2.8 2.8 0 0 0 4 4l4-4a6 6 0 0 0 8-6 6 6 0 0 0-6-6z"/></svg>',
+    formaggi: '<svg viewBox="0 0 24 24"><path d="M3 13 13 4l8 4v5H3zM3 13h18M8 16v.01M12 16v.01M16 16v.01"/></svg>',
+    salumi: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="11" cy="15" r="0.8"/></svg>',
+    euro1: '<svg viewBox="0 0 24 24"><path d="M17 7a6 6 0 1 0 0 10M4 10h8M4 14h7"/></svg>',
+    euro2: '<svg viewBox="0 0 24 24"><path d="M17 6a7 7 0 1 0 0 12M3 10h9M3 14h8"/></svg>',
+    euro3: '<svg viewBox="0 0 24 24"><path d="M18 5a8 8 0 1 0 0 14M2 10h10M2 14h9"/></svg>'
+  };
+
+  // Each option carries scoring "tags" applied to wines.
+  var QUESTIONS = [
+    {
+      q: "Per quale occasione?",
+      sub: "Dimmi il contesto: il vino giusto cambia parecchio tra una cena e un regalo.",
+      key: "occasione",
+      opts: [
+        { v: "cena", t: "Una cena", d: "A tavola, in famiglia o con amici", ico: "cena" },
+        { v: "aperitivo", t: "Un aperitivo", d: "Bollicine e salumi, niente fretta", ico: "aperitivo" },
+        { v: "regalo", t: "Un regalo", d: "Voglio fare bella figura", ico: "regalo" },
+        { v: "meditazione", t: "Da meditazione", d: "Un grande vino da gustare lentamente", ico: "meditazione" }
+      ]
+    },
+    {
+      q: "Che tipo di vino ami?",
+      sub: "Il tuo gusto di base. Non c'è risposta sbagliata.",
+      key: "gusto",
+      opts: [
+        { v: "rosso_strut", t: "Rosso strutturato", d: "Corpo, tannino, profondità", ico: "rosso_strut" },
+        { v: "fresco", t: "Fresco e slanciato", d: "Beva agile, acidità, finezza", ico: "fresco" },
+        { v: "bolle", t: "Bollicine", d: "Metodo classico, perlage fine", ico: "bolle" },
+        { v: "dolce", t: "Dolce / da dessert", d: "Passiti e vini da fine pasto", ico: "dolce" }
+      ]
+    },
+    {
+      q: "Cosa porti in tavola?",
+      sub: "Il piatto da abbinare: è qui che il sommelier fa la differenza.",
+      key: "piatto",
+      opts: [
+        { v: "carne", t: "Carni rosse e brasati", d: "Selvaggina, arrosti, pizzoccheri", ico: "carne" },
+        { v: "pesce", t: "Pesce e crudi", d: "Crostacei, risotti, frutti di mare", ico: "pesce" },
+        { v: "salumi", t: "Salumi e aperitivo", d: "Bresaola, taglieri, sciatt", ico: "salumi" },
+        { v: "formaggi", t: "Formaggi", d: "Stagionati, erborinati, fine pasto", ico: "formaggi" }
+      ]
+    },
+    {
+      q: "Quanto vuoi spendere?",
+      sub: "A bottiglia. Ho ottime etichette in ogni fascia.",
+      key: "budget",
+      opts: [
+        { v: "basso", t: "Fino a € 30", d: "Qualità quotidiana e regali furbi", ico: "euro1" },
+        { v: "medio", t: "€ 30 – € 60", d: "Bottiglie importanti per le occasioni", ico: "euro2" },
+        { v: "alto", t: "Oltre € 60", d: "Grandi vini e pezzi da collezione", ico: "euro3" }
+      ]
+    },
+    {
+      q: "Quanto ami il territorio?",
+      sub: "Quasi tutta la mia anima è in Valtellina, ma ho tesori da tutto il mondo.",
+      key: "territorio",
+      opts: [
+        { v: "valtellina", t: "Voglio la Valtellina", d: "Nebbiolo di montagna, viticoltura eroica", ico: "rosso_strut" },
+        { v: "italia", t: "Grandi italiani", d: "Le icone da tutta la penisola", ico: "carne" },
+        { v: "mondo", t: "Apertura sul mondo", d: "Champagne e grandi esteri", ico: "bolle" },
+        { v: "sorpresa", t: "Sorprendimi tu", d: "Mi fido del sommelier", ico: "regalo" }
+      ]
+    }
+  ];
+
+  var answers = {};
+  var step = 0;
+
+  var elCard = document.getElementById('quiz-card');
+  var elResults = document.getElementById('quiz-results');
+  var elOpts = document.getElementById('quiz-opts');
+  var elQ = document.getElementById('quiz-q');
+  var elQSub = document.getElementById('quiz-q-sub');
+  var elStepNum = document.getElementById('quiz-step-num');
+  var elBack = document.getElementById('quiz-back');
+  var elFill = document.getElementById('qp-fill');
+  var elPLabel = document.getElementById('qp-label');
+  var elProgress = document.getElementById('quiz-progress');
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function renderStep() {
+    var Q = QUESTIONS[step];
+    elStepNum.textContent = 'Passo ' + pad(step + 1);
+    elQ.textContent = Q.q;
+    elQSub.textContent = Q.sub;
+    elPLabel.textContent = 'Domanda ' + (step + 1) + ' / ' + QUESTIONS.length;
+    elFill.style.width = ((step) / QUESTIONS.length * 100 + 8) + '%';
+    elBack.disabled = step === 0;
+    elOpts.innerHTML = Q.opts.map(function (o) {
+      var sel = answers[Q.key] === o.v ? ' sel' : '';
+      return '<button class="quiz-opt' + sel + '" data-val="' + o.v + '">' +
+        '<span class="qo-ico">' + (ICONS[o.ico] || '') + '</span>' +
+        '<span class="qo-txt"><b>' + o.t + '</b><span>' + o.d + '</span></span></button>';
+    }).join('');
+    elOpts.querySelectorAll('.quiz-opt').forEach(function (b) {
+      b.addEventListener('click', function () {
+        answers[Q.key] = b.dataset.val;
+        if (step < QUESTIONS.length - 1) { step++; renderStep(); }
+        else { showResults(); }
+      });
+    });
+  }
+
+  // SCORING: build a score per wine from answers
+  function scoreWine(v) {
+    var s = 0;
+    var a = answers;
+    // occasione
+    if (a.occasione === 'cena') { if (v.tipo === 'rosso') s += 3; if (v.valtellina) s += 1; }
+    if (a.occasione === 'aperitivo') { if (v.tipo === 'bollicine') s += 4; if (v.tipo === 'bianco') s += 2; if (v.prezzo <= 35) s += 1; }
+    if (a.occasione === 'regalo') { if (v.consigliatoPeter) s += 2; if (v.premi && v.premi.length) s += 2; if (v.prezzo >= 35) s += 1; }
+    if (a.occasione === 'meditazione') { if (v.tipo === 'dolce') s += 3; if (v.gradazione >= 14.5) s += 2; if (v.sottozona && /Sforzato|Sforzato DOCG/.test(v.sottozona)) s += 3; if (v.prezzo >= 50) s += 1; }
+    // gusto
+    if (a.gusto === 'rosso_strut') { if (v.tipo === 'rosso') s += 3; if (v.gradazione >= 14) s += 2; if (/Sforzato|Amarone|Barolo|Brunello/i.test((v.sottozona||'') + (v.nome||''))) s += 2; }
+    if (a.gusto === 'fresco') { if (v.tipo === 'rosso' && v.gradazione <= 13.5) s += 3; if (v.tipo === 'bianco') s += 2; if (/Sassella|Valgella|Grumello|Rosso di Valtellina/i.test(v.sottozona||'')) s += 2; }
+    if (a.gusto === 'bolle') { if (v.tipo === 'bollicine') s += 5; }
+    if (a.gusto === 'dolce') { if (v.tipo === 'dolce') s += 5; }
+    // piatto
+    if (a.piatto === 'carne') { if (v.tipo === 'rosso') s += 3; if (v.gradazione >= 14) s += 1; }
+    if (a.piatto === 'pesce') { if (v.tipo === 'bianco') s += 3; if (v.tipo === 'bollicine') s += 3; }
+    if (a.piatto === 'salumi') { if (v.tipo === 'bollicine') s += 2; if (/Sassella|Valgella|Grumello|Rosso di Valtellina/i.test(v.sottozona||'')) s += 3; if (v.prezzo <= 35) s += 1; }
+    if (a.piatto === 'formaggi') { if (v.tipo === 'dolce') s += 3; if (v.tipo === 'rosso' && v.gradazione >= 14) s += 2; if (/erborinati|stagionati/i.test((v.abbinamenti||[]).join(' '))) s += 2; }
+    // budget
+    if (a.budget === 'basso') { s += v.prezzo <= 30 ? 3 : (v.prezzo <= 45 ? 0 : -4); }
+    if (a.budget === 'medio') { s += (v.prezzo > 30 && v.prezzo <= 60) ? 3 : (v.prezzo <= 30 ? 1 : -2); }
+    if (a.budget === 'alto') { s += v.prezzo > 60 ? 3 : (v.prezzo > 45 ? 1 : -1); }
+    // territorio
+    if (a.territorio === 'valtellina') { s += v.valtellina ? 4 : -2; }
+    if (a.territorio === 'italia') { s += (v.paese === 'Italia' && !v.valtellina) ? 3 : 0; }
+    if (a.territorio === 'mondo') { s += (v.paese && v.paese !== 'Italia') ? 4 : -1; }
+    if (a.territorio === 'sorpresa') { if (v.consigliatoPeter) s += 2; }
+    // gentle boost for Peter's picks & stock availability
+    if (v.consigliatoPeter) s += 0.5;
+    if (v.stock <= 2) s -= 0.5;
+    return s;
+  }
+
+  function profileText() {
+    var a = answers;
+    var occ = { cena: 'una cena', aperitivo: 'un aperitivo', regalo: 'un regalo', meditazione: 'un momento di meditazione' }[a.occasione] || 'la tua occasione';
+    var gst = { rosso_strut: 'rossi strutturati e profondi', fresco: 'vini freschi e slanciati', bolle: 'le bollicine', dolce: 'i vini dolci' }[a.gusto] || 'il tuo gusto';
+    var ter = { valtellina: 'con il cuore in Valtellina', italia: 'tra le grandi icone italiane', mondo: 'con uno sguardo sul mondo', sorpresa: 'fidandoti del mio istinto' }[a.territorio] || '';
+    return 'Cerchi un vino per <b>' + occ + '</b>, ami <b>' + gst + '</b> ' + ter + '. Ecco le tre etichette che sceglierei per te &mdash; partendo dalla mia preferita.';
+  }
+
+  function bottle(v) {
+    var c = glassColor[v.tipo] || '#7d1b16';
+    return '<svg class="qr-bottle" viewBox="0 0 40 120" aria-hidden="true"><rect x="14" y="2" width="12" height="8" rx="1.5" fill="#cba24f"/><path d="M14 8h12v6c0 4 1 7 4 12 3 5 4 9 4 16v70c0 4-3 6-6 6H12c-3 0-6-2-6-6V42c0-7 1-11 4-16 3-5 4-8 4-12z" fill="' + c + '" stroke="rgba(255,255,255,0.1)"/><rect x="9" y="58" width="22" height="32" rx="1" fill="#f5ebd0" opacity="0.95"/><text x="20" y="78" text-anchor="middle" fill="#a01916" font-family="Geist Mono, monospace" font-size="7" font-weight="600">' + (v.cantina.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'PW') + '</text></svg>';
+  }
+
+  function whyText(v, rank) {
+    var a = answers;
+    var bits = [];
+    if (a.gusto === 'rosso_strut' && v.tipo === 'rosso') bits.push('un rosso di carattere, proprio come piace a te');
+    if (a.gusto === 'fresco' && v.gradazione <= 13.5) bits.push('beva fresca e slanciata');
+    if (a.gusto === 'bolle' && v.tipo === 'bollicine') bits.push('metodo classico dal perlage fine');
+    if (a.gusto === 'dolce' && v.tipo === 'dolce') bits.push('dolcezza elegante da fine pasto');
+    if (a.piatto === 'carne') bits.push('perfetto su ' + (v.abbinamenti[0] || 'carni rosse').toLowerCase());
+    if (a.piatto === 'pesce') bits.push('ideale con ' + (v.abbinamenti[0] || 'pesce').toLowerCase());
+    if (a.piatto === 'salumi') bits.push('da aperitivo con ' + (v.abbinamenti[0] || 'salumi').toLowerCase());
+    if (a.piatto === 'formaggi') bits.push('si esalta sui formaggi');
+    if (a.occasione === 'regalo' && v.premi && v.premi.length) bits.push('premiato (' + v.premi[0] + '): fa sempre bella figura');
+    if (a.territorio === 'valtellina' && v.valtellina) bits.push('Nebbiolo di montagna della nostra valle');
+    if (!bits.length) bits.push(v.descrizione);
+    var lead = rank === 0 ? 'La mia prima scelta: ' : (rank === 1 ? 'Un\'ottima alternativa: ' : 'E se vuoi osare: ');
+    var sentence = bits.slice(0, 2).join(', ') + '.';
+    return '<b>' + lead + '</b>' + sentence.charAt(0).toUpperCase() + sentence.slice(1);
+  }
+
+  function showResults() {
+    elFill.style.width = '100%';
+    elPLabel.textContent = 'Completato!';
+    var ranked = VINI.map(function (v) { return { v: v, s: scoreWine(v) }; })
+      .sort(function (x, y) { return y.s - x.s || y.v.consigliatoPeter - x.v.consigliatoPeter; });
+    // ensure variety: take top 3 but avoid 3x identical cantina if possible
+    var top = [];
+    var seenCantina = {};
+    for (var i = 0; i < ranked.length && top.length < 3; i++) {
+      var v = ranked[i].v;
+      if (top.length === 2 || !seenCantina[v.cantina] || ranked[i].s > 6) {
+        top.push(v); seenCantina[v.cantina] = true;
+      }
+    }
+    while (top.length < 3) { top.push(ranked[top.length].v); }
+
+    document.getElementById('qr-profile').innerHTML = profileText();
+    var grid = document.getElementById('qr-grid');
+    grid.innerHTML = top.map(function (v, i) {
+      var an = v.annata ? ' ' + v.annata : ' · s.a.';
+      var det = v.dettaglio || 'enoteca.html';
+      var nameMarkup = v.dettaglio ? '<a href="' + det + '">' + v.nome + '</a>' : v.nome;
+      return '<div class="qr-card' + (i === 0 ? ' top' : '') + '">' +
+        '<span class="qr-rank">' + pad(i + 1) + ' / 03</span>' +
+        bottle(v) +
+        '<div class="qr-prod">' + v.cantina + '</div>' +
+        '<div class="qr-name">' + nameMarkup + '</div>' +
+        '<div class="qr-meta">' + v.regione + (v.sottozona ? ' · ' + v.sottozona : '') + an + ' · ' + String(v.gradazione).replace('.', ',') + '%</div>' +
+        '<div class="qr-why">' + whyText(v, i) + '</div>' +
+        '<div class="qr-priceline"><div class="qr-price"><span class="cur">€</span>' + euro(v.prezzo) + '</div>' +
+        (v.dettaglio ? '<a class="qr-detail" href="' + det + '">Scheda completa →</a>' : '') + '</div>' +
+        '<button class="btn btn-accent" data-add="' + v.id + '">Aggiungi al carrello<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>' +
+        '</div>';
+    }).join('');
+
+    grid.querySelectorAll('[data-add]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (window.PeterShop && window.PeterShop.addToCart) window.PeterShop.addToCart(b.dataset.add, 1, b);
+      });
+    });
+
+    elCard.style.display = 'none';
+    elProgress.style.display = 'none';
+    elResults.classList.add('show');
+    elResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  elBack.addEventListener('click', function () { if (step > 0) { step--; renderStep(); } });
+  document.getElementById('quiz-restart').addEventListener('click', function () {
+    answers = {}; step = 0;
+    elResults.classList.remove('show');
+    elCard.style.display = '';
+    elProgress.style.display = '';
+    renderStep();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  renderStep();
+})();
+</script>
+</body>
+</html>

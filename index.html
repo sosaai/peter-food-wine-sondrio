@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peter Food Wine & Bar — Enoteca con cucina, caffetteria e aperitivi · Sondrio</title>
+  <meta name="description" content="Peter Food Wine & Bar — l'enoteca con cucina di Sondrio. Caffetteria al mattino, aperitivo in cantina, tavola fredda e cucina valtellinese. 500 etichette, 80 valtellinesi. Via Stelvio 51, Sondrio. 4,4★ su 528 recensioni." />
+  <meta name="keywords" content="enoteca Sondrio, wine bar Sondrio, aperitivo Sondrio, caffetteria Sondrio, Peter Food Wine, vino Valtellina, Sassella, Inferno, Grumello, Sforzato, bresaola, sciatt" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Peter Food Wine & Bar — Enoteca con cucina · Sondrio" />
+  <meta property="og:description" content="Caffè al mattino, aperitivo in cantina, cucina valtellinese fino a sera. 500 etichette di cui 80 della Valtellina. Via Stelvio 51, Sondrio." />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* homepage — vetrina commerciale (shop / club / esperienze) */
+    .hp-engines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px; }
+    @media (max-width: 860px) { .hp-engines { grid-template-columns: 1fr; } }
+    .hp-engine { display: flex; flex-direction: column; background: var(--bg-3); border: 1px solid var(--border); border-radius: 14px; padding: 30px; transition: border-color .25s, transform .25s; }
+    .hp-engine:hover { border-color: var(--border-gold); transform: translateY(-4px); }
+    .hp-engine .hp-ico { width: 50px; height: 50px; border-radius: 12px; background: var(--bg); display: grid; place-items: center; margin-bottom: 18px; }
+    .hp-engine .hp-ico svg { width: 24px; height: 24px; stroke: var(--accent-2); fill: none; stroke-width: 1.6; }
+    .hp-engine h3 { font-size: 21px; font-weight: 500; margin-bottom: 10px; letter-spacing: 0; }
+    .hp-engine p { color: var(--fg-muted); font-size: 14.5px; line-height: 1.65; flex: 1; }
+    .hp-engine .hp-price { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--fg-dim); margin-top: 14px; }
+    .hp-engine .hp-go { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; color: var(--accent-2); font-size: 14px; font-weight: 500; }
+    .hp-engine .hp-go svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .2s; }
+    .hp-engine:hover .hp-go svg { transform: translateX(4px); }
+    .hero-proof-pill {
+      display: inline-flex; align-items: center; gap: 12px; width: fit-content;
+      padding: 10px 14px; border: 1px solid var(--border-gold); border-radius: 999px;
+      background: rgba(10,6,6,0.58); backdrop-filter: blur(10px);
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--fg);
+    }
+    .hero-proof-pill .stars { color: var(--accent-2); letter-spacing: 2px; }
+    .hero-proof-pill strong { color: var(--accent-2); font-weight: 500; }
+    .hero-actions { flex-wrap: wrap; }
+    .hp-contact-strip {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--bg-2);
+    }
+    .hp-contact-grid {
+      display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); gap: 1px;
+      background: var(--border);
+    }
+    .hp-contact-cell {
+      min-height: 112px; padding: 24px 26px; background: var(--bg-2);
+      display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    }
+    .hp-contact-cell .k {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent-2);
+    }
+    .hp-contact-cell .v { font-size: 18px; color: var(--fg); font-weight: 400; letter-spacing: 0; }
+    .hp-contact-cell .s { font-size: 13px; color: var(--fg-muted); line-height: 1.45; }
+    .hp-contact-cell.action { width: 100%; text-align: left; text-decoration: none; transition: background .25s var(--ease); }
+    .hp-contact-cell.action:hover { background: var(--bg-3); }
+    .hp-contact-cell.action .v { display: inline-flex; align-items: center; gap: 8px; }
+    .hp-contact-cell.action svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+    .hp-locale-proof { padding-top: clamp(56px, 6vw, 88px); }
+    .hp-photo-strip { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 6px; }
+    .hp-photo {
+      position: relative; min-height: clamp(220px, 25vw, 360px); overflow: hidden;
+      background: var(--bg-2); border: 1px solid var(--border);
+    }
+    .hp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.92) saturate(1.03); transition: transform .8s var(--ease), filter .45s var(--ease); }
+    .hp-photo:hover img { transform: scale(1.04); filter: brightness(1.05) saturate(1.06); }
+    .hp-photo .cap {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 18px;
+      background: linear-gradient(180deg, transparent, rgba(10,6,6,.88));
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--fg);
+    }
+    @media (max-width: 900px) {
+      .hp-contact-grid { grid-template-columns: 1fr 1fr; }
+      .hp-photo-strip { grid-template-columns: 1fr 1fr; }
+      .hp-photo { min-height: 220px; }
+    }
+    @media (max-width: 640px) {
+      .hp-contact-grid { grid-template-columns: 1fr; }
+      .hp-photo-strip { grid-template-columns: 1fr; }
+      .hero-proof-pill { font-size: 10px; align-items: flex-start; border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html" class="active">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+<!-- HERO -->
+<header class="hero hero-photo hero-home">
+  <div class="hero-photo-bg" aria-hidden="true">
+    <img src="assets/img/hero image.png" alt="La facciata serale di Peter Food Wine &amp; Bar all'angolo di Via Stelvio a Sondrio" fetchpriority="high" />
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-meta">
+    <span>EST. 2015<br/>SONDRIO · VALTELLINA</span>
+    <div class="v-line"></div>
+    <span>Via Stelvio 51<br/>23100 Sondrio</span>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-logo-badge reveal in">
+      <img src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <span>Peter Food Wine &amp; Bar</span>
+    </div>
+    <div class="hero-proof-pill reveal in"><span class="stars">★★★★★</span><span><strong>4,4 Google</strong> · 528 recensioni reali</span></div>
+    <h1 class="display reveal in">
+      Wine bar a <em>Sondrio</em><br/>per aperitivo,<br/><em>cucina e vini</em>.
+    </h1>
+    <div class="hero-bottom reveal in">
+      <div style="max-width: 560px;">
+        <p class="lede">
+          Dal 2015 in Via Stelvio 51: caffetteria al mattino, pranzo veloce, aperitivo con taglieri e cucina valtellinese fino a sera. Cinquecento etichette — ottanta della valle — e una sala reale da vedere prima di prenotare.
+        </p>
+
+        <div class="hero-social">
+          <div class="social-rating">
+            <div class="stars">★★★★★</div>
+            <div class="num"><strong>4,4</strong> · 528 recensioni Google</div>
+          </div>
+          <div class="social-divider"></div>
+          <div class="social-badge">
+            <div class="top">4 / 5 · Sluurpy</div>
+            <div class="sub">1.700 voti</div>
+          </div>
+          <div class="social-divider"></div>
+          <div class="social-badge">
+            <div class="top"><span class="star-mark">●</span> Slow Food</div>
+            <div class="sub">Bresaola di Chiavenna IGP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="reservations.html" class="btn btn-primary">
+          Prenota un tavolo
+          <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="tel:+393394478342" class="btn btn-ghost">Chiama ora</a>
+        <button type="button" class="btn btn-accent voice-assistant-trigger"><img class="assistant-logo" src="assets/img/logo-white.svg" alt="" />Parla con l'assistente virtuale</button>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Peter+Food+Wine+Bar+Via+Stelvio+51+23100+Sondrio" target="_blank" rel="noopener" class="btn btn-ghost">Apri Maps</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Scopri</span>
+    <div class="bar"></div>
+  </div>
+</header>
+
+<section class="hp-contact-strip" style="padding: 0;">
+  <div class="hp-contact-grid">
+    <div class="hp-contact-cell">
+      <div class="k">Subito utile</div>
+      <div class="v">Prenotazioni, telefono e Maps in un tap</div>
+      <div class="s">Scegli se prenotare, chiamare o arrivare direttamente in Via Stelvio.</div>
+    </div>
+    <a class="hp-contact-cell action" href="reservations.html">
+      <div class="k">Prenota</div>
+      <div class="v">Richiedi un tavolo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="s">Modulo rapido e conferma in giornata.</div>
+    </a>
+    <a class="hp-contact-cell action" href="tel:+393394478342">
+      <div class="k">Telefono</div>
+      <div class="v">339 447 8342 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="s">Per richieste immediate e tavoli last minute.</div>
+    </a>
+    <button class="hp-contact-cell action voice-assistant-trigger" type="button">
+      <div class="k">Assistente virtuale</div>
+      <div class="v"><img class="assistant-logo" src="assets/img/logo-white.svg" alt="" /> Parla con l'assistente <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="s">Vini, abbinamenti, regali e degustazioni in piu lingue.</div>
+    </button>
+    <a class="hp-contact-cell action" href="https://www.google.com/maps/dir/?api=1&destination=Peter+Food+Wine+Bar+Via+Stelvio+51+23100+Sondrio" target="_blank" rel="noopener">
+      <div class="k">Dove siamo</div>
+      <div class="v">Via Stelvio 51 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+      <div class="s">Indicazioni Google Maps gia pronte.</div>
+    </a>
+  </div>
+</section>
+
+<section class="hp-locale-proof">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>FOTO REALI · VIA STELVIO 51</span>
+        <h2 class="h2" style="margin-top: 20px;">Prima vede<br/>il locale,<br/>poi prenota.</h2>
+      </div>
+      <p class="lede">Facciata, sala, bancone, taglieri e persone: chi arriva online vede subito l'atmosfera reale del locale e sceglie con più sicurezza.</p>
+    </div>
+    <div class="hp-photo-strip reveal">
+      <a class="hp-photo" href="gallery.html"><img src="assets/img/hero image.png" alt="Facciata serale di Peter Food Wine &amp; Bar" loading="lazy" /><span class="cap">Facciata · Via Stelvio 51</span></a>
+      <a class="hp-photo" href="gallery.html"><img src="assets/img/inter.webp" alt="Bancone e sala interna di Peter Food Wine &amp; Bar" loading="lazy" /><span class="cap">Sala · banco reale</span></a>
+      <a class="hp-photo" href="gallery.html"><img src="assets/img/apee.webp" alt="Tagliere e calici al tavolo" loading="lazy" /><span class="cap">Aperitivo · tagliere</span></a>
+      <a class="hp-photo" href="gallery.html"><img src="assets/img/peter e arianna.webp" alt="Peter e Arianna davanti alla parete vini" loading="lazy" /><span class="cap">Peter &amp; Arianna</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Sforzato di Valtellina</span><span class="sep">·</span>
+    <span>Bresaola IGP</span><span class="sep">·</span>
+    <span>Caffè &amp; brioche</span><span class="sep">·</span>
+    <span>Sciatt e pizzoccheri</span><span class="sep">·</span>
+    <span>Aperitivo in cantina</span><span class="sep">·</span>
+    <span>Sassella · Inferno · Grumello</span><span class="sep">·</span>
+    <span>Bollicine Trento DOC</span><span class="sep">·</span>
+    <span>Sforzato di Valtellina</span><span class="sep">·</span>
+    <span>Bresaola IGP</span><span class="sep">·</span>
+    <span>Caffè &amp; brioche</span><span class="sep">·</span>
+    <span>Sciatt e pizzoccheri</span><span class="sep">·</span>
+    <span>Aperitivo in cantina</span><span class="sep">·</span>
+    <span>Sassella · Inferno · Grumello</span><span class="sep">·</span>
+    <span>Bollicine Trento DOC</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- I MOMENTI DI PETER (ex-"4 piatti firma" relic — RIPENSATA) -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>I MOMENTI DI PETER · 01</span>
+        <h2 class="h2" style="margin-top: 20px;">Un solo locale,<br/>quattro modi<br/>di viverlo.</h2>
+      </div>
+      <p class="lede">Da Peter non si entra solo per cena. Si entra per il primo caffè, per il calice di metà pomeriggio, per il pranzo veloce o per la sera lunga. Lo stesso bancone in legno e ottone, quattro ritmi diversi.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="moments reveal">
+
+      <div class="moment">
+        <div class="m-index">01</div>
+        <div class="m-time">07:00 → 11:30</div>
+        <div class="m-ico"><svg viewBox="0 0 48 48"><path d="M10 20h22v8a10 10 0 0 1-10 10h-2a10 10 0 0 1-10-10z"/><path d="M32 22h4a5 5 0 0 1 0 10h-4"/><path d="M16 8c-1.5 2 1.5 4 0 6M22 8c-1.5 2 1.5 4 0 6"/></svg></div>
+        <div class="m-title">Colazione</div>
+        <p class="m-desc">Caffè Mokaflor in tazza grande, brioche del forno Brusa, panettone Filippi tutto l'anno e la cioccolata al mou della casa. La caffetteria apre alle sette.</p>
+      </div>
+
+      <div class="moment">
+        <div class="m-index">02</div>
+        <div class="m-time">12:00 → 14:30</div>
+        <div class="m-ico"><svg viewBox="0 0 48 48"><path d="M24 6v18M24 24c-6 0-10-4-10-10V6h20v8c0 6-4 10-10 10z"/><path d="M24 24v18M18 42h12"/></svg></div>
+        <div class="m-title">Pranzo veloce</div>
+        <p class="m-desc">Piadine farcite a vista, tartare di Fassona a coltello, primi del giorno e il tagliere singolo. Curato ma rapido, per chi lavora dalle parti di Sondrio.</p>
+      </div>
+
+      <div class="moment">
+        <div class="m-index">03</div>
+        <div class="m-time">17:00 → 20:00</div>
+        <div class="m-ico"><svg viewBox="0 0 48 48"><path d="M12 8h24l-2 4H14zM14 12l10 14 10-14"/><path d="M24 26v12M16 38h16"/><circle cx="30" cy="15" r="2.2"/></svg></div>
+        <div class="m-title">Aperitivo &amp; Cantina</div>
+        <p class="m-desc">L'ora più amata: bolla Trento DOC o calice di Valtellina, tagliere Slow Food per due, sciatt o piadina della casa. Peter consiglia l'etichetta al tavolo.</p>
+      </div>
+
+      <div class="moment">
+        <div class="m-index">04</div>
+        <div class="m-time">20:00 → 23:00</div>
+        <div class="m-ico"><svg viewBox="0 0 48 48"><path d="M14 10h20v6a10 10 0 0 1-20 0z"/><path d="M24 26v10M17 36h14"/><path d="M30 6l1.5 3 3 .5-2 2 .5 3-3-1.5-3 1.5.5-3-2-2 3-.5z"/></svg></div>
+        <div class="m-title">Cena gourmet</div>
+        <p class="m-desc">Pizzoccheri, sciatt, polenta taragna con bresaola scottata, brasato al Sforzato. Il sabato sera la cucina resta aperta fino a tardi, con il calice in abbinamento.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CANTINA / FILOSOFIA -->
+<section style="padding-top: 0;">
+  <div class="wrap">
+    <div class="split reveal">
+      <div class="media">
+        <img src="assets/img/noonf.webp" alt="La parete delle bottiglie nella cantina di Peter Food Wine &amp; Bar" loading="lazy" />
+      </div>
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>LA CANTINA · 02</span>
+        <h2 class="h2">Cinquecento<br/>etichette, una<br/>sola regola.</h2>
+        <p class="lede">Ogni vino della carta è stato bevuto, ascoltato, scelto. Sassella, Inferno, Grumello e Sforzato dei produttori storici della Valtellina — Nino Negri, Rainoldi, ARPEPE — accanto a bollicine Trento DOC, grandi rossi d'Italia e una piccola Francia di vignaiolo.</p>
+        <p class="lede mt-4">Trenta calici cambiano ogni due settimane. In sala consigliamo il vino come si consiglia un libro: dopo averlo letto.</p>
+        <div class="quote-block">
+          <p>Il vino è uno strumento — è la cena, le persone, la sera, che decidono se è un buon vino.</p>
+          <cite>— Pietro "Peter" Silvestri, oste &amp; sommelier</cite>
+        </div>
+        <a href="omakase.html" class="btn-link mt-6">Sfoglia la carta vini<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA VINI — REGIONI (l'anima del locale) -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>L'ANIMA DEL LOCALE · 03</span>
+        <h2 class="h2" style="margin-top: 20px;">Ottanta etichette<br/>parlano valtellinese.</h2>
+      </div>
+      <p class="lede">La cantina è una mappa che parte da casa. Il cuore sono le ottanta etichette della valle — il Nebbiolo di montagna nelle sue sottozone — poi l'Italia, le bollicine e la Francia per le sere grandi.</p>
+    </div>
+
+    <div class="wine-regions reveal">
+      <div class="wine-region feat">
+        <div class="wr-name">Valtellina</div>
+        <div class="wr-count">80<span class="u">etichette</span></div>
+        <div class="wr-sub">Sassella, Inferno, Grumello, Valgella, Maroggia. Sforzato e Rosso di Valtellina. Il Nebbiolo che cresce in costiera.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-name">Bollicine</div>
+        <div class="wr-count">140<span class="u">etichette</span></div>
+        <div class="wr-sub">Trento DOC fermentati in bottiglia, Franciacorta, Champagne di vignaiolo e Prosecco di qualità.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-name">Italia</div>
+        <div class="wr-count">180<span class="u">etichette</span></div>
+        <div class="wr-sub">Barolo e Barbaresco, Brunello, Etna, Friuli, Campania. I grandi rossi e i bianchi di territorio.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-name">Francia &amp; estero</div>
+        <div class="wr-count">100<span class="u">etichette</span></div>
+        <div class="wr-sub">Borgogna, Bordeaux, Mosella, Rioja. Una piccola sezione internazionale per i giorni da ricordare.</div>
+      </div>
+    </div>
+
+    <div class="proof-row reveal" style="margin-top: 40px; justify-content: center;">
+      <div class="proof-pill"><span class="g-star">★</span> <strong>30 vini</strong> al calice, sempre</div>
+      <div class="proof-pill"><strong>−15%</strong> sulla bottiglia da asporto</div>
+      <div class="proof-pill"><strong>Degustazioni</strong> guidate da Peter</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTA PETER A CASA — vetrina shop / club / esperienze -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>PORTA PETER A CASA · SHOP</span>
+        <h2 class="h2" style="margin-top: 20px;">Non solo in sala.<br/>Anche a casa tua.</h2>
+      </div>
+      <p class="lede">La stessa cantina che trovi al bancone, adesso online: ordini una bottiglia, ti iscrivi al club o prenoti una degustazione. Spedizione in tutta Italia o ritiro a Sondrio.</p>
+    </div>
+
+    <div class="hp-engines reveal">
+      <a class="hp-engine" href="enoteca.html">
+        <div class="hp-ico"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <h3>Enoteca online</h3>
+        <p>Cinquecento etichette, ottanta della valle. Spedizione assicurata in 48 ore e sconto del 15% sul cartone da sei bottiglie.</p>
+        <div class="hp-price">DA € 16 · SPEDIZIONE GRATIS SOPRA € 80</div>
+        <span class="hp-go">Entra nello shop <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="hp-engine" href="wine-club.html">
+        <div class="hp-ico"><svg viewBox="0 0 24 24"><path d="M12 2 15 8l6 .9-4.5 4.3 1 6L12 16.5 6.5 19.2l1-6L3 8.9 9 8z"/></svg></div>
+        <h3>Wine Club</h3>
+        <p>Ogni mese una selezione firmata da Peter, recapitata a casa con le schede di degustazione scritte a mano. Disdici quando vuoi.</p>
+        <div class="hp-price">DA € 39 / MESE</div>
+        <span class="hp-go">Scopri i piani <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="hp-engine" href="degustazioni.html">
+        <div class="hp-ico"><svg viewBox="0 0 24 24"><path d="M8 2h8M8 2c0 5 1 7 4 8 3-1 4-3 4-8M12 10v8M8 22h8"/></svg></div>
+        <h3>Degustazioni &amp; regali</h3>
+        <p>Verticali di Sforzato, bollicine d'Europa, cene con il vignaiolo. Oppure regala una gift card o un'esperienza in cantina.</p>
+        <div class="hp-price">DA € 25 A PERSONA</div>
+        <span class="hp-go">Prenota un'esperienza <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section style="padding: 0;">
+  <div class="wrap">
+    <div class="facts reveal">
+      <div class="fact"><div class="num"><span data-count="11" data-suffix="">11</span><span class="unit">anni</span></div><div class="label">In Via Stelvio dal 2015</div></div>
+      <div class="fact"><div class="num"><span data-count="500">500</span><span class="unit">etichette</span></div><div class="label">In carta vini</div></div>
+      <div class="fact"><div class="num"><span data-count="4,4">4,4</span><span class="unit">★</span></div><div class="label">528 recensioni Google</div></div>
+      <div class="fact"><div class="num"><span data-count="85">85</span><span class="unit">posti</span></div><div class="label">Sala + dehors estivo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PETER — STORYTELLING con foto reale del team -->
+<section>
+  <div class="wrap">
+    <div class="peter-feature reveal">
+      <div class="pf-media">
+        <div class="ring-frame">
+          <img src="assets/img/peter e arianna.webp" alt="Peter Silvestri e Arianna davanti alla parete vini di Peter Food Wine &amp; Bar" />
+        </div>
+        <span class="label">Peter, Arianna e la squadra · Via Stelvio 51</span>
+      </div>
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>OSTE &amp; SOMMELIER · 04</span>
+        <h2 class="h2">Pietro Silvestri.<br/>Undici anni<br/>dietro al bancone.</h2>
+        <p class="lede mt-4">Apre Peter Food Wine &amp; Bar nel 2015 con la moglie Arianna. Formazione AIS, tre vendemmie all'anno in giro per la valle, e una cantina che dalle prime ottanta etichette è arrivata a cinquecento. Arianna è in sala, alle prenotazioni e all'accoglienza; Peter è al bancone, per il consiglio sul vino.</p>
+        <div class="proof-row mt-6">
+          <div class="proof-pill"><strong>AIS</strong> Sommelier</div>
+          <div class="proof-pill"><strong>Slow Food</strong> · Presidio</div>
+        </div>
+        <a href="chef.html" class="btn-link mt-6">Leggi la storia di Peter<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section style="padding-top: 0;">
+  <div class="wrap">
+    <div class="testimonial reveal">
+      <blockquote>
+        Bolla buonissima, ottimi taglieri. Arianna è una padrona di casa che ti fa sentire a Sondrio anche se vieni da fuori. Torniamo ogni volta che siamo in valle.
+      </blockquote>
+      <cite>Recensione Tripadvisor · 2024 <span class="src">· 4,4 stelle · 528 voti Google</span></cite>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIONS -->
+<section class="objections-wrap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>QUELLO CHE FORSE PENSI</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre dubbi,<br/>tre risposte.</h2>
+      </div>
+      <p class="lede">Undici anni in via Stelvio: i tre dubbi che ci arrivano più spesso prima di prenotare un tavolo. Qui le risposte che diamo, dati alla mano.</p>
+    </div>
+
+    <div class="objections reveal">
+
+      <div class="obj-card">
+        <div class="obj-num"><span class="x">×</span>DUBBIO 01 · PREZZO</div>
+        <div class="obj-quote">Sei euro per un calice di prosecco? Mi sembra carissimo, in Valtellina si paga meno.</div>
+        <div class="obj-truth-label">Il numero vero</div>
+        <div class="obj-body">
+          A Sondrio un calice di bollicine di livello base sta tra <strong>4 e 5 euro</strong>. Da noi la stessa cifra ti porta un calice di <strong>Trento DOC millesimato</strong> — vino di montagna fermentato in bottiglia, non charmat. Lo stesso vale per Sassella e Inferno: serviamo solo bottiglie da <strong>cantine valtellinesi storiche</strong> (Nino Negri, Rainoldi, ARPEPE, Conti Sertoli Salis).
+          <br/><br/>
+          Tutti i prezzi sono scritti in carta. Nessun tagliere arriva al tavolo senza prima averti detto quanto costa.
+        </div>
+        <div class="obj-stats">
+          <div><div class="v">€ 6<span class="unit">/calice</span></div><div class="l">Trento DOC</div></div>
+          <div><div class="v">80<span class="unit">vini</span></div><div class="l">Etichette valtellinesi</div></div>
+          <div><div class="v">100<span class="unit">%</span></div><div class="l">Prezzi in carta</div></div>
+        </div>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-num"><span class="x">×</span>DUBBIO 02 · CUCINA</div>
+        <div class="obj-quote">Wine bar = solo taglieri freddi. Se ho fame davvero, devo cenare altrove.</div>
+        <div class="obj-truth-label">La cucina vera</div>
+        <div class="obj-body">
+          Cucina aperta dalle <strong>12:00 alle 14:30</strong> e dalle <strong>18:00 alle 23:00</strong> (sabato fino alle 23:00). Piadine, tartare di Fassona, sciatt e pizzoccheri al sabato sera, tagliere caldo dell'oca affumicata, primi della tradizione valtellinese.
+          <br/><br/>
+          Il piatto più ordinato negli ultimi dodici mesi è la <strong>piadina della casa</strong> (9 €): forse non glamour ma la facciamo dalle 11 di mattina con farina semintegrale e impastiamo solo per tre giorni di vendita.
+        </div>
+        <div class="obj-stats">
+          <div><div class="v">11<span class="unit">h</span></div><div class="l">Cucina aperta</div></div>
+          <div><div class="v">€ 9<span class="unit"></span></div><div class="l">Piadina top seller</div></div>
+          <div><div class="v">12<span class="unit">/14</span></div><div class="l">Piatti valtellinesi</div></div>
+        </div>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-num"><span class="x">×</span>DUBBIO 03 · ACCOGLIENZA</div>
+        <div class="obj-quote">Ho letto online che la proprietà è sgarbata. Non voglio una serata partita male.</div>
+        <div class="obj-truth-label">La sala vera</div>
+        <div class="obj-body">
+          Su Google teniamo <strong>4,4 su 528 recensioni</strong> e su Facebook <strong>5,0 su 34</strong>. Le poche recensioni negative degli ultimi anni le abbiamo lette tutte: a volte capita una giornata storta, capita di parlare in fretta. Quando succede, scriviamoci.
+          <br/><br/>
+          In sala c'è sempre <strong>Arianna</strong> per le prenotazioni, e Peter dietro al bancone per il consiglio sul vino. Se la formula non funziona per la tua serata, te lo diciamo prima — non a fine cena.
+        </div>
+        <div class="obj-stats">
+          <div><div class="v">4,4<span class="unit">★</span></div><div class="l">Google · 528</div></div>
+          <div><div class="v">5,0<span class="unit">★</span></div><div class="l">Facebook · 34</div></div>
+          <div><div class="v">4/5<span class="unit"></span></div><div class="l">Sluurpy · 1.700</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>DOMANDE FREQUENTI</span>
+        <h2 class="h2" style="margin-top: 20px;">Quello che<br/>è utile sapere<br/>prima di venire.</h2>
+      </div>
+      <p class="lede">Le domande che riceviamo più spesso al telefono e su WhatsApp. Tocca una domanda per leggere la risposta.</p>
+    </div>
+
+    <div class="faq-cats reveal">
+      <button class="active" data-cat="all">Tutte</button>
+      <button data-cat="prenotazioni">Prenotazioni</button>
+      <button data-cat="cucina">Cucina &amp; vini</button>
+      <button data-cat="diete">Diete &amp; allergie</button>
+      <button data-cat="pratico">Pratico</button>
+    </div>
+
+    <div class="faq-list reveal">
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 01</span>Come prenoto un tavolo?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Tre modi: il <a href="reservations.html" style="color: var(--accent-2);">form sul sito</a>, <strong>WhatsApp al 339 447 8342</strong>, oppure di persona — siamo in Via Stelvio 51 dalle 7 di mattina. Arianna risponde su WhatsApp entro un'ora dalle 10 alle 22.</p>
+          <p>Il sabato sera è quasi sempre prenotato con tre o quattro giorni di anticipo, soprattutto da ottobre a marzo.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 02</span>Accettate gruppi?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, fino a <strong>30 persone</strong> con menu concordato in anticipo (compleanni, rinfreschi, brindisi aziendali). Per oltre i 12 chiediamo una telefonata: organizziamo una formula su misura tra aperitivo, taglieri e piatti caldi. Vai alla <a href="private-events.html" style="color: var(--accent-2);">pagina eventi privati</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 03</span>Si può venire senza prenotare?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Per colazione e aperitivo da bancone, <strong>sempre</strong>. Per cena al sabato sera meglio scrivere. Negli altri giorni infrasettimanali quasi sempre troviamo posto fino alle 21:30.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="cucina">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 04</span>Come è strutturata la carta vini?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Cinquecento etichette divise così: <strong>80 Valtellina</strong> (Sassella, Inferno, Grumello, Sforzato, Rosso di Valtellina), <strong>180 Italia</strong> (Piemonte, Toscana, Friuli, Sicilia), <strong>140 bollicine</strong> (Trento DOC, Franciacorta, Champagne, Prosecco di qualità), <strong>100 internazionali</strong> (Borgogna, Bordeaux, Mosella, Rioja).</p>
+          <p>Trenta etichette al calice — la carta dei calici cambia ogni due settimane. Ogni vino al calice è anche disponibile in bottiglia.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="cucina">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 05</span>Avete piatti valtellinesi tradizionali?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì: <strong>pizzoccheri</strong> (giovedì sera e sabato a pranzo e cena), <strong>sciatt</strong> sempre disponibili, <strong>polenta taragna</strong> con la bresaola scottata su prenotazione, <strong>bresaola di Chiavenna IGP</strong> Slow Food.</p>
+          <p>I taglieri portano tutti carni e formaggi della valle: Bitto DOP, Casera, slinzega, violino di capra di Chiavenna.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="cucina">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 06</span>C'è la cucina a pranzo?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, <strong>dalle 12 alle 14:30</strong>. Pranzo veloce ma curato: piadine, tartare, primi del giorno, tagliere singolo a 14 €. Molti pranzano da noi i giorni in cui si lavora dalle parti di Sondrio.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="diete">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 07</span>Opzioni vegetariane e celiachia?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p><strong>Vegetariano</strong>: piadina caprese, tagliere di soli formaggi valtellinesi (Bitto, Casera, Branzi), sciatt (con il grano saraceno e il formaggio Casera dentro). Quasi tutte le proposte di pranzo hanno una variante senza carne.</p>
+          <p><strong>Celiachia</strong>: avvisaci in fase di prenotazione (anche due ore prima va bene). Abbiamo un pane senza glutine confezionato e prepariamo tartare e taglieri puliti su tagliere dedicato.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="diete">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 08</span>I bambini sono benvenuti?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, sempre. Abbiamo un menu bambino (€ 8 — primo piccolo + dolce + acqua) e un'area gioco con libri e carta per disegnare. Il dehors estivo è perfetto per i passeggini.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pratico">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 09</span>Come si arriva e dove si parcheggia?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p><strong>In auto</strong>: parcheggio gratuito in Via Stelvio davanti al locale (10-12 posti) + parcheggio Piazzale Bertacchi a 250 metri.</p>
+          <p><strong>In treno</strong>: stazione di Sondrio a 8 minuti a piedi. Risaliamo Via Battisti, prendiamo a destra in Via Stelvio.</p>
+          <p><strong>Accessibilità</strong>: ingresso a raso, due gradini per la zona cantina. Bagno accessibile.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pratico">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 10</span>Vendete vini da asporto?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì — la metà della cantina è anche bottiglia da asporto. Sconto del <strong>15% sulla bottiglia da portare via</strong> rispetto al consumo in sala. Stiamo lavorando a uno shop online per le spedizioni in tutta Italia.</p>
+          <p>Per regali aziendali (cassette miste, etichetta personalizzata): scrivi a Peter su WhatsApp, prepariamo preventivi in giornata.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>PRENOTAZIONI</span>
+  <h2 class="h1">Un tavolo,<br/>un calice,<br/><em>dal caffè</em> alla sera.</h2>
+  <p class="lede" style="margin: 0 auto;">Aperti tutti i giorni tranne il mercoledì. Cucina dalle 12 alle 14:30 e dalle 18 alle 23.</p>
+  <div class="actions">
+    <a href="reservations.html" class="btn btn-primary">Prenota un tavolo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="tel:+393394478342" class="btn btn-ghost">+39 339 447 8342</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Orari</h5>
+      <ul>
+        <li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li>
+        <li><p>Sabato<br/>07:00 → 23:00</p></li>
+        <li><p>Mercoledì<br/>Riposo</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vino per le aziende — Regali, eventi e forniture B2B · Peter Food Wine & Bar Sondrio</title>
+  <meta name="description" content="Vino per le aziende a Sondrio e in Valtellina: regali aziendali con cofanetti personalizzati, degustazioni e team building con Peter sommelier AIS, forniture a ristoranti e hotel. Listino B2B, P.IVA, consegna multipla. Richiedi un preventivo." />
+  <meta name="keywords" content="regali aziendali vino Sondrio, forniture vino ristoranti Valtellina, degustazione aziendale, team building vino, cofanetti vino personalizzati, listino B2B enoteca, vino hotel Valtellina" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Vino per le aziende — Peter Food Wine & Bar" />
+  <meta property="og:description" content="Regali aziendali, degustazioni e team building, forniture a ristoranti e hotel. Sommelier AIS, 80 etichette valtellinesi, consegna assicurata. Preventivo in giornata." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ====== AZIENDE / B2B — page layer ====== */
+    .b2b-hero {
+      position: relative; min-height: 92svh; display: flex; align-items: flex-end;
+      padding: 168px var(--gutter) clamp(48px, 7vw, 96px); overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(120% 90% at 80% 14%, rgba(160,25,22,0.32) 0%, transparent 55%),
+        radial-gradient(92% 72% at 10% 92%, rgba(203,162,79,0.14) 0%, transparent 60%),
+        linear-gradient(165deg, #160c0c 0%, #0a0606 62%, #0a0606 100%);
+    }
+    .b2b-hero .scene { position: absolute; inset: 0; z-index: -1; opacity: 0.5;
+      -webkit-mask-image: linear-gradient(95deg, transparent 0%, #000 50%, #000 100%);
+              mask-image: linear-gradient(95deg, transparent 0%, #000 50%, #000 100%); }
+    .b2b-hero-inner { position: relative; width: 100%; max-width: var(--container); margin: 0 auto; }
+    .b2b-hero .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px;
+      padding: 7px 15px 7px 11px; border: 1px solid var(--border-gold); border-radius: 100px;
+      background: rgba(203,162,79,0.06); backdrop-filter: blur(4px);
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-muted);
+    }
+    .b2b-hero .hero-badge svg { width: 14px; height: 14px; stroke: var(--accent-2); fill: none; stroke-width: 1.6; }
+    .b2b-hero .hero-badge b { color: var(--fg); font-weight: 500; }
+    .b2b-hero h1 { max-width: 16ch; margin: 14px 0 28px; }
+    .b2b-hero h1 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .b2b-hero .lede { max-width: 58ch; }
+    .b2b-hero .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+    .b2b-hero .hero-stats { display: flex; gap: clamp(20px, 4vw, 56px); margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .b2b-hero .hero-stats .hs { display: flex; flex-direction: column; gap: 4px; }
+    .b2b-hero .hero-stats .hs .v { font-size: clamp(30px, 3.4vw, 42px); font-weight: 200; letter-spacing: 0; color: var(--fg); line-height: 1; }
+    .b2b-hero .hero-stats .hs .v .u { font-size: 15px; color: var(--accent-2); font-family: var(--font-mono); margin-left: 4px; }
+    .b2b-hero .hero-stats .hs .l { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); }
+
+    /* sectors trust strip */
+    .b2b-sectors { display: grid; grid-template-columns: auto repeat(5, 1fr); gap: 0; align-items: stretch; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg-2); }
+    .b2b-sectors .lbl { padding: 22px 26px; background: var(--bg-3); display: flex; align-items: center; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); line-height: 1.5; max-width: 200px; }
+    .b2b-sectors .sec { padding: 22px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; border-left: 1px solid var(--border); transition: background 0.4s var(--ease); }
+    .b2b-sectors .sec:hover { background: var(--bg-3); }
+    .b2b-sectors .sec svg { width: 26px; height: 26px; stroke: var(--fg-muted); fill: none; stroke-width: 1.3; transition: stroke 0.4s var(--ease); }
+    .b2b-sectors .sec:hover svg { stroke: var(--accent-2); }
+    .b2b-sectors .sec span { font-size: 12px; color: var(--fg-muted); letter-spacing: 0.02em; }
+    @media (max-width: 880px) { .b2b-sectors { grid-template-columns: 1fr 1fr; } .b2b-sectors .lbl { grid-column: 1 / -1; max-width: none; justify-content: center; text-align: center; } .b2b-sectors .sec:nth-child(2), .b2b-sectors .sec:nth-child(4) { border-left: none; } }
+
+    /* tre servizi B2B */
+    .b2b-services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .b2b-card {
+      position: relative; padding: clamp(30px, 3vw, 46px) clamp(26px, 2.6vw, 38px) clamp(34px, 3vw, 44px);
+      background: var(--bg-2); border: 1px solid var(--border); overflow: hidden;
+      display: flex; flex-direction: column; gap: 16px;
+      transition: background 0.5s var(--ease), border-color 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .b2b-card:hover { background: var(--bg-3); border-color: var(--border-gold); transform: translateY(-4px); }
+    .b2b-card::before {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease);
+    }
+    .b2b-card:hover::before { transform: scaleX(1); }
+    .b2b-card .bc-index { position: absolute; top: 26px; right: 28px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.1em; }
+    .b2b-card .bc-ico { width: 52px; height: 52px; color: var(--accent-2); margin-bottom: 6px; }
+    .b2b-card .bc-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; }
+    .b2b-card h3 { font-size: clamp(23px, 2.2vw, 28px); font-weight: 300; letter-spacing: 0; }
+    .b2b-card .bc-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); }
+    .b2b-card .bc-desc { font-size: 14.5px; color: var(--fg-muted); line-height: 1.6; }
+    .b2b-card ul { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-top: 6px; }
+    .b2b-card ul li { font-size: 13.5px; color: var(--fg-muted); display: flex; align-items: flex-start; gap: 11px; line-height: 1.5; }
+    .b2b-card ul li strong { color: var(--fg); font-weight: 500; }
+    .b2b-card ul li::before { content: ""; flex-shrink: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-2); margin-top: 8px; }
+    .b2b-card .bc-from { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
+    .b2b-card .bc-from strong { color: var(--fg); font-weight: 500; font-size: 18px; letter-spacing: 0; display: block; margin-top: 4px; font-family: var(--font-sans); }
+    @media (max-width: 980px) { .b2b-services { grid-template-columns: 1fr; } }
+
+    /* cofanetti — fasce regalo */
+    .gift-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .gift-tier { position: relative; padding: 40px 32px 36px; background: var(--bg-2); border: 1px solid var(--border); display: flex; flex-direction: column; transition: background 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease); }
+    .gift-tier:hover { background: var(--bg-3); border-color: var(--border-gold); transform: translateY(-4px); }
+    .gift-tier.featured { border-color: var(--border-gold); background: linear-gradient(180deg, rgba(184, 149, 106, 0.07) 0%, var(--bg-2) 55%); }
+    .gift-tier .gt-flag { position: absolute; top: -1px; right: 28px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bg); background: var(--accent-2); padding: 5px 12px; border-radius: 0 0 var(--radius) var(--radius); }
+    .gift-tier .gt-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 18px; }
+    .gift-tier .gt-bottles { display: flex; gap: 5px; align-items: flex-end; height: 40px; margin-bottom: 16px; }
+    .gift-tier .gt-bottles i { display: block; width: 11px; border-radius: 3px 3px 1px 1px; background: linear-gradient(180deg, var(--accent), var(--accent-deep)); position: relative; }
+    .gift-tier .gt-bottles i::before { content: ""; position: absolute; top: -6px; left: 3.5px; width: 4px; height: 7px; background: var(--accent-deep); border-radius: 2px; }
+    .gift-tier .gt-bottles i.g { background: linear-gradient(180deg, var(--accent-2-bright), var(--accent-2)); }
+    .gift-tier .gt-bottles i.g::before { background: var(--accent-2); }
+    .gift-tier h3 { font-size: 30px; font-weight: 300; letter-spacing: 0; margin-bottom: 6px; }
+    .gift-tier .gt-price { font-family: var(--font-mono); font-size: 13px; color: var(--fg-muted); margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .gift-tier .gt-price .num { font-size: 26px; font-weight: 200; color: var(--fg); letter-spacing: 0; font-family: var(--font-sans); margin-right: 4px; }
+    .gift-tier ul { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .gift-tier ul li { font-size: 14px; color: var(--fg-muted); display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
+    .gift-tier ul li svg { flex-shrink: 0; width: 15px; height: 15px; stroke: var(--accent-2); fill: none; stroke-width: 2; margin-top: 3px; }
+    @media (max-width: 880px) { .gift-tiers { grid-template-columns: 1fr; } }
+
+    /* perché sceglierci */
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .why-cell { padding: 34px 26px; background: var(--bg-3); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; transition: border-color 0.4s var(--ease), transform 0.4s var(--ease); }
+    .why-cell:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+    .why-cell .wc-ico { width: 36px; height: 36px; color: var(--accent-2); }
+    .why-cell .wc-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .why-cell h4 { font-size: 17px; font-weight: 400; letter-spacing: 0; }
+    .why-cell p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; }
+    @media (max-width: 880px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .why-grid { grid-template-columns: 1fr; } }
+
+    /* casi / testimonial aziendali */
+    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .case-card { padding: clamp(28px, 2.6vw, 38px); background: var(--bg-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 20px; transition: border-color 0.4s var(--ease), background 0.4s var(--ease); }
+    .case-card:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .case-card .cc-quote { font-size: clamp(17px, 1.5vw, 19px); font-weight: 300; line-height: 1.5; letter-spacing: 0; color: var(--fg); }
+    .case-card .cc-quote::before { content: "“"; display: block; font-family: var(--font-jp); color: var(--accent-2); font-size: 56px; line-height: 0.3; height: 24px; }
+    .case-card .cc-by { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); }
+    .case-card .cc-by .n { font-size: 14px; font-weight: 500; color: var(--fg); }
+    .case-card .cc-by .r { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); margin-top: 5px; }
+    @media (max-width: 880px) { .cases { grid-template-columns: 1fr; } }
+
+    /* processo */
+    .b2b-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .b2b-step { padding: 32px 26px 30px; background: var(--bg-2); border: 1px solid var(--border); position: relative; transition: background 0.4s var(--ease); }
+    .b2b-step:hover { background: var(--bg-3); }
+    .b2b-step .st-n { font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); letter-spacing: 0.15em; }
+    .b2b-step .st-ico { width: 30px; height: 30px; margin: 16px 0 4px; color: var(--accent-2); }
+    .b2b-step .st-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .b2b-step h4 { font-size: 18px; font-weight: 400; margin: 8px 0 8px; letter-spacing: 0; }
+    .b2b-step p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; }
+    @media (max-width: 880px) { .b2b-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .b2b-steps { grid-template-columns: 1fr; } }
+
+    /* condizioni B2B */
+    .cond-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(36px, 5vw, 72px); align-items: start; }
+    @media (max-width: 880px) { .cond-layout { grid-template-columns: 1fr; gap: 36px; } }
+    .cond-table { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .cond-row { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; padding: 22px 28px; border-bottom: 1px solid var(--border); background: var(--bg-2); transition: background 0.35s var(--ease); }
+    .cond-row:last-child { border-bottom: none; }
+    .cond-row:hover { background: var(--bg-3); }
+    .cond-row .ct-k { display: flex; align-items: flex-start; gap: 13px; font-size: 14px; color: var(--fg); font-weight: 500; }
+    .cond-row .ct-k svg { flex-shrink: 0; width: 18px; height: 18px; stroke: var(--accent-2); fill: none; stroke-width: 1.5; margin-top: 1px; }
+    .cond-row .ct-v { font-size: 14px; color: var(--fg-muted); line-height: 1.55; }
+    .cond-row .ct-v strong { color: var(--fg); font-weight: 500; }
+    .cond-note { margin-top: 22px; font-size: 13px; color: var(--fg-dim); line-height: 1.6; }
+    .cond-aside .section-head { display: block; margin-bottom: 0; }
+
+    /* obiezioni B2B */
+    .b2b-obj { display: flex; flex-direction: column; gap: 4px; }
+    .b2b-obj-item { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; background: var(--bg-2); border: 1px solid var(--border); padding: 26px 30px; transition: border-color 0.35s var(--ease), background 0.35s var(--ease); }
+    .b2b-obj-item:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    @media (max-width: 680px) { .b2b-obj-item { grid-template-columns: 1fr; gap: 10px; } }
+    .b2b-obj-q { font-size: 17px; font-weight: 400; color: var(--fg); letter-spacing: 0; }
+    .b2b-obj-q .qm { color: var(--accent-2); font-family: var(--font-jp); margin-right: 10px; }
+    .b2b-obj-a { color: var(--fg-muted); font-size: 14.5px; line-height: 1.7; }
+    .b2b-obj-a strong { color: var(--fg); font-weight: 500; }
+
+    /* form richiesta preventivo */
+    .quote-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+    @media (max-width: 980px) { .quote-layout { grid-template-columns: 1fr; } }
+    .quote-aside .qa-block { padding: 26px 0; border-top: 1px solid var(--border); }
+    .quote-aside .qa-block:last-child { border-bottom: 1px solid var(--border); }
+    .quote-aside .qa-block h4 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 12px; }
+    .quote-aside .qa-block p, .quote-aside .qa-block a { font-size: 16px; color: var(--fg); font-weight: 300; line-height: 1.55; }
+    .quote-aside .qa-block a:hover { color: var(--accent-2); }
+    .quote-aside .qa-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .quote-aside .qa-list li { font-size: 14px; color: var(--fg-muted); display: flex; align-items: flex-start; gap: 11px; line-height: 1.5; }
+    .quote-aside .qa-list li svg { flex-shrink: 0; width: 16px; height: 16px; stroke: var(--accent-2); fill: none; stroke-width: 2; margin-top: 3px; }
+    .quote-aside .qa-promise { margin-top: 4px; padding: 22px 24px; border: 1px solid var(--border-gold); border-radius: var(--radius); background: rgba(203,162,79,0.05); display: flex; gap: 14px; align-items: flex-start; }
+    .quote-aside .qa-promise svg { flex-shrink: 0; width: 26px; height: 26px; stroke: var(--accent-2); fill: none; stroke-width: 1.4; }
+    .quote-aside .qa-promise .qp-t { font-size: 14px; color: var(--fg); font-weight: 500; }
+    .quote-aside .qa-promise .qp-s { font-size: 13px; color: var(--fg-muted); line-height: 1.55; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="b2b-hero">
+  <div class="scene scene-cellar" aria-hidden="true">
+    <div class="light"></div>
+    <div class="wall">
+      <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+      <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+      <div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div>
+      <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+      <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+      <div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div>
+      <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+      <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+    </div>
+    <div class="grain"></div><div class="vign"></div>
+  </div>
+
+  <div class="b2b-hero-inner reveal in">
+    <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Aziende</span></div>
+    <span class="eyebrow"><span class="dot"></span>PETER PER LE AZIENDE · B2B</span>
+    <div class="hero-badge"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>Sommelier <b>AIS</b> · P.IVA · preventivo in <b>24h</b></div>
+    <h1 class="h1">Vino per le<br/>aziende. Regali,<br/><em>eventi</em> e forniture.</h1>
+    <p class="lede">Dal 2015 Peter Silvestri sceglie il vino per chi lavora in Valtellina. Cofanetti regalo con il vostro logo, degustazioni private con un sommelier AIS, e una carta vini su misura per ristoranti e hotel. Un solo interlocutore, ottanta etichette della valle, consegna assicurata in tutta Italia.</p>
+    <div class="hero-actions">
+      <a href="#preventivo" class="btn btn-primary">Richiedi un preventivo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="#servizi" class="btn btn-ghost">I tre servizi</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="v">500<span class="u">etich.</span></div><div class="l">In catalogo</div></div>
+      <div class="hs"><div class="v">80<span class="u">valtell.</span></div><div class="l">Vini della valle</div></div>
+      <div class="hs"><div class="v">AIS</div><div class="l">Sommelier dedicato</div></div>
+      <div class="hs"><div class="v">24h</div><div class="l">Preventivo</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Regali aziendali</span><span class="sep">·</span>
+    <span>Cofanetti personalizzati</span><span class="sep">·</span>
+    <span>Degustazioni private</span><span class="sep">·</span>
+    <span>Team building</span><span class="sep">·</span>
+    <span>Forniture HoReCa</span><span class="sep">·</span>
+    <span>Listino B2B</span><span class="sep">·</span>
+    <span>Regali aziendali</span><span class="sep">·</span>
+    <span>Cofanetti personalizzati</span><span class="sep">·</span>
+    <span>Degustazioni private</span><span class="sep">·</span>
+    <span>Team building</span><span class="sep">·</span>
+    <span>Forniture HoReCa</span><span class="sep">·</span>
+    <span>Listino B2B</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- SECTORS / TRUST STRIP -->
+<section style="padding-top: clamp(40px, 6vw, 72px); padding-bottom: 0;">
+  <div class="wrap">
+    <div class="b2b-sectors reveal">
+      <div class="lbl">Lavoriamo<br/>con</div>
+      <div class="sec"><svg viewBox="0 0 24 24"><path d="M3 11h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 11l2-6h14l2 6M12 5v6"/></svg><span>Ristoranti</span></div>
+      <div class="sec"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M3 13h18"/></svg><span>Hotel &amp; B&amp;B</span></div>
+      <div class="sec"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M4 9h16M9 13h2M9 17h2M13 13h2M13 17h2"/></svg><span>Studi &amp; uffici</span></div>
+      <div class="sec"><svg viewBox="0 0 24 24"><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 9l2-6h14l2 6M9 14h6"/></svg><span>Aziende</span></div>
+      <div class="sec"><svg viewBox="0 0 24 24"><path d="M2 9h20l-2 11H4zM6 9V6a6 6 0 0 1 12 0v3M9 14h6"/></svg><span>Agriturismi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRE SERVIZI -->
+<section id="servizi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COSA FACCIAMO · 01</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre modi di<br/>portare il vino<br/>in azienda.</h2>
+      </div>
+      <p class="lede">Che sia un dono di fine anno per cento collaboratori, una serata per il team o la carta vini del vostro ristorante, partiamo sempre dalla stessa domanda: per chi è, e con quale budget. Poi il resto lo costruiamo noi.</p>
+    </div>
+
+    <div class="b2b-services reveal">
+
+      <div class="b2b-card">
+        <div class="bc-index">01</div>
+        <div class="bc-ico"><svg viewBox="0 0 48 48"><path d="M8 18h32v22a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/><path d="M6 12h36v6H6zM24 12v30"/><path d="M24 12c-3-6-12-6-10 0M24 12c3-6 12-6 10 0"/></svg></div>
+        <div class="bc-tag">Aziende · Studi · Uffici</div>
+        <h3>Regali aziendali</h3>
+        <p class="bc-desc">Cofanetti e cassette di legno personalizzate con il vostro logo, biglietto e fascia di prezzo. Una selezione che racconta la Valtellina — o su misura per i vostri gusti.</p>
+        <ul>
+          <li>Etichetta e cofanetto brandizzati con il logo aziendale</li>
+          <li>Tre fasce: <strong>Essenziale</strong> · <strong>Valle</strong> · <strong>Riserva</strong></li>
+          <li>Consegna multipla a indirizzi diversi (un dono per ciascun cliente)</li>
+          <li>Biglietto d'auguri personalizzato incluso</li>
+        </ul>
+        <div class="bc-from">A partire da<strong>€ 18 / cofanetto</strong></div>
+      </div>
+
+      <div class="b2b-card">
+        <div class="bc-index">02</div>
+        <div class="bc-ico"><svg viewBox="0 0 48 48"><path d="M14 8h20l-3 5H17zM17 13l7 11 7-11"/><path d="M24 24v12M16 36h16"/><circle cx="32" cy="11" r="2"/><circle cx="10" cy="22" r="6"/><circle cx="38" cy="22" r="6"/></svg></div>
+        <div class="bc-tag">Team &amp; Eventi privati</div>
+        <h3>Degustazioni &amp; team building</h3>
+        <p class="bc-desc">Un evento privato guidato da Peter, sommelier AIS: in azienda, nella nostra cantina di Via Stelvio o direttamente da un produttore della valle. Vino come esperienza di squadra.</p>
+        <ul>
+          <li>Degustazione guidata da Peter, sommelier AIS</li>
+          <li>In sede, nella cantina di Sondrio o in cantina dal vignaiolo</li>
+          <li>Format alla cieca, verticali di Sfursat, abbinamento col tagliere</li>
+          <li>Da 8 a 40 persone · materiali e calici inclusi</li>
+        </ul>
+        <div class="bc-from">A partire da<strong>€ 35 / persona</strong></div>
+      </div>
+
+      <div class="b2b-card">
+        <div class="bc-index">03</div>
+        <div class="bc-ico"><svg viewBox="0 0 48 48"><path d="M10 20h28v20a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z"/><path d="M16 20v-4a8 8 0 0 1 16 0v4"/><path d="M20 28h8M20 34h8"/></svg></div>
+        <div class="bc-tag">Ristoranti · Hotel · HoReCa</div>
+        <h3>Forniture a ristoranti &amp; hotel</h3>
+        <p class="bc-desc">Costruiamo con voi la carta vini, vi seguiamo nella scelta e vi diamo un listino B2B dedicato. Dal piccolo agriturismo all'hotel, con la consulenza di chi quei vini li beve davvero.</p>
+        <ul>
+          <li>Carta vini su misura per la vostra cucina</li>
+          <li>Listino B2B riservato e condizioni dedicate</li>
+          <li>Consulenza continua e formazione del personale di sala</li>
+          <li>Consegna programmata in Valtellina e provincia</li>
+        </ul>
+        <div class="bc-from">Condizioni<strong>Listino riservato P.IVA</strong></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FASCE COFANETTI REGALO -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>I COFANETTI REGALO · 02</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre fasce,<br/>un solo gesto<br/>di stile.</h2>
+      </div>
+      <p class="lede">Per i regali di fine anno, partite da una fascia e la personalizziamo insieme: etichette, packaging e budget. I prezzi sono indicativi e netti — il preventivo definitivo dipende dalle quantità e dalla personalizzazione.</p>
+    </div>
+
+    <div class="gift-tiers reveal">
+      <div class="gift-tier">
+        <div class="gt-label">Fascia 01</div>
+        <div class="gt-bottles" aria-hidden="true"><i style="height: 24px;"></i></div>
+        <h3>Essenziale</h3>
+        <div class="gt-price"><span class="num">€ 18</span>/ cofanetto · da 1 bottiglia</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Una bottiglia valtellinese selezionata</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Cofanetto in cartoncino con fascia oro</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Biglietto d'auguri personalizzabile</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ideale per liste lunghe di clienti</li>
+        </ul>
+      </div>
+
+      <div class="gift-tier featured">
+        <div class="gt-flag">Il più richiesto</div>
+        <div class="gt-label">Fascia 02</div>
+        <div class="gt-bottles" aria-hidden="true"><i style="height: 26px;"></i><i class="g" style="height: 34px;"></i></div>
+        <h3>Valle</h3>
+        <div class="gt-price"><span class="num">€ 38</span>/ cofanetto · 2 bottiglie</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Due etichette in abbinamento (rosso + bianco)</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Cassetta in legno con logo inciso</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Scheda dei vini firmata dal sommelier</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Consegna multi-indirizzo inclusa</li>
+        </ul>
+      </div>
+
+      <div class="gift-tier">
+        <div class="gt-label">Fascia 03</div>
+        <div class="gt-bottles" aria-hidden="true"><i style="height: 22px;"></i><i class="g" style="height: 30px;"></i><i style="height: 26px;"></i></div>
+        <h3>Riserva</h3>
+        <div class="gt-price"><span class="num">€ 75</span>/ cofanetto · 3 bottiglie</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Selezione di Riserve e Sforzato dei top produttori</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Cassa di legno premium, paglia naturale</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Cavatappi sommelier &amp; biglietto a mano</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Per clienti chiave e regali di rappresentanza</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="lede reveal" style="text-align: center; margin: 40px auto 0; font-size: 15px;">Volete una fascia personalizzata, una bottiglia magnum o solo distillati valtellinesi? <a href="#preventivo" style="color: var(--accent-2); border-bottom: 1px solid var(--border-gold);">Ditecelo nel preventivo</a> — costruiamo il cofanetto sul vostro budget.</p>
+  </div>
+</section>
+
+<!-- PERCHÉ SCEGLIERCI -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>PERCHÉ PETER · 03</span>
+        <h2 class="h2" style="margin-top: 20px;">Non un fornitore.<br/>Un sommelier<br/>che vi conosce.</h2>
+      </div>
+      <p class="lede">In undici anni dietro al bancone abbiamo imparato che un regalo aziendale o una carta vini funzionano solo se dietro c'è una persona, non un catalogo. Ecco cosa ci rende diversi da un grossista.</p>
+    </div>
+
+    <div class="why-grid reveal">
+      <div class="why-cell">
+        <div class="wc-ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-6-4.4h7.6z"/></svg></div>
+        <h4>Sommelier AIS</h4>
+        <p>Ogni selezione e ogni degustazione le segue Peter Silvestri di persona, con il diploma AIS e tre vendemmie all'anno in giro per la valle.</p>
+      </div>
+      <div class="why-cell">
+        <div class="wc-ico"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M3 8h18"/></svg></div>
+        <h4>80 etichette valtellinesi</h4>
+        <p>Sassella, Inferno, Grumello, Sforzato dei produttori storici: Nino Negri, Rainoldi, ARPEPE, Conti Sertoli Salis. Un regalo che parla del territorio.</p>
+      </div>
+      <div class="why-cell">
+        <div class="wc-ico"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h4>Consegna assicurata</h4>
+        <p>Imballo antiurto e spedizione assicurata in tutta Italia, anche a indirizzi multipli. In provincia di Sondrio consegniamo noi, in giornata su accordo.</p>
+      </div>
+      <div class="why-cell">
+        <div class="wc-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+        <h4>Fattura &amp; P.IVA</h4>
+        <p>Fatturazione elettronica, prezzi netti per le aziende, preventivo scritto in giornata. Tutto tracciato, semplice da mettere a budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME FUNZIONA · 04</span>
+        <h2 class="h2" style="margin-top: 20px;">Dal contatto<br/>alla consegna,<br/>in quattro passi.</h2>
+      </div>
+      <p class="lede">Nessun catalogo da sfogliare da soli. Ci dite chi, quanti e con quale budget — al resto pensiamo noi, con un preventivo scritto e tempi chiari.</p>
+    </div>
+
+    <div class="b2b-steps reveal">
+      <div class="b2b-step">
+        <div class="st-n">01</div>
+        <div class="st-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h4>Contatto</h4>
+        <p>Compilate il form qui sotto o ci chiamate. Bastano esigenza, quantità e budget di massima.</p>
+      </div>
+      <div class="b2b-step">
+        <div class="st-n">02</div>
+        <div class="st-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg></div>
+        <h4>Consulenza &amp; proposta</h4>
+        <p>Entro 24 ore lavorative vi mandiamo una proposta scritta con etichette, packaging e prezzi netti.</p>
+      </div>
+      <div class="b2b-step">
+        <div class="st-n">03</div>
+        <div class="st-ico"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <h4>Listino dedicato</h4>
+        <p>Logo sul cofanetto, biglietto, abbinamenti per l'evento o carta vini definitiva con listino riservato.</p>
+      </div>
+      <div class="b2b-step">
+        <div class="st-n">04</div>
+        <div class="st-ico"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h4>Consegna &amp; fattura</h4>
+        <p>Spedizione assicurata, anche multi-indirizzo, e fattura elettronica. Forniture in consegna ricorrente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDIZIONI B2B -->
+<section>
+  <div class="wrap">
+    <div class="cond-layout">
+      <div class="cond-aside reveal">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span class="dot"></span>CONDIZIONI PER LE AZIENDE · 05</span>
+            <h2 class="h2" style="margin-top: 20px;">Chiare,<br/>scritte,<br/>su misura.</h2>
+          </div>
+        </div>
+        <p class="lede" style="margin-top: 24px;">Lavorare con noi è semplice anche dal lato amministrativo. Niente sorprese: condizioni trasparenti, listino riservato e fatturazione elettronica per ogni partita IVA.</p>
+        <div class="hero-actions" style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 28px;">
+          <a href="#preventivo" class="btn btn-primary">Richiedi il listino<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="cond-table">
+          <div class="cond-row">
+            <div class="ct-k"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Listino riservato</div>
+            <div class="ct-v">Listino B2B dedicato con <strong>prezzi netti</strong>, diverso dal prezzo di vetrina. Sconti progressivi in base ai volumi annui.</div>
+          </div>
+          <div class="cond-row">
+            <div class="ct-k"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Fatturazione</div>
+            <div class="ct-v"><strong>Fattura elettronica</strong> per ogni ordine. Pagamento a bonifico; per le forniture continuative valutiamo dilazioni concordate.</div>
+          </div>
+          <div class="cond-row">
+            <div class="ct-k"><svg viewBox="0 0 24 24"><path d="M3 3h18v6H3zM3 9v12h18V9M8 13h8"/></svg>Minimi d'ordine</div>
+            <div class="ct-v">Regali da <strong>1 cofanetto</strong>. Forniture HoReCa da <strong>1 cartone (6 bott.)</strong> per riga. Eventi da 8 persone.</div>
+          </div>
+          <div class="cond-row">
+            <div class="ct-k"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Consegna</div>
+            <div class="ct-v"><strong>Gratuita in provincia di Sondrio</strong> sopra soglia concordata. Spedizione assicurata in tutta Italia, anche multi-indirizzo.</div>
+          </div>
+          <div class="cond-row">
+            <div class="ct-k"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Tempi medi</div>
+            <div class="ct-v">Regali: <strong>5–10 giorni</strong>. Forniture a listino: consegna programmata. Eventi: su calendario condiviso.</div>
+          </div>
+        </div>
+        <p class="cond-note">Le condizioni si definiscono insieme nel preventivo, in base a tipo di attività, quantità e ricorrenza. La vendita di alcolici è riservata a maggiorenni e ad attività con partita IVA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASI / TESTIMONIAL AZIENDALI -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>HANNO SCELTO PETER · 06</span>
+        <h2 class="h2" style="margin-top: 20px;">Aziende, studi<br/>e ristoranti<br/>della valle.</h2>
+      </div>
+      <p class="lede">Una parte del nostro lavoro non si vede in sala: sono le casse che partono a dicembre, le serate di team building, le carte vini che firmiamo per i locali della provincia. Qualche voce di chi ci ha scelto.</p>
+    </div>
+
+    <div class="cases reveal">
+      <div class="case-card">
+        <p class="cc-quote">Cento cofanetti con il nostro logo, consegnati uno per uno ai clienti prima di Natale. Peter ha gestito tutto: scelta, packaging, spedizioni. Noi abbiamo solo firmato il biglietto.</p>
+        <div class="cc-by"><div class="n">Studio commercialisti · Sondrio</div><div class="r">Regali aziendali · 100 cofanetti</div></div>
+      </div>
+      <div class="case-card">
+        <p class="cc-quote">Serata di degustazione alla cieca per il team commerciale: quindici persone, sei calici, due ore con Peter. Più che un corso, un modo per stare insieme. La rifaremo.</p>
+        <div class="cc-by"><div class="n">Azienda meccanica · Valtellina</div><div class="r">Team building · 15 persone</div></div>
+      </div>
+      <div class="case-card">
+        <p class="cc-quote">Abbiamo affidato a Peter la carta vini del nostro agriturismo. Ci ha proposto solo etichette che aveva bevuto, prezzi onesti e una formazione per i ragazzi di sala. Si vede la differenza.</p>
+        <div class="cc-by"><div class="n">Agriturismo · Media Valtellina</div><div class="r">Fornitura HoReCa · carta vini</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBIEZIONI B2B -->
+<section>
+  <div class="wrap-narrow">
+    <div class="section-head reveal" style="display:block; text-align:center;">
+      <span class="eyebrow" style="justify-content:center;"><span class="dot"></span>LE DOMANDE PIÙ FREQUENTI · 07</span>
+      <h2 class="h2" style="margin-top: 20px;">Prima di scriverci,<br/>forse vi chiedete…</h2>
+      <p class="lede" style="margin: 16px auto 0;">Le risposte alle domande che ci fanno più spesso le aziende. Per il resto, c'è il preventivo.</p>
+    </div>
+
+    <div class="b2b-obj reveal" style="margin-top: 48px;">
+      <div class="b2b-obj-item">
+        <div class="b2b-obj-q"><span class="qm">「</span>Avete un minimo d'ordine?</div>
+        <div class="b2b-obj-a"><strong>Per i regali, no: partiamo anche da un solo cofanetto.</strong> Per le forniture HoReCa lavoriamo a cartoni (sei bottiglie per riga). Più cresce il volume, più il listino diventa vantaggioso.</div>
+      </div>
+      <div class="b2b-obj-item">
+        <div class="b2b-obj-q"><span class="qm">「</span>Riuscite a consegnare a indirizzi diversi?</div>
+        <div class="b2b-obj-a"><strong>Sì, è uno dei servizi più richiesti.</strong> Ci mandate l'elenco dei destinatari e spediamo un cofanetto a ciascuno, con biglietto personalizzato e imballo assicurato. Voi ricevete una sola fattura.</div>
+      </div>
+      <div class="b2b-obj-item">
+        <div class="b2b-obj-q"><span class="qm">「</span>Possiamo mettere il nostro logo?</div>
+        <div class="b2b-obj-a"><strong>Certo.</strong> Logo inciso sulla cassetta di legno, fascia stampata o biglietto brandizzato: scegliete voi. Vi mandiamo un'anteprima prima di procedere, così non ci sono sorprese.</div>
+      </div>
+      <div class="b2b-obj-item">
+        <div class="b2b-obj-q"><span class="qm">「</span>Quanto tempo prima dobbiamo muoverci per Natale?</div>
+        <div class="b2b-obj-a"><strong>Idealmente entro fine novembre.</strong> A dicembre i tempi si allungano e le annate migliori finiscono. Scriveteci prima: blocchiamo le bottiglie e pianifichiamo le consegne con calma.</div>
+      </div>
+      <div class="b2b-obj-item">
+        <div class="b2b-obj-q"><span class="qm">「</span>La degustazione si fa solo da voi?</div>
+        <div class="b2b-obj-a"><strong>No, dove preferite.</strong> Nella nostra cantina di Via Stelvio, nella vostra sede o direttamente in cantina da un vignaiolo della valle. Portiamo noi vini, calici e materiali.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM RICHIESTA PREVENTIVO -->
+<section id="preventivo" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>RICHIESTA PREVENTIVO · 08</span>
+        <h2 class="h2" style="margin-top: 20px;">Raccontateci<br/>cosa vi serve.</h2>
+      </div>
+      <p class="lede">Compilate il modulo: vi rispondiamo con un preventivo scritto entro 24 ore lavorative. Nessun impegno, nessun costo per la proposta.</p>
+    </div>
+
+    <div class="quote-layout reveal">
+      <div class="form-card">
+        <h3 class="h3 form-title">Modulo aziende</h3>
+        <p class="form-sub">I campi con * sono obbligatori. I dati servono solo per prepararvi il preventivo.</p>
+        <form>
+          <div class="form-row">
+            <div class="field"><label>Ragione sociale *</label><input type="text" name="azienda" placeholder="Nome azienda" required /></div>
+            <div class="field"><label>Referente *</label><input type="text" name="referente" placeholder="Nome e cognome" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Email *</label><input type="email" name="email" placeholder="nome@azienda.it" required /></div>
+            <div class="field"><label>Telefono</label><input type="tel" name="telefono" placeholder="+39 ..." /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Partita IVA</label><input type="text" name="piva" placeholder="IT00000000000" /></div>
+            <div class="field"><label>Città</label><input type="text" name="citta" placeholder="Sondrio" /></div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label>Tipo di attività *</label>
+              <div class="chip-group" role="group" aria-label="Tipo di attività">
+                <span class="chip selected">Azienda / Ufficio</span>
+                <span class="chip">Ristorante / Hotel</span>
+                <span class="chip">Agriturismo / B&amp;B</span>
+                <span class="chip">Studio professionale</span>
+                <span class="chip">Privato / Altro</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label>Di cosa avete bisogno? *</label>
+              <div class="chip-group" role="group" aria-label="Tipo di servizio">
+                <span class="chip selected">Regali aziendali</span>
+                <span class="chip">Degustazione / team building</span>
+                <span class="chip">Fornitura ristorante / hotel</span>
+                <span class="chip">Altro</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>Quantità indicativa</label>
+              <select name="quantita">
+                <option value="">Seleziona…</option>
+                <option>Fino a 20 cofanetti / bottiglie</option>
+                <option>20 – 50</option>
+                <option>50 – 100</option>
+                <option>Oltre 100</option>
+                <option>Evento: 8 – 20 persone</option>
+                <option>Evento: 20 – 40 persone</option>
+                <option>Fornitura continuativa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Budget orientativo</label>
+              <select name="budget">
+                <option value="">Seleziona…</option>
+                <option>Fino a € 500</option>
+                <option>€ 500 – 1.500</option>
+                <option>€ 1.500 – 5.000</option>
+                <option>Oltre € 5.000</option>
+                <option>Da definire insieme</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field"><label>Raccontateci l'esigenza</label><textarea name="messaggio" placeholder="Es. 80 cofanetti regalo per i clienti, con il nostro logo, consegna entro il 15 dicembre a indirizzi diversi…"></textarea></div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field" style="flex-direction: row; align-items: flex-start; gap: 12px;">
+              <input type="checkbox" id="age-b2b" required style="width: auto; margin-top: 4px;" />
+              <label for="age-b2b" style="text-transform: none; letter-spacing: 0; font-family: var(--font-sans); font-size: 13px; color: var(--fg-muted); line-height: 1.5;">Confermo di avere almeno 18 anni e di acquistare per conto di un'attività. La vendita di alcolici ai minori di 18 anni è vietata dalla legge.</label>
+            </div>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-accent">Invia richiesta<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+            <small>Modulo dimostrativo — i dati non vengono inviati. Per richieste reali scrivete a Peter su WhatsApp.</small>
+          </div>
+        </form>
+      </div>
+
+      <aside class="quote-aside">
+        <div class="qa-promise">
+          <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          <div>
+            <div class="qp-t">Risposta entro 24h lavorative</div>
+            <div class="qp-s">Vi richiama Peter in persona con una proposta scritta. Senza impegno.</div>
+          </div>
+        </div>
+        <div class="qa-block">
+          <h4>Parla con Peter</h4>
+          <p><a href="tel:+393394478342">+39 339 447 8342</a><br/><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></p>
+        </div>
+        <div class="qa-block">
+          <h4>Dove siamo</h4>
+          <p>Via Stelvio 51<br/>23100 Sondrio (SO)</p>
+        </div>
+        <div class="qa-block">
+          <h4>Cosa includiamo sempre</h4>
+          <ul class="qa-list">
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Preventivo scritto entro 24h</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Personalizzazione del logo</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Imballo antiurto assicurato</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Fatturazione elettronica</li>
+            <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Consegna multi-indirizzo</li>
+          </ul>
+        </div>
+        <div class="qa-block">
+          <h4>Tempi medi</h4>
+          <p>Regali: 5–10 giorni · Eventi: su calendario · Forniture: consegna programmata</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>PETER PER LE AZIENDE</span>
+  <h2 class="h1">Un regalo<br/>che racconta<br/><em>la Valtellina.</em></h2>
+  <p class="lede" style="margin: 0 auto;">Cofanetti, degustazioni e forniture con un sommelier AIS al vostro fianco. Preventivo in giornata, consegna in tutta Italia.</p>
+  <div class="actions">
+    <a href="#preventivo" class="btn btn-primary">Richiedi un preventivo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="tel:+393394478342" class="btn btn-ghost">+39 339 447 8342</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="account.html">Area cliente</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Assistenza</h5>
+      <ul>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contatti</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio · Bevi responsabilmente · Vietata la vendita ai minori di 18 anni</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

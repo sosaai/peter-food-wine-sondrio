@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carta Vini · Peter Food Wine & Bar — Sondrio</title>
+  <meta name="description" content="La carta vini di Peter: 500 etichette tra Valtellina (Sassella, Inferno, Grumello, Sforzato), bollicine Trento DOC e Champagne, Italia e internazionali. 30 vini al calice." />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ============================================================
+       CARTA VINI IN SALA · la mescita al banco di Peter
+       page-specific layer — usa variabili del design system
+       ============================================================ */
+
+    /* ---- hero: kicker + nota mescita ---- */
+    .cv-hero-kicker { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+    .cv-hero-kicker .line { width: 40px; height: 1px; background: var(--border-gold); }
+    .cv-hero-kicker .txt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-muted); }
+
+    /* ---- striscia "il rito in tre gesti" sotto al marquee ---- */
+    .cv-ritual { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .cv-rite {
+      padding: 38px 30px; background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;
+      transition: background 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .cv-rite:hover { background: var(--bg-3); border-color: var(--border-gold); transform: translateY(-3px); }
+    .cv-rite::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+    .cv-rite:hover::before { transform: scaleX(1); }
+    .cv-rite .step { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); }
+    .cv-rite h3 { font-size: 23px; font-weight: 300; letter-spacing: 0; }
+    .cv-rite p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+    @media (max-width: 880px) { .cv-ritual { grid-template-columns: 1fr; } }
+
+    /* ---- I CALICI DEL MOMENTO · card con calice CSS ---- */
+    .cv-pours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 980px) { .cv-pours { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .cv-pours { grid-template-columns: 1fr; } }
+    .pour {
+      position: relative; background: var(--bg-2); border: 1px solid var(--border);
+      padding: 30px 28px 26px; display: flex; flex-direction: column; gap: 0; overflow: hidden;
+      transition: background 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .pour:hover { background: var(--bg-3); border-color: var(--border-gold); transform: translateY(-4px); }
+    .pour-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+    .pour-region { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-2); }
+    .pour-type { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-dim); margin-top: 4px; }
+    /* calice in CSS-art */
+    .glass { width: 34px; flex-shrink: 0; }
+    .glass .bowl {
+      position: relative; width: 34px; height: 40px; margin: 0 auto;
+      border: 1px solid var(--border-strong); border-top: none;
+      border-radius: 6px 6px 48% 48% / 6px 6px 90% 90%;
+      background: linear-gradient(180deg, transparent 0%, transparent var(--fill, 52%), rgba(160,25,22,0.10) var(--fill, 52%), rgba(160,25,22,0.62) 100%);
+      overflow: hidden;
+    }
+    .glass .bowl::after { content: ""; position: absolute; left: 16%; top: 8%; width: 22%; height: 60%; border-radius: 50%; background: linear-gradient(180deg, rgba(245,235,208,0.18), transparent); }
+    .glass .stem { width: 1px; height: 16px; background: var(--border-strong); margin: 0 auto; }
+    .glass .foot { width: 22px; height: 3px; border-radius: 50%; background: var(--border-strong); margin: 0 auto; }
+    /* varianti di colore del vino nel calice */
+    .glass.white .bowl { background: linear-gradient(180deg, transparent 0%, transparent var(--fill,55%), rgba(227,196,120,0.10) var(--fill,55%), rgba(203,162,79,0.55) 100%); }
+    .glass.amber .bowl { background: linear-gradient(180deg, transparent 0%, transparent var(--fill,52%), rgba(193,120,40,0.14) var(--fill,52%), rgba(176,96,28,0.66) 100%); }
+    .glass.bolle .bowl { background: linear-gradient(180deg, transparent 0%, transparent var(--fill,46%), rgba(227,196,120,0.10) var(--fill,46%), rgba(214,184,120,0.42) 100%); }
+    .glass.bolle .bowl::before { content: ""; position: absolute; left: 50%; bottom: 6%; width: 2px; height: 2px; border-radius: 50%; background: rgba(245,235,208,0.85); box-shadow: -6px 4px 0 rgba(245,235,208,0.6), 5px 7px 0 rgba(245,235,208,0.5), 1px 12px 0 rgba(245,235,208,0.45), -4px 16px 0 rgba(245,235,208,0.4); animation: pourrise 3s linear infinite; }
+    @keyframes pourrise { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-20px); opacity: 0; } }
+    .pour-name { font-size: 20px; font-weight: 400; letter-spacing: 0; margin-top: 22px; line-height: 1.25; }
+    .pour-maker { font-size: 13px; color: var(--fg-muted); margin-top: 4px; }
+    .pour-note { font-size: 13.5px; color: var(--fg-muted); line-height: 1.6; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--border); flex: 1; }
+    .pour-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-top: 20px; }
+    .pour-price { font-family: var(--font-sans); font-size: 26px; font-weight: 200; letter-spacing: 0; color: var(--fg); }
+    .pour-price .cl { font-family: var(--font-mono); font-size: 11px; color: var(--accent-2); margin-left: 6px; letter-spacing: 0.1em; }
+    .pour-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); border: 1px solid var(--border-gold); padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
+
+    .cv-pours-note { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-dim); }
+    .cv-pours-note .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 rgba(203,162,79,0.5); animation: pulsedot 2.4s var(--ease) infinite; }
+    @keyframes pulsedot { 0%,100% { box-shadow: 0 0 0 0 rgba(203,162,79,0.5); } 50% { box-shadow: 0 0 0 7px rgba(203,162,79,0); } }
+
+    /* ---- COME FUNZIONA LA MESCITA · tre modi di versare ---- */
+    .cv-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 880px) { .cv-modes { grid-template-columns: 1fr; } }
+    .mode {
+      padding: 36px 30px; background: var(--bg-3); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .mode:hover { border-color: var(--border-gold); background: var(--bg-4); }
+    .mode .ico { width: 44px; height: 44px; border-radius: 11px; background: var(--bg-2); display: grid; place-items: center; }
+    .mode .ico svg { width: 22px; height: 22px; stroke: var(--accent-2); fill: none; stroke-width: 1.5; }
+    .mode .m-pour { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-2); }
+    .mode h3 { font-size: 24px; font-weight: 300; letter-spacing: 0; }
+    .mode p { font-size: 14px; color: var(--fg-muted); line-height: 1.65; }
+    .mode .m-meta { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--fg-muted); }
+    .mode .m-meta strong { color: var(--fg); font-weight: 500; font-family: var(--font-mono); font-size: 14px; }
+
+    /* ---- ABBINAMENTO COL TAGLIERE ---- */
+    .cv-pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 880px) { .cv-pair { grid-template-columns: 1fr; } }
+    .pair {
+      padding: 30px 28px; background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+    .pair:hover { border-color: var(--border-gold); background: var(--bg-3); transform: translateY(-3px); }
+    .pair .p-dish { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); }
+    .pair .p-arrow { color: var(--accent); font-size: 18px; line-height: 1; }
+    .pair .p-wine { font-size: 21px; font-weight: 300; letter-spacing: 0; color: var(--fg); }
+    .pair .p-why { font-size: 13.5px; color: var(--fg-muted); line-height: 1.6; }
+
+    /* ---- card "chiedi a Peter" ---- */
+    .cv-ask {
+      padding: clamp(28px,4vw,44px);
+      background: linear-gradient(165deg, rgba(160,25,22,0.12), var(--bg-2) 60%);
+      border: 1px solid var(--border-gold); border-radius: var(--radius);
+      display: flex; gap: 28px; align-items: center; flex-wrap: wrap; justify-content: space-between;
+    }
+    .cv-ask .body { max-width: 60ch; }
+    .cv-ask p { margin-top: 10px; font-size: 15px; color: var(--fg-muted); line-height: 1.65; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem" class="active">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="hero hero-art" style="min-height: 88svh;">
+  <div class="hero-cellar" aria-hidden="true">
+    <div class="rack">
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+      <div class="bcol"><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+      <div class="bcol"><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+    </div>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><a href="chef.html">Il Locale</a><span class="sep">/</span><span>Carta vini in sala</span></div>
+      <div class="cv-hero-kicker">
+        <span class="line"></span>
+        <span class="txt">Mescita al banco · Sondrio</span>
+      </div>
+      <span class="eyebrow"><span class="dot"></span>I CALICI DEL MOMENTO</span>
+    </div>
+    <h1 class="display reveal in">
+      Un grande vino,<br/>al <em>calice</em>.
+    </h1>
+    <p class="lede reveal in" style="max-width: 58ch;">
+      Al banco di Peter non serve una bottiglia intera per bere bene. Ogni giorno apriamo le etichette del momento e te le versiamo al bicchiere: un Sassella, una bolla di montagna, un orange che non ti aspetti. Tu scegli la serata, il calice giusto lo troviamo insieme.
+    </p>
+    <div class="hero-actions reveal in" style="margin-top: 28px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="#calici" class="btn btn-primary">Vedi i calici di stasera<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="#mescita" class="btn btn-ghost">Come funziona la mescita</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>Scorri</span><span class="bar"></span></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Calice del momento</span><span class="sep">·</span>
+    <span>Sassella · Inferno · Grumello</span><span class="sep">·</span>
+    <span>Sforzato di Valtellina</span><span class="sep">·</span>
+    <span>Trento DOC &amp; Champagne</span><span class="sep">·</span>
+    <span>Un orange, un passito</span><span class="sep">·</span>
+    <span>Versato al banco</span><span class="sep">·</span>
+    <span>Calice del momento</span><span class="sep">·</span>
+    <span>Sassella · Inferno · Grumello</span><span class="sep">·</span>
+    <span>Sforzato di Valtellina</span><span class="sep">·</span>
+    <span>Trento DOC &amp; Champagne</span><span class="sep">·</span>
+    <span>Un orange, un passito</span><span class="sep">·</span>
+    <span>Versato al banco</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- INTRO · IL RITO IN TRE GESTI -->
+<section>
+  <div class="wrap">
+    <div class="wrap-narrow text-center reveal" style="padding: 0;">
+      <span class="eyebrow"><span class="dot"></span>IL RITO DEL CALICE</span>
+      <h2 class="h2" style="margin-top: 22px; margin-bottom: 22px;">Ti siedi al banco.<br/>Il resto lo facciamo noi.</h2>
+      <p class="lede" style="margin: 0 auto; max-width: 62ch;">
+        La carta dei vini al calice non è una lista da decifrare: è una conversazione. Ci dici cosa hai voglia di bere — o cosa stai mangiando — e Peter apre la bottiglia giusta, la versa davanti a te e ti racconta da dove arriva. Tre gesti, e sei già dentro la cantina.
+      </p>
+    </div>
+
+    <div class="cv-ritual reveal" style="margin-top: clamp(40px,5vw,72px);">
+      <div class="cv-rite">
+        <span class="step">Primo gesto</span>
+        <h3>Ci dici la serata</h3>
+        <p>Un aperitivo veloce, una cena lunga, qualcosa da scoprire. Bastano due parole: alla bottiglia ci pensa Peter.</p>
+      </div>
+      <div class="cv-rite">
+        <span class="step">Secondo gesto</span>
+        <h3>Apriamo per te</h3>
+        <p>Stappiamo davanti a te l'etichetta del momento e versiamo il calice. Quello che assaggi è quello che beviamo anche noi.</p>
+      </div>
+      <div class="cv-rite">
+        <span class="step">Terzo gesto</span>
+        <h3>Te lo raccontiamo</h3>
+        <p>Da quale versante, da quale vignaiolo, perché lo amiamo. Un sorso e un racconto: è questo il calice di Peter.</p>
+      </div>
+    </div>
+
+    <div class="drop-divider" style="padding-top: clamp(40px,5vw,64px);">
+      <div class="line"></div><div class="drop"></div><div class="line r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- I CALICI DEL MOMENTO -->
+<section id="calici" style="background: var(--bg-2); padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head reveal" style="padding-top: clamp(80px,10vw,140px);">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>I CALICI DEL MOMENTO</span>
+        <h2 class="h2" style="margin-top: 20px;">Le bottiglie che<br/>apriamo stasera.</h2>
+      </div>
+      <p class="lede">Una selezione che gira: cambia con la stagione, con la cassa appena arrivata, con la voglia di Peter. Questi sono i calici aperti in questo momento al banco — dalla Valtellina alla bolla, fino a un orange e a un dolce per chiudere.</p>
+    </div>
+
+    <div class="cv-pours reveal">
+      <!-- 1 · Sassella -->
+      <article class="pour">
+        <div class="pour-head">
+          <div>
+            <div class="pour-region">Valtellina · Sassella</div>
+            <div class="pour-type">Rosso · Nebbiolo</div>
+          </div>
+          <div class="glass" aria-hidden="true" style="--fill:50%;"><div class="bowl"></div><div class="stem"></div><div class="foot"></div></div>
+        </div>
+        <h3 class="pour-name">Sassella Riserva 2018</h3>
+        <div class="pour-maker">Nino Negri</div>
+        <p class="pour-note">Rosa appassita e granato lucido, tannino fine. Il calice da cui partire per capire la Chiavennasca di montagna.</p>
+        <div class="pour-foot"><span class="pour-price">€ 9<span class="cl">/ 12cl</span></span><span class="pour-tag">Da provare</span></div>
+      </article>
+
+      <!-- 2 · Inferno -->
+      <article class="pour">
+        <div class="pour-head">
+          <div>
+            <div class="pour-region">Valtellina · Inferno</div>
+            <div class="pour-type">Rosso · Nebbiolo</div>
+          </div>
+          <div class="glass" aria-hidden="true" style="--fill:46%;"><div class="bowl"></div><div class="stem"></div><div class="foot"></div></div>
+        </div>
+        <h3 class="pour-name">Inferno "Carlo Negri" 2020</h3>
+        <div class="pour-maker">Nino Negri</div>
+        <p class="pour-note">La sottozona più calda della valle: frutto nero concentrato, finale di liquirizia. Vuole un piatto importante.</p>
+        <div class="pour-foot"><span class="pour-price">€ 8<span class="cl">/ 12cl</span></span></div>
+      </article>
+
+      <!-- 3 · Trento DOC -->
+      <article class="pour">
+        <div class="pour-head">
+          <div>
+            <div class="pour-region">Trentino · Trento DOC</div>
+            <div class="pour-type">Bollicina · Chardonnay</div>
+          </div>
+          <div class="glass bolle" aria-hidden="true" style="--fill:44%;"><div class="bowl"></div><div class="stem"></div><div class="foot"></div></div>
+        </div>
+        <h3 class="pour-name">Trento DOC Brut</h3>
+        <div class="pour-maker">Ferrari</div>
+        <p class="pour-note">Fermentazione in bottiglia, freschezza alpina, perlage finissimo. La bolla con cui Peter apre quasi ogni serata.</p>
+        <div class="pour-foot"><span class="pour-price">€ 6<span class="cl">/ 10cl</span></span><span class="pour-tag">Aperitivo</span></div>
+      </article>
+
+      <!-- 4 · Sforzato -->
+      <article class="pour">
+        <div class="pour-head">
+          <div>
+            <div class="pour-region">Valtellina · Sforzato</div>
+            <div class="pour-type">Rosso · uve appassite</div>
+          </div>
+          <div class="glass" aria-hidden="true" style="--fill:42%;"><div class="bowl"></div><div class="stem"></div><div class="foot"></div></div>
+        </div>
+        <h3 class="pour-name">Sforzato "5 Stelle" 2018</h3>
+        <div class="pour-maker">Nino Negri</div>
+        <p class="pour-note">Uve appassite cento giorni, potenza e calore alpino. Il rosso da meditazione della valle, sempre aperto al banco.</p>
+        <div class="pour-foot"><span class="pour-price">€ 14<span class="cl">/ 10cl</span></span><span class="pour-tag">Premium</span></div>
+      </article>
+
+      <!-- 5 · Bianco d'altura -->
+      <article class="pour">
+        <div class="pour-head">
+          <div>
+            <div class="pour-region">Alto Adige · Terlano</div>
+            <div class="pour-type">Bianco · Pinot Bianco</div>
+          </div>
+          <div class="glass white" aria-hidden="true" style="--fill:52%;"><div class="bowl"></div><div class="stem"></div><div class="foot"></div></div>
+        </div>
+        <h3 class="pour-name">Pinot Bianco "Vorberg" Riserva</h3>
+        <div class="pour-maker">Cantina Terlano</div>
+        <p class="pour-note">Vigne d'altura, struttura sorprendente, mineralità lunga. Il bianco serio che regge anche la tartare e i sciatt.</p>
+        <div class="pour-foot"><span class="pour-price">€ 10<span class="cl">/ 12cl</span></span></div>
+      </article>
+
+      <!-- 6 · Orange -->
+      <article class="pour">
+        <div class="pour-head">
+          <div>
+            <div class="pour-region">Friuli · Collio</div>
+            <div class="pour-type">Orange · macerato</div>
+          </div>
+          <div class="glass amber" aria-hidden="true" style="--fill:50%;"><div class="bowl"></div><div class="stem"></div><div class="foot"></div></div>
+        </div>
+        <h3 class="pour-name">Ribolla Gialla macerata</h3>
+        <div class="pour-maker">Vignaiolo del Collio</div>
+        <p class="pour-note">Bianco sulle bucce: tè, scorza d'arancia, tannino lieve. Il calice "fuori rotta" che Peter versa a chi vuole stupirsi.</p>
+        <div class="pour-foot"><span class="pour-price">€ 9<span class="cl">/ 12cl</span></span><span class="pour-tag">Curioso</span></div>
+      </article>
+
+      <!-- 7 · Champagne -->
+      <article class="pour">
+        <div class="pour-head">
+          <div>
+            <div class="pour-region">Champagne · Côte des Bar</div>
+            <div class="pour-type">Bollicina · vignaiolo</div>
+          </div>
+          <div class="glass bolle" aria-hidden="true" style="--fill:42%;"><div class="bowl"></div><div class="stem"></div><div class="foot"></div></div>
+        </div>
+        <h3 class="pour-name">Champagne Blanc de Blancs</h3>
+        <div class="pour-maker">Drappier</div>
+        <p class="pour-note">100% Chardonnay di vignaiolo, mineralità sapida e tesa. La bolla francese che teniamo aperta per le sere giuste.</p>
+        <div class="pour-foot"><span class="pour-price">€ 14<span class="cl">/ 10cl</span></span></div>
+      </article>
+
+      <!-- 8 · Passito -->
+      <article class="pour">
+        <div class="pour-head">
+          <div>
+            <div class="pour-region">Valtellina · passito</div>
+            <div class="pour-type">Dolce · Chiavennasca</div>
+          </div>
+          <div class="glass" aria-hidden="true" style="--fill:54%;"><div class="bowl"></div><div class="stem"></div><div class="foot"></div></div>
+        </div>
+        <h3 class="pour-name">Passito di Valtellina "Tre Stelle"</h3>
+        <div class="pour-maker">Produttore della valle</div>
+        <p class="pour-note">Dolcezza misurata, mai stucchevole. Il calice da chiusura sulla torta di grano saraceno o sui formaggi erborinati.</p>
+        <div class="pour-foot"><span class="pour-price">€ 7<span class="cl">/ 6cl</span></span><span class="pour-tag">Chiusura</span></div>
+      </article>
+    </div>
+
+    <div class="cv-pours-note reveal">
+      <span class="pulse"></span>
+      <span>La carta dei calici cambia di continuo · chiedi a Peter cosa è aperto stasera</span>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA LA MESCITA -->
+<section id="mescita">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME FUNZIONA LA MESCITA</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre modi<br/>di versare.</h2>
+      </div>
+      <p class="lede">Non esiste un solo calice. C'è quello che ti accompagna tutta la sera, quello in degustazione per confrontare, e la bottiglia che apriamo apposta per te quando vuoi qualcosa di importante.</p>
+    </div>
+
+    <div class="cv-modes reveal">
+      <div class="mode">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 2h8M9 2v6l-3 4v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8l-3-4V2"/><path d="M7 13h10"/></svg></div>
+        <span class="m-pour">Al calice</span>
+        <h3>Il bicchiere singolo</h3>
+        <p>Scegli dalla carta dei calici del momento. Te lo versiamo al banco o al tavolo, nella misura giusta per il tipo di vino: 10cl per le bolle, 12cl per i fermi.</p>
+        <div class="m-meta"><span>Da</span><strong>€ 5</strong></div>
+      </div>
+      <div class="mode">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 22h5M7 2v6l-2 3v6a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-6l-2-3V2"/><path d="M15 22h5M17 2v6l-2 3v6a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-6l-2-3V2"/></svg></div>
+        <span class="m-pour">In degustazione</span>
+        <h3>I calici a confronto</h3>
+        <p>Due o tre assaggi affiancati — stessa uva, versanti diversi, oppure un piccolo viaggio guidato. Porzioni ridotte per capire le differenze, con Peter che racconta.</p>
+        <div class="m-meta"><span>Flight da 3</span><strong>€ 18</strong></div>
+      </div>
+      <div class="mode">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 2h6v5l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10l2-3z"/><path d="M9 13h6"/><path d="M12 2v3"/></svg></div>
+        <span class="m-pour">La bottiglia aperta per te</span>
+        <h3>Stappiamo apposta</h3>
+        <p>Vuoi un'etichetta che non è in mescita? La apriamo per te e ne servi quanto vuoi: il resto te lo richiudiamo sottovuoto da portare a casa. Niente va sprecato.</p>
+        <div class="m-meta"><span>Prezzo carta</span><strong>al bicchiere</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IL RITO · NARRATIVA (split) -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="split reveal" style="align-items:center;">
+      <div class="media">
+        <div class="scene scene-cellar" role="img" aria-label="Il banco e la parete delle bottiglie aperte">
+          <div class="light"></div>
+          <div class="wall">
+            <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+            <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+            <div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div>
+            <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+            <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+            <div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div>
+            <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+            <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+          </div>
+          <div class="grain"></div><div class="vign"></div>
+          <span class="scene-cap">Il banco di Peter · Via Stelvio 51</span>
+        </div>
+      </div>
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>IL BANCO È IL CUORE</span>
+        <h2 class="h2" style="margin-top:18px;">Il calice migliore<br/>è quello raccontato.</h2>
+        <p class="lede mt-6">Da Peter il vino non si ordina da una lista plastificata: si sceglie parlando. Ti siedi al banco, racconti la tua serata, e davanti a te prende forma il calice giusto — versato al momento, con la storia del vignaiolo che lo ha fatto.</p>
+        <div class="quote-block">
+          <p>«Non vendo etichette. Verso un sorso e ti porto in Valtellina per cinque minuti. Poi decidi se restarci.»</p>
+          <cite>Peter · al banco</cite>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
+          <a href="chef.html" class="btn btn-ghost">Conosci Peter, il sommelier<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABBINAMENTO COL TAGLIERE -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>CALICE &amp; TAGLIERE</span>
+        <h2 class="h2" style="margin-top: 20px;">Cosa metterci<br/>accanto.</h2>
+      </div>
+      <p class="lede">Un calice al banco vive meglio con qualcosa da mangiare. Ecco gli abbinamenti che proponiamo più spesso col tagliere e i piatti della cucina — la carta completa è a un passo.</p>
+    </div>
+
+    <div class="cv-pair reveal">
+      <div class="pair">
+        <span class="p-dish">Tagliere Slow Food</span>
+        <span class="p-arrow" aria-hidden="true">↓</span>
+        <span class="p-wine">Trento DOC Brut</span>
+        <span class="p-why">La bollicina alpina taglia il grasso di bresaola e Casera. Il classico con cui iniziare la serata.</span>
+      </div>
+      <div class="pair">
+        <span class="p-dish">Sciatt &amp; formaggi</span>
+        <span class="p-arrow" aria-hidden="true">↓</span>
+        <span class="p-wine">Riesling o Pinot Bianco</span>
+        <span class="p-why">Acidità e sapidità contro la frittura e il fritto caldo. Un bianco teso pulisce e rinfresca a ogni morso.</span>
+      </div>
+      <div class="pair">
+        <span class="p-dish">Pizzoccheri</span>
+        <span class="p-arrow" aria-hidden="true">↓</span>
+        <span class="p-wine">Sassella o Inferno</span>
+        <span class="p-why">Burro, Casera e patate chiedono tannino e freschezza: il Nebbiolo di montagna è nato per questo piatto.</span>
+      </div>
+    </div>
+
+    <div class="cv-ask reveal" style="margin-top: clamp(40px,5vw,64px);">
+      <div class="body">
+        <span class="eyebrow"><span class="dot"></span>VAI ALLA CUCINA</span>
+        <h3 class="h3" style="margin-top:14px;">Scegli prima il piatto.</h3>
+        <p>Sfoglia la carta della cucina — taglieri, sciatt, pizzoccheri, secondi di montagna — e dicci cosa prendi: il calice giusto lo abbiniamo noi al banco.</p>
+      </div>
+      <a href="menu.html" class="btn btn-primary">Apri la carta della cucina<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- LA CANTINA È SFOGLIABILE -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>OLTRE IL CALICE</span>
+        <h2 class="h2" style="margin-top: 20px;">Dietro al banco,<br/>cinquecento etichette.</h2>
+      </div>
+      <p class="lede">La mescita è solo la punta. Alle spalle di Peter c'è una cantina intera, divisa per regione e versante: puoi sfogliarla, scegliere una bottiglia da bere qui o da portare a casa — al banco col 15% di sconto, oppure spedita dall'enoteca online.</p>
+    </div>
+
+    <div class="wine-regions reveal">
+      <div class="wine-region feat">
+        <div class="wr-count">8<span class="u">calici</span></div>
+        <div class="wr-name">Valtellina</div>
+        <div class="wr-sub">Sassella, Inferno, Grumello e uno Sforzato sempre aperto. Il cuore della mescita.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-count">6<span class="u">bolle</span></div>
+        <div class="wr-name">Bollicine</div>
+        <div class="wr-sub">Trento DOC, Franciacorta e almeno uno Champagne di vignaiolo al bicchiere.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-count">10<span class="u">italia</span></div>
+        <div class="wr-name">Rossi &amp; bianchi</div>
+        <div class="wr-sub">Da Barolo ed Etna ai bianchi d'altura. La rotazione più ampia della carta.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-count">6<span class="u">mondo</span></div>
+        <div class="wr-name">Francia &amp; dolci</div>
+        <div class="wr-sub">Borgogna, Riesling di Mosella e i passiti per chiudere la cena.</div>
+      </div>
+    </div>
+
+    <!-- in sala / a casa -->
+    <div class="split reveal" style="margin-top: clamp(48px,6vw,88px); align-items:center;">
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>IN SALA / A CASA</span>
+        <h2 class="h2" style="margin-top:18px;">Quello che bevi qui,<br/>te lo porti a casa.</h2>
+        <p class="lede mt-6">Ogni etichetta della carta è in vendita anche in bottiglia. Te la incartiamo al banco con il <strong style="color:var(--fg);font-weight:500;">15% di sconto da asporto</strong>, oppure la ordini sull'enoteca online e te la spediamo assicurata in tutta Italia.</p>
+        <div class="hours-row" style="display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--border);font-size:14px;color:var(--fg-muted);"><span>Bottiglia al banco</span><strong style="color:var(--fg);">−15% sul prezzo carta</strong></div>
+        <div class="hours-row" style="display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--border);font-size:14px;color:var(--fg-muted);"><span>Spedizione</span><strong style="color:var(--fg);">Gratis sopra € 80</strong></div>
+        <div class="hours-row" style="display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:14px;color:var(--fg-muted);"><span>Cartone da 6</span><strong style="color:var(--fg);">−15% in più</strong></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
+          <a href="enoteca.html" class="btn btn-primary">Sfoglia l'enoteca online<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="la-cantina.html" class="btn btn-ghost">Visita La Cantina</a>
+        </div>
+      </div>
+      <div class="media">
+        <div class="scene scene-cellar" role="img" aria-label="La parete delle bottiglie da asporto">
+          <div class="light"></div>
+          <div class="wall">
+            <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+            <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+            <div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div>
+            <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+            <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+            <div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div>
+            <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+            <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+          </div>
+          <div class="grain"></div><div class="vign"></div>
+          <span class="scene-cap">La carta è anche bottiglia · −15% da asporto</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- chiedi a Peter -->
+    <div class="cv-ask reveal" style="margin-top: clamp(40px,5vw,72px);">
+      <div class="body">
+        <span class="eyebrow"><span class="dot"></span>NON SAI COSA SCEGLIERE?</span>
+        <h3 class="h3" style="margin-top:14px;">Chiedi a Peter.</h3>
+        <p>Raccontagli cosa stai mangiando o che serata hai in mente: ti versa il calice giusto e ti racconta da dove arriva. Al banco, oppure su WhatsApp se vuoi un consiglio prima di venire.</p>
+      </div>
+      <a href="https://wa.me/393394478342" target="_blank" rel="noopener" class="btn btn-primary">Scrivi a Peter su WhatsApp<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+  <div class="wrap">
+    <div class="testimonial reveal">
+      <blockquote>
+        Peter ti versa il calice, poi ti racconta da dove arriva. Dopo due bicchieri non sai più se è la Valtellina che gli piace, o il vino — ma capisci che è la stessa cosa.
+      </blockquote>
+      <cite>Cliente abituale · Sondrio <span class="src">· Carta vini · 2024</span></cite>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>VIENI STASERA</span>
+  <h2 class="h1">Il calice giusto<br/>ti aspetta al <em>banco</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Passa per un bicchiere o prenota un tavolo: apriamo le bottiglie del momento e te le versiamo noi.</p>
+  <div class="actions">
+    <a href="reservations.html" class="btn btn-primary">Prenota un tavolo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="degustazioni.html" class="btn btn-ghost">Scopri le degustazioni</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /><p>Enoteca, cucina e aperitivo. Via Stelvio 51, 23100 Sondrio (SO).</p></div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>Trovaci</h5><ul><li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li><li><a href="tel:+393394478342">+39 339 447 8342</a></li><li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li></ul></div>
+    <div class="footer-col"><h5>Orari</h5><ul><li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li><li><p>Sabato<br/>07:00 → 23:00</p></li><li><p>Mercoledì<br/>Riposo</p></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine & Bar · Sondrio</span>
+    <div class="socials"><a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a></div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

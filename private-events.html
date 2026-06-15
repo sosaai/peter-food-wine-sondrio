@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eventi privati · Peter Food Wine & Bar — Sondrio</title>
+  <meta name="description" content="Compleanni, anniversari, rinfreschi aziendali, brindisi: privatizza Peter Food Wine & Bar. Tre spazi, da 12 a 60 ospiti, menu su misura, carta vini dedicata." />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ============================================================
+       PRIVATE EVENTS · page-specific layer (variabili esistenti)
+       ============================================================ */
+
+    /* — tipologie di evento — */
+    .ev-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    @media (max-width: 1024px) { .ev-types { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .ev-types { grid-template-columns: 1fr; } }
+    .ev-type {
+      position: relative; padding: 38px 30px 34px; min-height: 320px;
+      background: var(--bg-3); border: 1px solid var(--border); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: background .45s var(--ease), border-color .45s var(--ease), transform .45s var(--ease);
+    }
+    .ev-type:hover { background: var(--bg-4); border-color: var(--border-gold); transform: translateY(-4px); }
+    .ev-type::before {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease);
+    }
+    .ev-type:hover::before { transform: scaleX(1); }
+    .ev-type .et-idx { position: absolute; top: 26px; right: 28px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: .1em; }
+    .ev-type .et-ico { width: 48px; height: 48px; color: var(--accent-2); margin-bottom: 22px; }
+    .ev-type .et-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .ev-type h3 { font-size: 24px; font-weight: 300; letter-spacing: 0; margin-bottom: 10px; }
+    .ev-type h3 .sub-label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 12px; }
+    .ev-type p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; margin-bottom: 16px; }
+    .ev-type .et-foot { margin-top: auto; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg); display: flex; align-items: center; gap: 8px; }
+    .ev-type .et-foot .euro { color: var(--accent-2); }
+
+    /* — cosa è incluso — */
+    .ev-incl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 880px) { .ev-incl { grid-template-columns: 1fr; } }
+    .ev-incl-card {
+      background: var(--bg-2); border: 1px solid var(--border); padding: 34px 30px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: border-color .4s var(--ease), background .4s var(--ease);
+    }
+    .ev-incl-card:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .ev-incl-card .ii-ico { width: 44px; height: 44px; border-radius: 11px; background: var(--bg-4); display: grid; place-items: center; }
+    .ev-incl-card .ii-ico svg { width: 22px; height: 22px; stroke: var(--accent-2); fill: none; stroke-width: 1.5; }
+    .ev-incl-card h3 { font-size: 19px; font-weight: 400; letter-spacing: 0; }
+    .ev-incl-card p { font-size: 14px; color: var(--fg-muted); line-height: 1.65; }
+    .ev-incl-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .ev-incl-card ul li { font-size: 13.5px; color: var(--fg-muted); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+    .ev-incl-card ul li::before { content: ""; flex-shrink: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-2); margin-top: 8px; }
+
+    /* — come si prenota (steps) — */
+    .ev-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; counter-reset: step; }
+    @media (max-width: 880px) { .ev-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .ev-steps { grid-template-columns: 1fr; } }
+    .ev-step { position: relative; padding: 34px 28px 30px; background: var(--bg-2); border: 1px solid var(--border); overflow: hidden; }
+    .ev-step .n { font-family: var(--font-mono); font-size: 13px; color: var(--accent-2); border: 1px solid var(--border-gold); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 20px; }
+    .ev-step h3 { font-size: 19px; font-weight: 400; margin-bottom: 8px; letter-spacing: 0; }
+    .ev-step p { color: var(--fg-muted); font-size: 14px; line-height: 1.65; }
+    .ev-step .dur { display: inline-block; margin-top: 14px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-dim); }
+
+    /* — pacchetti (riuso .tier ma griglia a 3) — */
+    .ev-packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 880px) { .ev-packs { grid-template-columns: 1fr; } }
+    .ev-pack-note { text-align: center; margin-top: 32px; font-size: 14px; color: var(--fg-muted); }
+    .ev-pack-note strong { color: var(--fg); font-weight: 500; }
+
+    /* — riga "perché Peter" sopra il form — */
+    .ev-assure { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; }
+    @media (max-width: 768px) { .ev-assure { grid-template-columns: 1fr; } }
+    .ev-assure > div { padding: 26px 24px; background: var(--bg-3); border: 1px solid var(--border); display: flex; gap: 14px; align-items: flex-start; }
+    .ev-assure .a-ico { width: 26px; height: 26px; flex-shrink: 0; color: var(--accent-2); }
+    .ev-assure .a-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .ev-assure h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .ev-assure p { font-size: 13px; color: var(--fg-muted); line-height: 1.55; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="hero hero-art" style="min-height: 84svh;">
+  <div class="hero-cellar" aria-hidden="true">
+    <div class="rack">
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+      <div class="bcol"><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+      <div class="bcol"><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+    </div>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Eventi privati</span></div>
+      <span class="eyebrow"><span class="dot"></span>EVENTI PRIVATI · VIA STELVIO 51 · DA 12 A 80 OSPITI</span>
+    </div>
+    <h1 class="display reveal in">La cantina<br/><em>tutta vostra.</em><br/>Per una sera.</h1>
+    <p class="lede reveal in" style="max-width: 58ch;">
+      Cene aziendali, compleanni, anniversari, team building, degustazioni private guidate da Peter. Privatizzate il wine bar nel cuore di Sondrio: un menu su misura, la carta vini di una vita a disposizione e una serata che si ricorda.
+    </p>
+    <div class="hero-actions reveal in" style="margin-top: 28px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="#enquire" class="btn btn-primary">Richiedi disponibilità<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="#types" class="btn btn-ghost">Le occasioni</a>
+    </div>
+    <div class="hero-social reveal in">
+      <div class="social-rating">
+        <div class="stars">★★★★★</div>
+        <div class="num"><strong>5,0</strong> · 34 recensioni · Facebook</div>
+      </div>
+      <div class="social-divider"></div>
+      <div class="social-badge">
+        <div class="top"><span class="star-mark">★</span>Peter, <span class="sub-label">sommelier</span> &amp; padrone di casa</div>
+        <div class="sub">Guida personalmente ogni serata</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Cene aziendali</span><span class="sep">·</span>
+    <span>Compleanni</span><span class="sep">·</span>
+    <span>Anniversari</span><span class="sep">·</span>
+    <span>Team building</span><span class="sep">·</span>
+    <span>Degustazioni private</span><span class="sep">·</span>
+    <span>Brindisi &amp; rinfreschi</span><span class="sep">·</span>
+    <span>Cene aziendali</span><span class="sep">·</span>
+    <span>Compleanni</span><span class="sep">·</span>
+    <span>Anniversari</span><span class="sep">·</span>
+    <span>Team building</span><span class="sep">·</span>
+    <span>Degustazioni private</span><span class="sep">·</span>
+    <span>Brindisi &amp; rinfreschi</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section style="padding-bottom: 60px;">
+  <div class="wrap-narrow text-center reveal">
+    <span class="eyebrow"><span class="dot"></span>UNA SERA TUTTA VOSTRA</span>
+    <h2 class="h2" style="margin-top: 24px; margin-bottom: 24px;">Non affittiamo una sala.<br/>Vi affidiamo una cantina.</h2>
+    <p class="lede" style="margin: 0 auto; max-width: 62ch;">
+      Quando privatizzate Peter Food Wine & Bar non prenotate dei tavoli: prendete in mano l'intero locale per la vostra serata. Peter compone il menu sul vostro numero di ospiti, sul budget e sull'occasione — e resta in sala a raccontarvi ogni calice.
+    </p>
+    <div class="drop-divider" style="padding-top: 40px;"><span class="line"></span><span class="drop"></span><span class="line r"></span></div>
+  </div>
+</section>
+
+<!-- TIPOLOGIE DI EVENTO -->
+<section id="types" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>TIPOLOGIE DI EVENTO</span>
+        <h2 class="h2" style="margin-top: 20px;">Quattro modi<br/>di festeggiare qui.</h2>
+      </div>
+      <p class="lede">Ogni serata parte da una di queste formule e poi la cuciamo addosso a voi. Se non rientra in nessuna, chiamateci: la inventiamo insieme.</p>
+    </div>
+
+    <div class="ev-types reveal">
+      <div class="ev-type">
+        <span class="et-idx">01</span>
+        <div class="et-ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 12h.01M15 12h.01"/></svg></div>
+        <h3><span class="sub-label">Aziendale</span>Cene di squadra</h3>
+        <p>Brindisi natalizi, chiusure di trimestre, premiazioni commerciali, cene clienti. Menu fisso concordato, carta vini ridotta, acqua e caffè inclusi. Fattura e ricevuta senza pensieri.</p>
+        <div class="et-foot">Team da 12 a 80 · <span class="euro">da € 38 p.p.</span></div>
+      </div>
+
+      <div class="ev-type">
+        <span class="et-idx">02</span>
+        <div class="et-ico"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7S9.5 2 7.5 4 8 7 12 7zM12 7s2.5-5 4.5-3-.5 3-4.5 3z"/></svg></div>
+        <h3><span class="sub-label">Privato</span>Compleanni &amp; anniversari</h3>
+        <p>Un compleanno importante, un anniversario di nozze, una laurea. Su richiesta la torta personalizzata con scritta a glassa e il vino dell'annata della nascita, se lo troviamo in cantina.</p>
+        <div class="et-foot">Da 12 ospiti · <span class="euro">su misura</span></div>
+      </div>
+
+      <div class="ev-type">
+        <span class="et-idx">03</span>
+        <div class="et-ico"><svg viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M5 3h14l-1 6a6 6 0 0 1-12 0zM5 3l-.5-1M19 3l.5-1M9 9h6"/></svg></div>
+        <h3><span class="sub-label">Degustazione</span>Privata &amp; guidata</h3>
+        <p>Una verticale di Valtellina, un viaggio tra le bollicine o lo Sforzato a confronto con l'Amarone. Peter racconta calice per calice mentre la cucina accompagna. Perfetta per team building e regali fuori dagli schemi.</p>
+        <div class="et-foot">8 — 30 persone · <span class="euro">da € 45 p.p.</span></div>
+      </div>
+
+      <div class="ev-type">
+        <span class="et-idx">04</span>
+        <div class="et-ico"><svg viewBox="0 0 24 24"><path d="M6 9h12l-1.2 8.5a2 2 0 0 1-2 1.5H9.2a2 2 0 0 1-2-1.5zM6 9 5 5h14l-1 4M9.5 13l1.2 1.2L14 11M3 5h2M19 5h2"/></svg></div>
+        <h3><span class="sub-label">Brindisi</span>Rinfreschi &amp; aperitivi</h3>
+        <p>Battesimi, comunioni, presentazioni, inaugurazioni. Formula in piedi con taglieri, bollicine e finger food, o aperitivo lungo con postazione vini. Veloce da organizzare, semplice da vivere.</p>
+        <div class="et-foot">Fino a 80 in piedi · <span class="euro">da € 28 p.p.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LO SPAZIO / FORMULE -->
+<section id="spaces" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>LO SPAZIO · TRE AMBIENTI</span>
+        <h2 class="h2" style="margin-top: 20px;">Scegliete<br/>la dimensione giusta.</h2>
+      </div>
+      <p class="lede">Tre ambienti, una sola atmosfera: legno, ottone, luce calda e bottiglie a vista fino al soffitto. La sala si adatta all'occasione, mai il contrario.</p>
+    </div>
+
+    <div class="spaces reveal">
+
+      <div class="space-row">
+        <div class="space-media"><div class="scene scene-room" role="img" aria-label="Sala interna privatizzata"><span class="lamp l1"></span><span class="lamp l2"></span><span class="lamp l3"></span><span class="arch a1"></span><span class="arch a2"></span><span class="arch a3"></span><span class="bar"></span><div class="grain"></div><div class="vign"></div></div></div>
+        <div class="space-body">
+          <span class="space-tag">FORMULA 01 · SALA INTERNA</span>
+          <h3 class="h3"><span class="sub-label">Atmosfera intima</span>La sala storica</h3>
+          <p class="muted">La sala principale con il bancone in legno e ottone, chiusa al resto del pubblico per la vostra serata. Trenta coperti seduti o quaranta in piedi. È il formato più scelto per i compleanni.</p>
+          <div class="meta-row">
+            <div><label>Capienza</label><value>30 seduti · 40 in piedi</value></div>
+            <div><label>Durata</label><value>3 — 4 ore</value></div>
+            <div><label>Da</label><value>€ 480 + consumi</value></div>
+          </div>
+          <a href="#enquire" class="btn-link">Richiedi la sala interna<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="space-row reverse">
+        <div class="space-media"><div class="scene scene-facade" role="img" aria-label="Dehors estivo in Via Stelvio"><span class="awn"></span><div class="shop"></div><span class="win w1"></span><span class="door"></span><span class="win w2"></span><div class="grain"></div><div class="vign"></div></div></div>
+        <div class="space-body">
+          <span class="space-tag">FORMULA 02 · DEHORS ESTIVO</span>
+          <h3 class="h3"><span class="sub-label">Estate · da maggio</span>Il dehors su Via Stelvio</h3>
+          <p class="muted">Sessanta coperti sotto la copertura del dehors, illuminazione calda e tavoli rotondi. Da maggio a settembre, il modo migliore per una festa che respira la sera di Sondrio.</p>
+          <div class="meta-row">
+            <div><label>Capienza</label><value>50 — 60 ospiti</value></div>
+            <div><label>Durata</label><value>3 — 5 ore</value></div>
+            <div><label>Da</label><value>€ 720 + consumi</value></div>
+          </div>
+          <a href="#enquire" class="btn-link">Richiedi il dehors<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <div class="space-row">
+        <div class="space-media"><div class="scene scene-cellar" role="img" aria-label="Cantina privatizzata"><div class="light"></div><div class="wall"><div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div><div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div><div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div><div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div><div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div><div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div><div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div><div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div></div><div class="grain"></div><div class="vign"></div></div></div>
+        <div class="space-body">
+          <span class="space-tag">FORMULA 03 · LOCALE INTERO</span>
+          <h3 class="h3"><span class="sub-label">Solo per voi</span>Tutto il locale</h3>
+          <p class="muted">Sala, dehors, cantina e bancone: l'intero Peter Food Wine & Bar con lo staff dedicato e uso esclusivo. La scelta per matrimoni intimi, cene di laurea importanti e presentazioni.</p>
+          <div class="meta-row">
+            <div><label>Capienza</label><value>40 — 80 ospiti</value></div>
+            <div><label>Durata</label><value>Serata aperta</value></div>
+            <div><label>Da</label><value>€ 1.400 + consumi</value></div>
+          </div>
+          <a href="#enquire" class="btn-link">Richiedi il locale intero<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- numeri eventi -->
+    <div class="facts reveal" style="margin-top: clamp(40px,5vw,72px);">
+      <div class="fact"><div class="num"><span data-count="80">80</span><span class="unit">max</span></div><div class="label">Ospiti · locale intero</div></div>
+      <div class="fact"><div class="num"><span data-count="3">3</span><span class="unit">spazi</span></div><div class="label">Sala · dehors · cantina</div></div>
+      <div class="fact"><div class="num">€ <span data-count="480">480</span></div><div class="label">Da · serata</div></div>
+      <div class="fact"><div class="num"><span data-count="24">24</span><span class="unit">h</span></div><div class="label">Risposta al preventivo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COSA È INCLUSO -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COSA È INCLUSO</span>
+        <h2 class="h2" style="margin-top: 20px;">Quattro cose<br/>che pensiamo noi.</h2>
+      </div>
+      <p class="lede">Voi portate gli ospiti e l'occasione. Al resto — vino, cucina, allestimento e servizio — ci pensa Peter con la sua squadra.</p>
+    </div>
+
+    <div class="ev-incl reveal">
+      <div class="ev-incl-card">
+        <div class="ii-ico"><svg viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M5 3h14l-1 6a6 6 0 0 1-12 0zM9 9h6"/></svg></div>
+        <h3>Peter, sommelier in sala</h3>
+        <p>Non un cameriere qualsiasi: il padrone di casa che sceglie gli abbinamenti, apre le bottiglie e racconta i vini ai vostri ospiti.</p>
+        <ul>
+          <li>Consulenza sull'abbinamento prima dell'evento</li>
+          <li>Presentazione dei vini durante la serata</li>
+          <li>Disponibile per degustazione guidata su richiesta</li>
+        </ul>
+      </div>
+
+      <div class="ev-incl-card">
+        <div class="ii-ico"><svg viewBox="0 0 24 24"><path d="M6 3h12l-1 9a5 5 0 0 1-10 0zM12 12v6M9 21h6M4 7h2M18 7h2"/></svg></div>
+        <h3>La carta vini &amp; la cucina</h3>
+        <p>Una selezione disegnata sul vostro menu, dalla Valtellina alle bollicine, più taglieri di salumi e formaggi e i piatti caldi della cucina.</p>
+        <ul>
+          <li>Carta vini dedicata, dal calice alla magnum</li>
+          <li>Taglieri, finger food e piatti su misura</li>
+          <li>Menu vegetariano e intolleranze gestite</li>
+        </ul>
+      </div>
+
+      <div class="ev-incl-card">
+        <div class="ii-ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-6h6v6M2 9h20"/></svg></div>
+        <h3>Allestimento &amp; servizio</h3>
+        <p>Sala riservata, mise en place, luci calde e servizio al tavolo. Su richiesta fiori, candele, musica di sottofondo o un piccolo angolo a tema.</p>
+        <ul>
+          <li>Tavoli, tovagliato e mise en place inclusi</li>
+          <li>Allestimento personalizzabile per l'occasione</li>
+          <li>Possibilità di torta e brindisi finale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACCHETTI / FORMULE -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>FORMULE INDICATIVE</span>
+        <h2 class="h2" style="margin-top: 20px;">Da dove<br/>partire.</h2>
+      </div>
+      <p class="lede">Tre formule per farvi un'idea della spesa. Sono punti di partenza: il preventivo finale lo costruiamo su misura, sul vostro numero di ospiti e sui vini che scegliete insieme a Peter.</p>
+    </div>
+
+    <div class="ev-packs reveal">
+      <div class="tier">
+        <div class="tier-label">Formula 01 · Aperitivo</div>
+        <div class="tier-title">Brindisi</div>
+        <div class="tier-price"><span class="num">€ 28</span>a persona · da</div>
+        <ul>
+          <li>Formula in piedi, 1,5 — 2 ore</li>
+          <li>Taglieri di salumi e formaggi della valle</li>
+          <li>Finger food caldo e freddo</li>
+          <li>Bollicine, due vini in mescita, acqua</li>
+          <li>Servizio e allestimento base</li>
+        </ul>
+        <a href="#enquire" class="btn btn-ghost" style="width:100%; justify-content:center;">Richiedi questa formula</a>
+      </div>
+
+      <div class="tier featured">
+        <div class="tier-label">Formula 02 · Cena · più scelta</div>
+        <div class="tier-title">Cena seduta</div>
+        <div class="tier-price"><span class="num">€ 55</span>a persona · da</div>
+        <ul>
+          <li>Menu di 3 — 4 portate concordato</li>
+          <li>Carta vini dedicata in abbinamento</li>
+          <li>Tagliere di benvenuto e dolce</li>
+          <li>Acqua, caffè e brindisi finale inclusi</li>
+          <li>Sala riservata e servizio al tavolo</li>
+        </ul>
+        <a href="#enquire" class="btn btn-primary" style="width:100%; justify-content:center;">Richiedi questa formula</a>
+      </div>
+
+      <div class="tier">
+        <div class="tier-label">Formula 03 · Esperienza</div>
+        <div class="tier-title">Degustazione guidata</div>
+        <div class="tier-price"><span class="num">€ 75</span>a persona · da</div>
+        <ul>
+          <li>Verticale o percorso a tema scelto con Peter</li>
+          <li>5 — 6 vini raccontati calice per calice</li>
+          <li>Piatti della cucina in abbinamento</li>
+          <li>Scheda dei vini da portare a casa</li>
+          <li>Ideale per team building e regali</li>
+        </ul>
+        <a href="#enquire" class="btn btn-ghost" style="width:100%; justify-content:center;">Richiedi questa formula</a>
+      </div>
+    </div>
+
+    <p class="ev-pack-note reveal">Prezzi indicativi IVA inclusa, salvo affitto spazio per locale intero. <strong>Ogni evento è su misura: ricevete un preventivo dettagliato entro 24 ore.</strong></p>
+  </div>
+</section>
+
+<!-- DEGUSTAZIONE PRIVATA / CROSS-SELL -->
+<section>
+  <div class="wrap">
+    <div class="split reveal" style="align-items:center;">
+      <div class="media">
+        <div class="scene scene-aperitivo" role="img" aria-label="Degustazione privata guidata da Peter"><span class="flute f1"></span><span class="flute f2"></span><div class="grain"></div><div class="vign"></div><span class="scene-cap">Degustazione privata · guidata da Peter</span></div>
+      </div>
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>L'IDEA IN PIÙ · TEAM BUILDING</span>
+        <h2 class="h2" style="margin-top:18px;">Un sommelier<br/>tutto per voi.</h2>
+        <p class="lede mt-6">Per i gruppi che non vogliono solo cenare, Peter trasforma la serata in una <strong style="color:var(--fg);font-weight:500;">degustazione guidata</strong>: una verticale di Valtellina, un viaggio tra le bollicine o un confronto Sforzato contro Amarone, raccontati calice per calice mentre la cucina accompagna.</p>
+        <p class="lede mt-4">Perfetta per il team building aziendale, un regalo di compleanno fuori dagli schemi o semplicemente per imparare qualcosa, ridendo. La componiamo sul vostro numero e budget.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
+          <a href="degustazioni.html" class="btn btn-primary">Le degustazioni guidate<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="gift-card.html" class="btn btn-ghost">Regalala · Gift Card</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME SI PRENOTA -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME SI PRENOTA</span>
+        <h2 class="h2" style="margin-top: 20px;">Dalla prima mail<br/>al brindisi.</h2>
+      </div>
+      <p class="lede">Quattro passaggi, nessuna sorpresa. Ci raccontate cosa avete in mente e da lì ci pensiamo noi, fino all'ultimo calice della serata.</p>
+    </div>
+
+    <div class="ev-steps reveal">
+      <div class="ev-step">
+        <div class="n">1</div>
+        <h3>Ci scrivete</h3>
+        <p>Compilate il modulo qui sotto o ci telefonate: data, numero di ospiti, occasione e budget di massima. Bastano due righe per iniziare.</p>
+        <span class="dur">5 minuti</span>
+      </div>
+      <div class="ev-step">
+        <div class="n">2</div>
+        <h3>Proposta &amp; preventivo</h3>
+        <p>Peter prepara una proposta su misura — formula, menu e vini — con un preventivo chiaro. Vi rispondiamo entro 24 ore.</p>
+        <span class="dur">entro 24 ore</span>
+      </div>
+      <div class="ev-step">
+        <div class="n">3</div>
+        <h3>Sopralluogo &amp; assaggio</h3>
+        <p>Su richiesta venite a vedere lo spazio e, per il locale intero, assaggiate il menu. Definiamo insieme gli ultimi dettagli.</p>
+        <span class="dur">opzionale</span>
+      </div>
+      <div class="ev-step">
+        <div class="n">4</div>
+        <h3>Caparra &amp; serata</h3>
+        <p>Una caparra del 20% conferma la data. Poi non vi resta che presentarvi: alla sala, ai vini e agli ospiti pensiamo noi.</p>
+        <span class="dur">il giorno della festa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+  <div class="wrap">
+    <div class="testimonial reveal">
+      <blockquote>
+        Abbiamo privatizzato il locale per i settant'anni di mio papà. Peter ha trovato la bottiglia del 1955, l'anno della nascita. La cena è durata cinque ore e mezza, la sala era tutta nostra e così la cantina. Mio padre piange ancora quando lo raccontiamo.
+      </blockquote>
+      <cite>Andrea M. · Sondrio <span class="src">· locale intero · dicembre 2024</span></cite>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>DOMANDE FREQUENTI</span>
+        <h2 class="h2" style="margin-top: 20px;">Prima<br/>di scriverci.</h2>
+      </div>
+      <p class="lede">Le cose che ci chiedono più spesso su come funziona un evento privato da Peter. Per tutto il resto, c'è il modulo qui sotto.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">01</span>Quanti ospiti posso invitare?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Dipende dalla formula: la <strong>sala interna</strong> ospita 30 persone sedute (40 in piedi), il <strong>dehors estivo</strong> arriva a 60, e con il <strong>locale intero</strong> si toccano gli 80 ospiti. Per gruppi più piccoli, da 12 persone, riserviamo una porzione della sala. Scriveteci il numero e vi diciamo subito la formula giusta.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">02</span>Quanto costa privatizzare il locale?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Le formule partono da <strong>€ 28 a persona</strong> per un aperitivo in piedi, <strong>€ 55</strong> per una cena seduta e <strong>€ 75</strong> per una degustazione guidata. Per il locale intero si aggiunge un affitto spazio. Sono importi indicativi: il preventivo finale dipende dal menu, dai vini e dal numero di ospiti, e ve lo mandiamo dettagliato entro 24 ore.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">03</span>Con quanto anticipo devo prenotare?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Per le cene infrasettimanali bastano <strong>2 — 3 settimane</strong>. Per i sabato, il periodo natalizio e i matrimoni intimi consigliamo <strong>almeno 1 — 2 mesi</strong>: sono le date che vanno via per prime. Se avete un'urgenza, chiamateci comunque: a volte si trova lo spazio.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">04</span>Posso personalizzare il menu e i vini?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>È il cuore del nostro lavoro. Peter costruisce <strong>menu e carta vini su misura</strong> sull'occasione e sul budget, gestendo intolleranze, scelte vegetariane e richieste speciali. Per il locale intero potete venire ad <strong>assaggiare il menu</strong> prima dell'evento.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">05</span>Si può festeggiare un compleanno con la torta?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Certo. Su richiesta organizziamo una <strong>torta personalizzata con scritta a glassa</strong> e il brindisi finale. Se cercate il vino dell'annata di nascita, Peter dà un'occhiata in cantina: spesso salta fuori la bottiglia giusta.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">06</span>Come si conferma la prenotazione?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Una volta scelta la formula, una <strong>caparra del 20%</strong> blocca la data. È rimborsabile fino a 14 giorni prima dell'evento e al 50% fino a 7 giorni prima. Per le aziende emettiamo regolare fattura.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section id="enquire">
+  <div class="wrap">
+    <div class="ev-assure reveal" style="margin-bottom: clamp(40px,5vw,64px);">
+      <div>
+        <span class="a-ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div><h4>Risposta in 24 ore</h4><p>Arianna vi scrive entro un giorno con proposta e preventivo dettagliato.</p></div>
+      </div>
+      <div>
+        <span class="a-ico"><svg viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M5 3h14l-1 6a6 6 0 0 1-12 0zM9 9h6"/></svg></span>
+        <div><h4>Su misura, sempre</h4><p>Niente pacchetti rigidi: menu, vini e allestimento sul vostro evento.</p></div>
+      </div>
+      <div>
+        <span class="a-ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5"/></svg></span>
+        <div><h4>Nel cuore di Sondrio</h4><p>Via Stelvio 51, a 8 minuti dalla stazione, parcheggio davanti alla porta.</p></div>
+      </div>
+    </div>
+
+    <div class="reservation-layout">
+      <div class="form-card reveal">
+        <h2 class="h3 form-title">Richiedi disponibilità.</h2>
+        <p class="form-sub">Raccontateci la vostra serata. Arianna, la nostra responsabile eventi, risponde entro 24 ore con una proposta e un preventivo.</p>
+
+        <form>
+          <div class="form-row">
+            <div class="field"><label for="pname">Nome completo</label><input id="pname" type="text" required placeholder="Samuele Rossi" /></div>
+            <div class="field"><label for="pphone">Telefono</label><input id="pphone" type="tel" required placeholder="+39 ••• ••• ••••" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="pemail">Email</label><input id="pemail" type="email" required placeholder="tua@email.it" /></div>
+            <div class="field"><label for="pcompany">Azienda / occasione</label><input id="pcompany" type="text" placeholder="es. Rossi & Co · cena fine anno" /></div>
+          </div>
+          <div class="form-row triple">
+            <div class="field"><label for="ptype">Tipo di evento</label><select id="ptype" required>
+              <option>Cena aziendale</option><option>Compleanno</option><option>Anniversario</option><option>Degustazione privata</option><option>Brindisi / rinfresco</option><option>Matrimonio intimo</option><option>Altro</option>
+            </select></div>
+            <div class="field"><label for="pguests">N. persone</label><select id="pguests" required>
+              <option>12 — 20</option><option>20 — 30</option><option>30 — 50</option><option>50 — 80</option>
+            </select></div>
+            <div class="field"><label for="pdate">Data desiderata</label><input id="pdate" type="date" required /></div>
+          </div>
+          <div class="form-row single">
+            <div class="field"><label>Quale formula?</label><div class="chip-group">
+              <span class="chip">Sala interna</span>
+              <span class="chip">Dehors estivo</span>
+              <span class="chip">Locale intero</span>
+              <span class="chip selected">Non so — consigliami</span>
+            </div></div>
+          </div>
+          <div class="form-row single">
+            <div class="field"><label for="pnotes">Messaggio</label><textarea id="pnotes" placeholder="Cosa avete in mente — budget di massima, intolleranze, vino preferito, richieste speciali."></textarea></div>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">Invia la richiesta<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+            <small>Una caparra del 20% conferma la prenotazione. Rimborsabile fino a 14 giorni prima; 50% fino a 7 giorni prima.</small>
+          </div>
+        </form>
+      </div>
+
+      <aside class="reservation-aside">
+        <div class="aside-block"><h4>Responsabile eventi</h4><p>Arianna Silvestri</p><p style="font-size: 13px; color: var(--fg-muted); margin-top: 6px;">Coordina ogni prenotazione privata al banco di Peter — dal compleanno per 12 al matrimonio per 60.</p></div>
+        <div class="aside-block"><h4>Linea diretta</h4><p><a href="tel:+393394478342" style="border-bottom: 1px solid var(--border-strong); padding-bottom: 2px;">+39 339 447 8342</a></p><p style="font-size: 13px; color: var(--fg-muted); margin-top: 8px;">Lun — Ven, 10:00 — 22:00</p></div>
+        <div class="aside-block"><h4>Email</h4><p><a href="mailto:pietrosilvestri@gmail.com" style="border-bottom: 1px solid var(--border-strong); padding-bottom: 2px;">pietrosilvestri@gmail.com</a></p></div>
+        <div class="aside-block"><h4>Dove siamo</h4><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p><p style="font-size: 13px; color: var(--fg-muted); margin-top: 6px;">A 8 min dalla stazione · parcheggio davanti</p></div>
+        <div class="aside-block"><h4>Come lavoriamo</h4>
+          <div class="hours-row"><span>01 · Brief</span><strong>Ci scrivi</strong></div>
+          <div class="hours-row"><span>02 · Proposta</span><strong>Risposta in 24h</strong></div>
+          <div class="hours-row"><span>03 · Sopralluogo</span><strong>Opzionale</strong></div>
+          <div class="hours-row"><span>04 · Caparra</span><strong>20%</strong></div>
+          <div class="hours-row"><span>05 · Assaggio menu</span><strong>Per locale intero</strong></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>UNA SERA TUTTA VOSTRA</span>
+  <h2 class="h1">Raccontateci<br/>la <em>vostra serata</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Dalla cena aziendale al compleanno che si ricorda per anni: Peter mette a disposizione la cantina, voi pensate solo agli invitati.</p>
+  <div class="actions">
+    <a href="#enquire" class="btn btn-primary">Richiedi disponibilità<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="tel:+393394478342" class="btn btn-ghost">Chiama · 339 447 8342</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /><p>Enoteca, cucina e aperitivo. Via Stelvio 51, 23100 Sondrio (SO).</p></div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>Trovaci</h5><ul><li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li><li><a href="tel:+393394478342">+39 339 447 8342</a></li><li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li></ul></div>
+    <div class="footer-col"><h5>Orari</h5><ul><li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li><li><p>Sabato<br/>07:00 → 23:00</p></li><li><p>Mercoledì<br/>Riposo</p></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine & Bar · Sondrio</span>
+    <div class="socials"><a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a></div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

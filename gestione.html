@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestionale · Peter Food Wine & Bar</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/gestione.css" />
+</head>
+<body>
+
+<!-- ============================ LOGIN ============================ -->
+<div class="gest-login" id="login">
+  <div class="login-card">
+    <img class="login-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+    <span class="login-demo-badge">Demo · area riservata</span>
+    <div class="login-eyebrow">GESTIONALE</div>
+    <h1>Bentornato, Peter.</h1>
+    <p>Accedi per gestire enoteca, ordini, prenotazioni e clienti.</p>
+    <form id="login-form">
+      <div class="login-field">
+        <label for="lg-user">Utente</label>
+        <input id="lg-user" type="text" value="peter" autocomplete="username" />
+      </div>
+      <div class="login-field">
+        <label for="lg-pass">Password</label>
+        <input id="lg-pass" type="password" value="demo" autocomplete="current-password" />
+      </div>
+      <button class="login-btn" type="submit">Entra nel gestionale</button>
+    </form>
+    <p class="login-hint">Demo dimostrativa — clicca <strong>Entra</strong> per accedere.<br/>Utente <code>peter</code> · password <code>demo</code></p>
+  </div>
+</div>
+
+<!-- ============================ APP ============================ -->
+<div class="gest-app" id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="gest-side" id="side">
+    <div class="side-brand">
+      <img src="assets/img/logo-white.svg" alt="Peter" />
+      <span class="tag">Gestionale</span>
+    </div>
+    <nav class="side-nav">
+      <div class="side-group">Panoramica</div>
+      <a class="side-link active" data-view="dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Dashboard
+      </a>
+      <div class="side-group">Vendite</div>
+      <a class="side-link" data-view="ordini">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        Ordini <span class="count" id="cnt-ordini">0</span>
+      </a>
+      <a class="side-link" data-view="catalogo">
+        <svg viewBox="0 0 24 24"><path d="M8 2h8M9 2v6l-2 4v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8l-2-4V2"/><path d="M7 14h10"/></svg>
+        Catalogo vini <span class="count dim" id="cnt-vini">0</span>
+      </a>
+      <a class="side-link" data-view="prenotazioni">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Prenotazioni <span class="count" id="cnt-pren">0</span>
+      </a>
+      <div class="side-group">Relazioni</div>
+      <a class="side-link" data-view="clienti">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg>
+        Clienti <span class="count dim" id="cnt-cli">0</span>
+      </a>
+      <a class="side-link" data-view="wineclub">
+        <svg viewBox="0 0 24 24"><path d="M12 2 15 8l6 .9-4.5 4.3 1 6L12 16.5 6.5 19.2l1-6L3 8.9 9 8z"/></svg>
+        Wine Club <span class="count dim" id="cnt-club">0</span>
+      </a>
+      <div class="side-group">Contenuti</div>
+      <a class="side-link" data-view="magazine">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Magazine
+      </a>
+      <a class="side-link" data-view="impostazioni">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Impostazioni
+      </a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-user">
+        <span class="av">P</span>
+        <div>
+          <div class="who">Peter Silvestri</div>
+          <div class="role">Titolare</div>
+        </div>
+        <a class="side-logout" id="logout" title="Esci" href="index.html">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+  <div class="side-scrim" id="scrim"></div>
+
+  <!-- MAIN -->
+  <div class="gest-main">
+    <header class="gest-top">
+      <button class="menu-btn" id="menu-btn" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <div class="top-title">
+        <h2 id="top-h">Dashboard</h2>
+        <p id="top-p">Una panoramica del tuo locale, oggi.</p>
+      </div>
+      <div class="top-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="top-search" type="search" placeholder="Cerca vino, cliente, ordine…" />
+      </div>
+      <div class="notif-wrap">
+        <button class="top-icon" id="bell" title="Notifiche">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="dot" id="bell-dot"></span>
+        </button>
+        <div class="notif-panel" id="notif-panel">
+          <div class="notif-head"><h4>Notifiche</h4><button id="notif-clear">Segna tutte come lette</button></div>
+          <div class="notif-list" id="notif-list"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="gest-scroll">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view active" id="view-dashboard">
+        <div class="coach" id="coach-dash">
+          <div class="ci"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+          <div class="ct"><strong>Questo è il tuo pannello.</strong> Da qui vedi a colpo d'occhio incassi, ordini e prenotazioni — e gestisci tutto senza chiamare nessuno. I dati qui sotto sono di esempio, per mostrarti com'è.</div>
+          <button class="cx" data-close-coach="coach-dash" aria-label="Chiudi">×</button>
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="row cols-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Incasso</h3>
+                <span class="sub" id="rev-sub">ultimi 30 giorni</span>
+              </div>
+              <div class="right">
+                <div class="seg" id="rev-seg">
+                  <button class="active" data-range="30">30g</button>
+                  <button data-range="14">14g</button>
+                  <button data-range="7">7g</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-wrap">
+                <svg class="chart-svg" id="rev-chart" viewBox="0 0 720 220" preserveAspectRatio="none"></svg>
+                <div class="chart-tip" id="rev-tip"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Per area</h3><span class="sub">bottiglie vendute</span></div>
+            <div class="panel-body">
+              <div class="donut-wrap">
+                <div class="donut" id="donut"></div>
+                <div class="legend" id="donut-legend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row cols-2" style="margin-top:18px;">
+          <div class="panel">
+            <div class="panel-head"><h3>Vini più venduti</h3><span class="sub">ultimi 30 giorni</span></div>
+            <div class="panel-body"><div class="bars" id="top-wines"></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Attività recente</h3></div>
+            <div class="panel-body"><div class="feed" id="feed"></div></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:18px;">
+          <div class="panel-head">
+            <h3>Ultimi ordini</h3>
+            <div class="right"><button class="btn btn-ghost btn-sm" data-goto="ordini">Vedi tutti</button></div>
+          </div>
+          <div class="panel-body flush"><div class="table-scroll"><table class="gtable" id="recent-orders"></table></div></div>
+        </div>
+      </section>
+
+      <!-- ============ ORDINI ============ -->
+      <section class="view" id="view-ordini">
+        <div class="view-intro"><h2>Ordini</h2><p>Tutti gli ordini online, al telefono, in sala e B2B. Clicca un ordine per vedere il dettaglio e cambiare stato.</p></div>
+        <div class="ministrip" id="ord-strip"></div>
+        <div class="toolbar">
+          <div class="search-mini grow">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="ord-search" type="search" placeholder="Cerca per cliente o numero ordine…" />
+          </div>
+          <div class="filter-chips" id="ord-filters">
+            <button class="fchip active" data-f="all">Tutti</button>
+            <button class="fchip" data-f="nuovo">Nuovi</button>
+            <button class="fchip" data-f="preparazione">In preparazione</button>
+            <button class="fchip" data-f="spedito">Spediti</button>
+            <button class="fchip" data-f="consegnato">Consegnati</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="ord-export" title="Esporta in CSV"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Esporta CSV</button>
+        </div>
+        <div class="panel"><div class="panel-body flush"><div class="table-scroll"><table class="gtable" id="ord-table"></table></div></div></div>
+      </section>
+
+      <!-- ============ CATALOGO ============ -->
+      <section class="view" id="view-catalogo">
+        <div class="view-intro"><h2>Catalogo vini</h2><p>Le tue etichette. Cambi un prezzo o la giacenza? Scrivi nel campo e premi Invio — salvato. Esaurito? Spegni l'interruttore "in vetrina".</p></div>
+        <div class="coach" id="coach-cat">
+          <div class="ci"><svg viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+          <div class="ct"><strong>Provalo davvero.</strong> Cambia il prezzo del Sassella, abbassa una giacenza, togli un vino dalla vetrina. Le modifiche restano salvate su questo dispositivo. <em>Niente di rotto: è il tuo banco di prova.</em></div>
+          <button class="cx" data-close-coach="coach-cat" aria-label="Chiudi">×</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-mini grow">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="cat-search" type="search" placeholder="Cerca etichetta o cantina…" />
+          </div>
+          <div class="filter-chips" id="cat-filters">
+            <button class="fchip active" data-f="all">Tutte</button>
+            <button class="fchip" data-f="valtellina">Valtellina</button>
+            <button class="fchip" data-f="low">Scorte basse</button>
+          </div>
+          <button class="btn btn-primary" id="cat-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Aggiungi vino</button>
+        </div>
+        <div class="panel"><div class="panel-body flush"><div class="table-scroll"><table class="gtable" id="cat-table"></table></div></div></div>
+      </section>
+
+      <!-- ============ PRENOTAZIONI ============ -->
+      <section class="view" id="view-prenotazioni">
+        <div class="view-intro"><h2>Prenotazioni</h2><p>Tavoli, degustazioni ed eventi in programma. Conferma o annulla con un click.</p></div>
+        <div class="ministrip" id="pren-strip"></div>
+        <div class="toolbar">
+          <div class="filter-chips" id="pren-filters">
+            <button class="fchip active" data-f="all">Tutte</button>
+            <button class="fchip" data-f="degustazione">Degustazioni</button>
+            <button class="fchip" data-f="tavolo">Tavoli</button>
+            <button class="fchip" data-f="evento">Eventi</button>
+          </div>
+          <div class="seg seg-cal" id="pren-view-seg">
+            <button class="active" data-pv="lista">Lista</button>
+            <button data-pv="calendario">Calendario</button>
+          </div>
+        </div>
+        <div id="pren-list-wrap"><div class="panel"><div class="panel-body flush"><div class="table-scroll"><table class="gtable" id="pren-table"></table></div></div></div></div>
+        <div id="pren-cal-wrap" style="display:none">
+          <div class="cal"><div class="cal-head" id="pren-cal-head"></div><div class="cal-grid" id="pren-calendar"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ CLIENTI ============ -->
+      <section class="view" id="view-clienti">
+        <div class="view-intro"><h2>Clienti</h2><p>La tua rubrica intelligente: quanto ha speso ciascuno, l'ultimo acquisto, i gusti, le note. Clicca per la scheda completa.</p></div>
+        <div class="ministrip" id="cli-strip"></div>
+        <div class="toolbar">
+          <div class="search-mini grow">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="cli-search" type="search" placeholder="Cerca cliente, città, email…" />
+          </div>
+          <div class="filter-chips" id="cli-filters">
+            <button class="fchip active" data-f="all">Tutti</button>
+            <button class="fchip" data-f="club">Wine Club</button>
+            <button class="fchip" data-f="top">Top spender</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="cli-export" title="Esporta in CSV"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Esporta CSV</button>
+        </div>
+        <div class="panel"><div class="panel-body flush"><div class="table-scroll"><table class="gtable" id="cli-table"></table></div></div></div>
+      </section>
+
+      <!-- ============ WINE CLUB ============ -->
+      <section class="view" id="view-wineclub">
+        <div class="view-intro"><h2>Wine Club</h2><p>I tuoi abbonati e le spedizioni mensili. Un incasso ricorrente, sempre sotto controllo.</p></div>
+        <div class="ministrip" id="club-strip"></div>
+        <div class="row cols-2">
+          <div class="panel"><div class="panel-head"><h3>Abbonati</h3></div><div class="panel-body flush"><div class="table-scroll"><table class="gtable" id="club-table"></table></div></div></div>
+          <div class="panel">
+            <div class="panel-head"><h3>Composizione</h3><span class="sub">per piano</span></div>
+            <div class="panel-body"><div class="bars" id="club-bars"></div>
+              <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+                <div class="dl-row"><span class="k">Ricavo ricorrente mensile</span><span class="v" id="club-mrr" style="color:var(--gold)"></span></div>
+                <div class="dl-row"><span class="k">Proiezione annua</span><span class="v" id="club-arr"></span></div>
+                <div class="dl-row"><span class="k">Prossima spedizione</span><span class="v" id="club-next"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MAGAZINE ============ -->
+      <section class="view" id="view-magazine">
+        <div class="view-intro"><h2>Magazine</h2><p>I tuoi articoli del blog. Scrivere una storia su un vignaiolo porta clienti e migliora Google — qui li gestisci come un quaderno.</p></div>
+        <div class="toolbar">
+          <button class="btn btn-primary" id="mag-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nuovo articolo</button>
+        </div>
+        <div class="panel"><div class="panel-body flush"><div class="table-scroll"><table class="gtable" id="mag-table"></table></div></div></div>
+      </section>
+
+      <!-- ============ IMPOSTAZIONI ============ -->
+      <section class="view" id="view-impostazioni">
+        <div class="view-intro"><h2>Impostazioni</h2><p>Le regole del tuo shop: spedizione, sconti, orari. Tutto in chiaro, modificabile in autonomia.</p></div>
+        <div class="row cols-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Spedizioni &amp; sconti</h3></div>
+            <div class="panel-body">
+              <div class="field"><label>Spedizione gratis sopra (€)</label><input type="number" value="80" /></div>
+              <div class="field-row">
+                <div class="field"><label>Costo spedizione (€)</label><input type="number" value="9" /></div>
+                <div class="field"><label>Sconto cartone (%)</label><input type="number" value="15" /></div>
+              </div>
+              <div class="field"><label>Bottiglie per cartone</label><input type="number" value="6" /></div>
+              <button class="btn btn-primary" data-save>Salva impostazioni</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Locale</h3></div>
+            <div class="panel-body">
+              <div class="field"><label>Nome attività</label><input type="text" value="Peter Food Wine & Bar" /></div>
+              <div class="field"><label>Indirizzo</label><input type="text" value="Via Stelvio 51, 23100 Sondrio (SO)" /></div>
+              <div class="field-row">
+                <div class="field"><label>Telefono</label><input type="text" value="+39 339 447 8342" /></div>
+                <div class="field"><label>Giorno di riposo</label><input type="text" value="Mercoledì" /></div>
+              </div>
+              <button class="btn btn-primary" data-save>Salva</button>
+            </div>
+          </div>
+        </div>
+        <div class="coach" style="margin-top:18px;">
+          <div class="ci"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="ct"><strong>Tutto qui.</strong> Nessun codice, nessun tecnico. Cambi una cifra, premi salva, ed è online. Lo stesso vale per vini, prezzi, ordini e prenotazioni.</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ DRAWER / MODAL ============ -->
+<div class="gmodal-bg" id="modal-bg"></div>
+<aside class="gmodal" id="modal">
+  <div class="gmodal-head">
+    <div>
+      <h3 id="modal-title">—</h3>
+      <span class="sub" id="modal-sub"></span>
+    </div>
+    <button class="gmodal-close" id="modal-close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="gmodal-body" id="modal-body"></div>
+  <div class="gmodal-foot" id="modal-foot"></div>
+</aside>
+
+<!-- TOAST -->
+<div class="gtoast" id="toast"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span id="toast-msg">Salvato</span></div>
+
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/gestione-data.js"></script>
+<script src="assets/js/gestione.js"></script>
+</body>
+</html>

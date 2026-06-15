@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Club Cantina — l'abbonamento vini di Peter · Peter Food Wine & Bar Sondrio</title>
+  <meta name="description" content="Club Cantina di Peter Food Wine & Bar: ogni mese le bottiglie selezionate da Peter Silvestri, sommelier AIS, a casa tua. Tre piani da 39 €/mese. Valtellina, Italia e bollicine, con schede di degustazione. Pausa e disdetta quando vuoi." />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Club Cantina — l'abbonamento vini di Peter · Sondrio" />
+  <meta property="og:description" content="Ogni mese le bottiglie scelte da Peter, sommelier AIS, a casa tua. Da 39 €/mese, spedizione inclusa, disdetta libera." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ====== CLUB CANTINA — page layer ====== */
+    .club-hero {
+      position: relative; min-height: 92svh; display: flex; align-items: flex-end;
+      padding: 160px var(--gutter) clamp(48px, 7vw, 96px); overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(120% 90% at 80% 12%, rgba(160,25,22,0.30) 0%, transparent 55%),
+        radial-gradient(90% 70% at 10% 90%, rgba(203,162,79,0.12) 0%, transparent 60%),
+        linear-gradient(165deg, #160c0c 0%, #0a0606 62%, #0a0606 100%);
+    }
+    .club-hero .scene { position: absolute; inset: 0; z-index: -1; opacity: 0.5;
+      -webkit-mask-image: linear-gradient(95deg, transparent 0%, #000 45%, #000 100%);
+              mask-image: linear-gradient(95deg, transparent 0%, #000 45%, #000 100%); }
+    .club-hero-inner { position: relative; width: 100%; max-width: var(--container); margin: 0 auto; }
+    .club-hero h1 { max-width: 16ch; margin: 22px 0 28px; }
+    .club-hero h1 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .club-hero .lede { max-width: 56ch; }
+    .club-hero .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+
+    /* hero proof row */
+    .club-hero-proof { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .chp { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
+    .chp svg { width: 16px; height: 16px; stroke: var(--accent-2); fill: none; stroke-width: 1.6; flex-shrink: 0; }
+    .chp strong { color: var(--fg); font-weight: 500; }
+
+    /* ====== BILLING TOGGLE ====== */
+    .bill-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 5px; border: 1px solid var(--border-strong); border-radius: 100px; background: var(--bg-2); margin: 0 auto; }
+    .bill-toggle button {
+      padding: 10px 22px; border-radius: 100px; font-size: 13px; font-weight: 500;
+      color: var(--fg-muted); letter-spacing: 0.01em; transition: all 0.3s var(--ease); white-space: nowrap;
+    }
+    .bill-toggle button.on { background: var(--fg); color: var(--bg); }
+    .bill-toggle .save { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--accent-2); margin-left: 6px; }
+    .bill-toggle button.on .save { color: var(--accent-deep); }
+    .toggle-wrap { display: flex; justify-content: center; margin-bottom: 48px; }
+
+    /* ====== TIER CARDS ====== */
+    .tier { display: flex; flex-direction: column; }
+    .tier .tier-meta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 18px; }
+    .tier .tier-meta .b-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent-2); }
+    .tier .ribbon {
+      position: absolute; top: 18px; right: 18px;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--bg); background: var(--accent-2); padding: 5px 12px; border-radius: 100px; font-weight: 500;
+    }
+    .tier .tier-title { display: flex; align-items: baseline; gap: 12px; }
+    /* mini bottle-count glyph */
+    .tier .bcount { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
+    .tier .bcount i { width: 5px; border-radius: 2px 2px 1px 1px; background: linear-gradient(180deg, var(--accent-2), rgba(160,25,22,0.7)); display: block; }
+    .tier .bcount i:nth-child(1){ height: 14px; } .tier .bcount i:nth-child(2){ height: 20px; } .tier .bcount i:nth-child(3){ height: 16px; } .tier .bcount i:nth-child(4){ height: 22px; } .tier .bcount i:nth-child(5){ height: 12px; } .tier .bcount i:nth-child(6){ height: 18px; }
+    .tier .tier-price { display: flex; align-items: baseline; }
+    .tier .tier-price .num { transition: opacity 0.25s var(--ease); }
+    .tier .tier-price .per { font-family: var(--font-mono); font-size: 13px; color: var(--fg-muted); }
+    .tier .price-note { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; color: var(--fg-dim); margin: 8px 0 0; min-height: 16px; }
+    .tier .price-note .save-amt { color: var(--accent-2); }
+    .tier ul { flex: 1; }
+    .tier .tier-cta { margin-top: 4px; width: 100%; justify-content: center; }
+
+    /* ====== FEATURE MATRIX ====== */
+    .matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .matrix { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .matrix th, .matrix td { padding: 18px 20px; text-align: center; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .matrix thead th { position: sticky; top: 0; background: var(--bg); }
+    .matrix th.feat-col, .matrix td.feat-col { text-align: left; width: 32%; }
+    .matrix .m-name { font-size: 20px; font-weight: 300; letter-spacing: 0; color: var(--fg); }
+    .matrix .m-price { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); margin-top: 4px; }
+    .matrix col.col-feat { width: 36%; }
+    .matrix th.feat-head { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); font-weight: 500; text-align: left; }
+    .matrix tbody .feat-col { font-size: 14.5px; color: var(--fg-muted); font-weight: 400; }
+    .matrix tbody td { font-size: 14.5px; color: var(--fg); }
+    .matrix col.col-feat + col { } /* spacing helper */
+    .matrix .col-feat-mid { background: linear-gradient(180deg, rgba(184,149,106,0.05), transparent); }
+    .matrix .feat-mid { background: rgba(184,149,106,0.04); }
+    .matrix .feat-mid-head { background: linear-gradient(180deg, rgba(184,149,106,0.10), rgba(184,149,106,0.03)); border-top: 1px solid var(--border-gold); }
+    .matrix .ok { color: var(--accent-2); display: inline-flex; }
+    .matrix .ok svg { width: 18px; height: 18px; stroke: var(--accent-2); fill: none; stroke-width: 2; }
+    .matrix .no { color: var(--fg-dim); }
+    .matrix tfoot td { border-bottom: none; padding-top: 24px; }
+    .matrix .tag-pop { display: inline-block; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bg); background: var(--accent-2); padding: 3px 9px; border-radius: 100px; margin-left: 8px; vertical-align: middle; }
+
+    /* ====== STEPS ====== */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; counter-reset: step; }
+    .step { position: relative; padding: 40px 30px 36px; background: var(--bg-2); border: 1px solid var(--border); overflow: hidden; transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.4s var(--ease); }
+    .step:hover { border-color: var(--border-gold); background: var(--bg-3); transform: translateY(-3px); }
+    .step::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+    .step:hover::before { transform: scaleX(1); }
+    .step .s-num { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; color: var(--accent-2); margin-bottom: 24px; }
+    .step .s-ico { width: 44px; height: 44px; color: var(--accent-2); margin-bottom: 20px; }
+    .step .s-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .step h3 { font-size: 22px; font-weight: 300; letter-spacing: 0; margin-bottom: 12px; }
+    .step p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+    @media (max-width: 980px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .steps { grid-template-columns: 1fr; } }
+
+    /* ====== LA CASSA DEL MESE ====== */
+    .crate-wrap { background: var(--bg-2); }
+    .crate { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(36px, 5vw, 80px); align-items: center; }
+    .crate-media { position: relative; }
+    .crate-bottles { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 1.6vw, 22px); padding: 48px 24px 40px; background: linear-gradient(180deg, rgba(160,25,22,0.10), var(--bg-3) 70%); border: 1px solid var(--border-gold); border-radius: var(--radius); position: relative; overflow: hidden; }
+    .crate-bottles::after { content: ""; position: absolute; top: -20%; left: 50%; transform: translateX(-50%); width: 70%; height: 50%; background: radial-gradient(ellipse at top, rgba(203,162,79,0.18), transparent 70%); }
+    .crate-bottles::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 30px; height: 14px; border-radius: 3px; background: linear-gradient(180deg, rgba(80,40,20,0.5), rgba(40,20,10,0.7)); box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+    .bottle { position: relative; width: clamp(38px, 5vw, 58px); height: clamp(150px, 20vw, 230px); border-radius: 18px 18px 5px 5px / 60px 60px 5px 5px; background: linear-gradient(100deg, rgba(30,16,16,0.9), rgba(80,30,30,0.85) 60%, rgba(40,20,20,0.95)); border: 1px solid rgba(245,235,208,0.10); box-shadow: inset 0 0 30px rgba(0,0,0,0.6), 0 18px 30px rgba(0,0,0,0.4); z-index: 1; }
+    .bottle::before { content: ""; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); width: 32%; height: 22px; border-radius: 3px; background: linear-gradient(180deg, rgba(203,162,79,0.55), rgba(140,100,40,0.3)); }
+    .bottle::after { content: ""; position: absolute; bottom: 16%; left: 50%; transform: translateX(-50%); width: 70%; height: 34%; background: rgba(245,235,208,0.12); border-top: 1px solid rgba(203,162,79,0.4); border-bottom: 1px solid rgba(203,162,79,0.4); border-radius: 1px; }
+    .bottle.gold::after { background: rgba(203,162,79,0.22); }
+    .bottle.tall { height: clamp(170px, 22vw, 250px); }
+    .crate-list { display: flex; flex-direction: column; }
+    .crate-month { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 20px; }
+    .crate-item { display: grid; grid-template-columns: 36px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--border); }
+    .crate-item:last-of-type { border-bottom: 1px solid var(--border); }
+    .crate-item .ci-n { font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.1em; }
+    .crate-item .ci-name { font-size: 18px; font-weight: 400; }
+    .crate-item .ci-name .ci-prod { display: block; font-size: 13px; color: var(--fg-muted); font-weight: 300; margin-top: 4px; }
+    .crate-item .ci-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--accent-2); border: 1px solid var(--border-gold); padding: 3px 10px; border-radius: 100px; text-transform: uppercase; white-space: nowrap; }
+    @media (max-width: 880px) { .crate { grid-template-columns: 1fr; } }
+
+    /* ====== PERKS STRIP ====== */
+    .perks { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .perk { padding: 36px 26px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .perk:last-child { border-right: none; }
+    .perk .p-ico { width: 30px; height: 30px; color: var(--accent-2); }
+    .perk .p-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .perk h4 { font-size: 16px; font-weight: 400; letter-spacing: 0; }
+    .perk p { font-size: 13px; color: var(--fg-muted); line-height: 1.5; }
+    @media (max-width: 880px) { .perks { grid-template-columns: repeat(2, 1fr); } .perk:nth-child(2) { border-right: none; } .perk:nth-child(1), .perk:nth-child(2) { border-bottom: 1px solid var(--border); } }
+    @media (max-width: 460px) { .perks { grid-template-columns: 1fr; } .perk { border-right: none; border-bottom: 1px solid var(--border); } .perk:last-child { border-bottom: none; } }
+
+    /* ====== GIFT BAND ====== */
+    .gift-band { display: grid; grid-template-columns: 1fr 0.8fr; gap: clamp(32px, 5vw, 70px); align-items: center; background: linear-gradient(120deg, rgba(160,25,22,0.18), rgba(203,162,79,0.07)); border: 1px solid var(--border-gold); border-radius: 16px; padding: clamp(32px, 4vw, 56px); }
+    .gift-band h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 300; letter-spacing: 0; margin: 14px 0 16px; }
+    .gift-band h2 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .gift-band p { color: var(--fg-muted); max-width: 46ch; line-height: 1.7; margin-bottom: 26px; }
+    .gift-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .gift-visual { position: relative; display: flex; justify-content: center; }
+    .gift-card-art { width: 100%; max-width: 320px; aspect-ratio: 1.6/1; border-radius: 12px; background: linear-gradient(150deg, #1c0f0f 0%, #2a1414 55%, #160b0b 100%); border: 1px solid var(--border-gold); box-shadow: 0 30px 60px rgba(0,0,0,0.5); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-4deg); transition: transform 0.5s var(--ease); position: relative; overflow: hidden; }
+    .gift-card-art:hover { transform: rotate(-1deg) translateY(-4px); }
+    .gift-card-art::after { content: ""; position: absolute; top: -40%; right: -20%; width: 70%; height: 90%; background: radial-gradient(ellipse, rgba(203,162,79,0.18), transparent 70%); }
+    .gift-card-art .gc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .gift-card-art .gc-brand { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); }
+    .gift-card-art .gc-chip { width: 34px; height: 26px; border-radius: 5px; background: linear-gradient(135deg, var(--accent-2), rgba(140,100,40,0.6)); }
+    .gift-card-art .gc-label { font-size: 22px; font-weight: 300; letter-spacing: 0; color: var(--fg); }
+    .gift-card-art .gc-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-muted); margin-top: 4px; }
+    @media (max-width: 768px) { .gift-band { grid-template-columns: 1fr; } .gift-visual { order: -1; } }
+
+    /* ====== TESTIMONIAL TRIO ====== */
+    .club-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .cq { padding: 36px 32px; background: var(--bg-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 18px; transition: border-color 0.4s var(--ease), background 0.4s var(--ease); }
+    .cq:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .cq .stars { color: var(--accent-2); letter-spacing: 3px; font-size: 14px; }
+    .cq blockquote { font-size: 17px; font-weight: 300; line-height: 1.5; color: var(--fg); }
+    .cq .cq-who { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .cq .cq-ava { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--accent-2); background: rgba(184,149,106,0.12); border: 1px solid var(--border-gold); }
+    .cq cite { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); font-style: normal; line-height: 1.5; }
+    .cq cite b { color: var(--fg); font-weight: 500; }
+    @media (max-width: 880px) { .club-quotes { grid-template-columns: 1fr; } }
+
+    /* ====== 18+ disclaimer ====== */
+    .age-note { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--fg-muted); border: 1px solid var(--border-strong); padding: 8px 16px; border-radius: 100px; }
+    .age-note .age-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 100px; background: var(--accent); color: #fff; font-weight: 500; letter-spacing: 0.04em; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html" class="active">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="club-hero">
+  <div class="scene scene-cellar" aria-hidden="true">
+    <div class="light"></div>
+    <div class="wall">
+      <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+      <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+      <div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div>
+      <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+      <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+      <div class="c"><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span></div>
+      <div class="c"><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span></div>
+      <div class="c"><span class="b g"></span><span class="b"></span><span class="b"></span><span class="b g"></span><span class="b"></span><span class="b"></span></div>
+    </div>
+    <div class="grain"></div><div class="vign"></div>
+  </div>
+
+  <div class="club-hero-inner">
+    <div class="crumb reveal in">
+      <a href="index.html">Peter</a><span class="sep">/</span><span>Club Cantina</span>
+    </div>
+    <span class="eyebrow reveal in"><span class="dot"></span>CLUB CANTINA · ABBONAMENTO VINI</span>
+    <h1 class="display reveal in">Ogni mese,<br/>la Valtellina<br/><em>a casa tua.</em></h1>
+    <p class="lede reveal in">Le stesse bottiglie che Peter sceglie per la carta — Sassella, Inferno, Sforzato, grandi rossi d'Italia, bollicine di montagna — selezionate ogni mese e spedite a casa, con le schede di degustazione scritte a mano. Un sommelier AIS che ti riempie la cantina al posto tuo.</p>
+    <div class="hero-actions reveal in">
+      <a href="#piani" class="btn btn-primary">Scegli il tuo piano<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="#cassa" class="btn btn-ghost">La cassa di questo mese</a>
+    </div>
+    <div class="club-hero-proof reveal in">
+      <span class="chp"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>Selezione di un <strong>sommelier AIS</strong></span>
+      <span class="chp"><svg viewBox="0 0 24 24"><path d="M8 18l8-8M8 10l8 8"/><circle cx="12" cy="12" r="9"/></svg><strong>Spedizione inclusa</strong> in tutta Italia</span>
+      <span class="chp"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v6h-6"/></svg><strong>Pausa o disdetta</strong> quando vuoi</span>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Sassella · Inferno · Grumello</span><span class="sep">·</span>
+    <span>Sforzato di Valtellina</span><span class="sep">·</span>
+    <span>Selezione del sommelier</span><span class="sep">·</span>
+    <span>Bollicine Trento DOC</span><span class="sep">·</span>
+    <span>Spedizione inclusa</span><span class="sep">·</span>
+    <span>Schede di degustazione</span><span class="sep">·</span>
+    <span>Sassella · Inferno · Grumello</span><span class="sep">·</span>
+    <span>Sforzato di Valtellina</span><span class="sep">·</span>
+    <span>Selezione del sommelier</span><span class="sep">·</span>
+    <span>Bollicine Trento DOC</span><span class="sep">·</span>
+    <span>Spedizione inclusa</span><span class="sep">·</span>
+    <span>Schede di degustazione</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- COME FUNZIONA -->
+<section id="come-funziona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME FUNZIONA · 01</span>
+        <h2 class="h2" style="margin-top: 20px;">Quattro passi,<br/>poi pensiamo<br/>a tutto noi.</h2>
+      </div>
+      <p class="lede">Nessuna app, nessun quiz infinito. Ti iscrivi, Peter seleziona, ricevi o ritiri la cassa, e tu non devi fare altro che stappare e imparare. Il resto è solo piacere.</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="s-num">PASSO 01</div>
+        <div class="s-ico"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/><circle cx="19" cy="17" r="2.5"/></svg></div>
+        <h3>Ti iscrivi</h3>
+        <p>Esploratore, Intenditore o Collezionista. Un minuto, e ci dici se preferisci più rossi, più bollicine o di lasciare carta bianca a Peter. Primo addebito alla conferma.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">PASSO 02</div>
+        <div class="s-ico"><svg viewBox="0 0 24 24"><path d="M8 3c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3M6 10h12l-1 9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>Peter seleziona</h3>
+        <p>Ogni mese Peter assaggia, sceglie e compone la cassa: una storia che parte dalla Valtellina e arriva in Italia. E scrive a mano le schede, una per bottiglia.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">PASSO 03</div>
+        <div class="s-ico"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/></svg></div>
+        <h3>Ricevi o ritiri</h3>
+        <p>La cassa arriva a casa, spedizione inclusa e imballo anti-urto. Oppure passi a ritirarla in enoteca, a Sondrio, e ne approfitti per due chiacchiere con Peter.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">PASSO 04</div>
+        <div class="s-ico"><svg viewBox="0 0 24 24"><path d="M8 22h8M9 2h6v5a3 3 0 0 1-6 0z"/><path d="M12 12v6M15 4h3a3 3 0 0 1 0 6h-2"/></svg></div>
+        <h3>Bevi e impari</h3>
+        <p>Apri la cassa, leggi le note di Peter, scopri vitigni e abbinamenti. E se una bottiglia ti conquista, la ricompri in enoteca con il tuo sconto da socio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIANI -->
+<section id="piani" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>TRE PIANI · 02</span>
+        <h2 class="h2" style="margin-top: 20px;">Scegli quanto<br/>vuoi bere bene.</h2>
+      </div>
+      <p class="lede">Ogni piano è una selezione diversa per profondità, non per "qualità minore". Si parte dalla scoperta del territorio e si arriva alle bottiglie rare che Peter tiene da parte per i soci del Club. Pausa, salta un mese o disdici quando vuoi.</p>
+    </div>
+
+    <div class="toggle-wrap reveal">
+      <div class="bill-toggle" role="tablist" aria-label="Periodicità di pagamento">
+        <button type="button" class="on" data-bill="mensile" role="tab" aria-selected="true">Mensile</button>
+        <button type="button" data-bill="annuale" role="tab" aria-selected="false">Annuale<span class="save">−2 mesi</span></button>
+      </div>
+    </div>
+
+    <div class="tiers reveal">
+
+      <div class="tier">
+        <div class="tier-meta"><span class="b-dot"></span>2 bottiglie / mese</div>
+        <div class="tier-title">
+          <div class="tier-title-name">Esploratore</div>
+          <span class="bcount" aria-hidden="true"><i></i><i></i></span>
+        </div>
+        <div class="tier-price"><span class="num" data-m="39" data-a="33">39</span>€&nbsp;<span class="per">/ mese</span></div>
+        <p class="price-note" data-note-m="IVA inclusa · ~19 €/bottiglia" data-note-a="Fatturato annuale · risparmi 78 €/anno">IVA inclusa · ~19 €/bottiglia</p>
+        <ul>
+          <li>2 bottiglie selezionate da Peter: 1 valtellinese + 1 italiana</li>
+          <li>Schede di degustazione per ogni vino (vitigno, abbinamento, temperatura)</li>
+          <li>Note di servizio: quando aprirla, con cosa</li>
+          <li>Spedizione inclusa in tutta Italia, o ritiro in enoteca</li>
+          <li>Pausa, salta un mese o disdici quando vuoi</li>
+        </ul>
+        <a href="#iscrizione" class="btn btn-ghost tier-cta" data-pick="Esploratore">Iscriviti a Esploratore</a>
+      </div>
+
+      <div class="tier featured">
+        <div class="ribbon">Il più scelto</div>
+        <div class="tier-meta"><span class="b-dot"></span>3 bottiglie / mese</div>
+        <div class="tier-title">
+          <div class="tier-title-name">Intenditore</div>
+          <span class="bcount" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="tier-price"><span class="num" data-m="69" data-a="58">69</span>€&nbsp;<span class="per">/ mese</span></div>
+        <p class="price-note" data-note-m="IVA inclusa · ~23 €/bottiglia" data-note-a="Fatturato annuale · risparmi 138 €/anno">IVA inclusa · ~23 €/bottiglia</p>
+        <ul>
+          <li>3 bottiglie: 1 valtellinese + 1 grande Italia + 1 bollicina</li>
+          <li>Le note di Peter scritte a mano per ogni etichetta</li>
+          <li>1 invito a una degustazione guidata in cantina / anno</li>
+          <li>Accesso anticipato alle nuove etichette in carta</li>
+          <li>−5% su ogni acquisto in enoteca · spedizione inclusa</li>
+        </ul>
+        <a href="#iscrizione" class="btn btn-primary tier-cta" data-pick="Intenditore">Iscriviti a Intenditore<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <div class="tier">
+        <div class="tier-meta"><span class="b-dot"></span>4–6 bottiglie / mese</div>
+        <div class="tier-title">
+          <div class="tier-title-name">Collezionista</div>
+          <span class="bcount" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="tier-price"><span class="num" data-m="129" data-a="108">129</span>€&nbsp;<span class="per">/ mese</span></div>
+        <p class="price-note" data-note-m="IVA inclusa · da ~22 €/bottiglia" data-note-a="Fatturato annuale · risparmi 258 €/anno">IVA inclusa · da ~22 €/bottiglia</p>
+        <ul>
+          <li>4–6 bottiglie premium e rare: verticali, magnum, riserve</li>
+          <li>Accesso alle etichette limited tenute da parte per il Club</li>
+          <li>2 degustazioni guidate / anno con Peter</li>
+          <li>−10% su ogni acquisto in enoteca tutto l'anno</li>
+          <li>Spedizione inclusa · priorità sulle annate in esaurimento</li>
+        </ul>
+        <a href="#iscrizione" class="btn btn-ghost tier-cta" data-pick="Collezionista">Iscriviti a Collezionista</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE MATRIX -->
+<section id="confronto">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>CONFRONTO · 03</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre piani,<br/>uno sguardo.</h2>
+      </div>
+      <p class="lede">Tutto quello che ricevi, riga per riga. Più scendi, più la cantina si fa rara: bottiglie introvabili, inviti in più e uno sconto da socio che ti segue tutto l'anno in enoteca.</p>
+    </div>
+
+    <div class="matrix-wrap reveal">
+      <table class="matrix">
+        <colgroup>
+          <col class="col-feat" />
+          <col />
+          <col class="col-feat-mid" />
+          <col />
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="feat-head">Cosa ricevi</th>
+            <th><span class="m-name">Esploratore</span><span class="m-price">39 €/mese</span></th>
+            <th class="feat-mid-head"><span class="m-name">Intenditore</span><span class="tag-pop">Top</span><span class="m-price">69 €/mese</span></th>
+            <th><span class="m-name">Collezionista</span><span class="m-price">129 €/mese</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-col">Bottiglie al mese</td>
+            <td>2</td>
+            <td class="feat-mid">3</td>
+            <td>4–6</td>
+          </tr>
+          <tr>
+            <td class="feat-col">Valore indicativo della cassa</td>
+            <td>~45 €</td>
+            <td class="feat-mid">~80 €</td>
+            <td>~150 €+</td>
+          </tr>
+          <tr>
+            <td class="feat-col">Spedizione in tutta Italia</td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+            <td class="feat-mid"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feat-col">Schede di degustazione di Peter</td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+            <td class="feat-mid"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feat-col">Sconto in enoteca tutto l'anno</td>
+            <td class="no">—</td>
+            <td class="feat-mid">−5%</td>
+            <td>−10%</td>
+          </tr>
+          <tr>
+            <td class="feat-col">Inviti a degustazioni guidate / anno</td>
+            <td class="no">—</td>
+            <td class="feat-mid">1</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td class="feat-col">Accesso anticipato alle novità in carta</td>
+            <td class="no">—</td>
+            <td class="feat-mid"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feat-col">Etichette rare &amp; limited tenute da parte</td>
+            <td class="no">—</td>
+            <td class="feat-mid no">—</td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feat-col">Packaging regalo &amp; biglietto di Peter</td>
+            <td>su richiesta</td>
+            <td class="feat-mid"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="feat-col">Pausa, salta un mese o disdici</td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+            <td class="feat-mid"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+            <td><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="feat-col"></td>
+            <td><a href="#iscrizione" class="btn btn-ghost" data-pick="Esploratore" style="width:100%; justify-content:center;">Scegli</a></td>
+            <td class="feat-mid"><a href="#iscrizione" class="btn btn-primary" data-pick="Intenditore" style="width:100%; justify-content:center;">Scegli</a></td>
+            <td><a href="#iscrizione" class="btn btn-ghost" data-pick="Collezionista" style="width:100%; justify-content:center;">Scegli</a></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- LA CASSA DEL MESE -->
+<section id="cassa" class="crate-wrap">
+  <div class="wrap">
+    <div class="crate reveal">
+      <div class="crate-media">
+        <div class="crate-bottles" role="img" aria-label="Le tre bottiglie della cassa Intenditore di questo mese">
+          <span class="bottle"></span>
+          <span class="bottle gold tall"></span>
+          <span class="bottle"></span>
+        </div>
+      </div>
+      <div class="crate-list">
+        <div class="crate-month">La cassa · Intenditore · Giugno 2026</div>
+        <h2 class="h2" style="margin-bottom: 18px;">Cosa contiene<br/>la cassa di<br/>questo mese.</h2>
+        <p class="lede" style="margin-bottom: 28px; max-width: 50ch;">Tre bottiglie, una storia: il Nebbiolo di montagna in due interpretazioni e una bollicina italiana per aprire la tavola. Esempio reale del piano Intenditore.</p>
+
+        <div class="crate-item">
+          <span class="ci-n">01</span>
+          <span class="ci-name">Sassella «Le Tense» 2021<span class="ci-prod">Nino Negri · Valtellina Superiore DOCG</span></span>
+          <span class="ci-tag">Valtellina</span>
+        </div>
+        <div class="crate-item">
+          <span class="ci-n">02</span>
+          <span class="ci-name">Sforzato «Rocce Rosse» 2018<span class="ci-prod">ARPEPE · Sforzato di Valtellina DOCG</span></span>
+          <span class="ci-tag">Riserva</span>
+        </div>
+        <div class="crate-item">
+          <span class="ci-n">03</span>
+          <span class="ci-name">Trento DOC Brut Millesimato<span class="ci-prod">Cantina di montagna · metodo classico</span></span>
+          <span class="ci-tag">Bollicina</span>
+        </div>
+
+        <a href="#piani" class="btn-link mt-6">Ricevi la prossima cassa<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERKS / GARANZIE -->
+<section style="padding-top: 0;">
+  <div class="wrap">
+    <div class="perks reveal">
+      <div class="perk">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M4 9l8-4 8 4-8 4z"/><path d="M4 9v7l8 4 8-4V9"/></svg></div>
+        <h4>Spedizione inclusa</h4>
+        <p>In tutta Italia, imballo anti-urto a sei posti. Nessun costo nascosto sul prezzo del piano.</p>
+      </div>
+      <div class="perk">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div>
+        <h4>Pausa quando vuoi</h4>
+        <p>Vai in vacanza o hai la cantina piena? Metti in pausa o salta un mese dall'area socio, in un clic.</p>
+      </div>
+      <div class="perk">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M5 8h11a3 3 0 0 1 0 6H8"/><path d="M8 17l-3-3 3-3"/></svg></div>
+        <h4>Disdetta libera</h4>
+        <p>Nessun vincolo di durata, nessuna penale. Disdici prima del rinnovo e l'addebito si ferma.</p>
+      </div>
+      <div class="perk">
+        <div class="p-ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.6 6.7 19l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
+        <h4>La firma di Peter</h4>
+        <p>Ogni bottiglia è scelta e raccontata da un sommelier AIS. Non un algoritmo: un oste con anni di banco.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFT BAND -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="gift-band reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>UN'IDEA REGALO · 04</span>
+        <h2>Regala il Club.<br/>Regala <em>dodici sorprese.</em></h2>
+        <p>Un compleanno, un grazie, un Natale che si ricorda. Attivi il Club a nome di chi vuoi e ogni mese, alla porta, arriva una cassa con il biglietto di Peter. Scegli una formula a 3, 6 o 12 mesi: nessun rinnovo automatico, nessun pensiero.</p>
+        <div class="gift-actions">
+          <a href="gift-card.html" class="btn btn-primary">Regala il Wine Club<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="#iscrizione" class="btn btn-ghost">Attivalo per qualcuno</a>
+        </div>
+      </div>
+      <div class="gift-visual" aria-hidden="true">
+        <div class="gift-card-art">
+          <div class="gc-top">
+            <span class="gc-brand">Peter · Club Cantina</span>
+            <span class="gc-chip"></span>
+          </div>
+          <div>
+            <div class="gc-label">Buono Regalo</div>
+            <div class="gc-sub">6 mesi · la cantina di Peter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL TRIO -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>CHI È GIÀ NEL CLUB · 05</span>
+        <h2 class="h2" style="margin-top: 20px;">Lo dicono<br/>i soci.</h2>
+      </div>
+      <p class="lede">Famiglie, appassionati e qualche regalo arrivato a sorpresa. Il Club Cantina è nato dalle richieste dei clienti dell'enoteca che volevano "un po' di Peter" anche fuori da Sondrio.</p>
+    </div>
+
+    <div class="club-quotes reveal">
+      <div class="cq">
+        <div class="stars">★★★★★</div>
+        <blockquote>Ogni mese è come ricevere una piccola lezione di Valtellina. Le schede di Peter le conservo tutte in un quadernone.</blockquote>
+        <div class="cq-who">
+          <span class="cq-ava" aria-hidden="true">MD</span>
+          <cite><b>Marco D.</b><br/>socio Intenditore · Milano</cite>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="stars">★★★★★</div>
+        <blockquote>Ho regalato Collezionista a mio padre. Adesso ogni cena di famiglia inizia con «questo mese cosa è arrivato?».</blockquote>
+        <div class="cq-who">
+          <span class="cq-ava" aria-hidden="true">ER</span>
+          <cite><b>Elena R.</b><br/>socia Collezionista · Bergamo</cite>
+        </div>
+      </div>
+      <div class="cq">
+        <div class="stars">★★★★★</div>
+        <blockquote>Mi sono iscritto a Esploratore per curiosità. Tre mesi e ho già rimpiazzato il mio «solito» vino del supermercato.</blockquote>
+        <div class="cq-who">
+          <span class="cq-ava" aria-hidden="true">GP</span>
+          <cite><b>Giulio P.</b><br/>socio Esploratore · Sondrio</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ISCRIZIONE FORM -->
+<section id="iscrizione" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="reservation-layout">
+      <form class="form-card reveal" novalidate>
+        <h2 class="h2 form-title">Iscriviti al Club Cantina</h2>
+        <p class="form-sub">Compila e ti contattiamo per la conferma e il primo addebito. Nessun pagamento in questa pagina demo.</p>
+
+        <div class="field" style="margin-bottom: 18px;">
+          <label>Piano scelto</label>
+          <div class="chip-group" id="plan-chips">
+            <span class="chip" data-plan="Esploratore">Esploratore · 39 €/mese</span>
+            <span class="chip selected" data-plan="Intenditore">Intenditore · 69 €/mese</span>
+            <span class="chip" data-plan="Collezionista">Collezionista · 129 €/mese</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field"><label>Nome</label><input type="text" name="nome" placeholder="Il tuo nome" required /></div>
+          <div class="field"><label>Cognome</label><input type="text" name="cognome" placeholder="Il tuo cognome" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Email</label><input type="email" name="email" placeholder="nome@email.it" required /></div>
+          <div class="field"><label>Telefono</label><input type="tel" name="telefono" placeholder="+39 ___ _______" /></div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label>Indirizzo di spedizione</label><input type="text" name="indirizzo" placeholder="Via, numero civico, CAP, città" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Preferenza vini</label>
+            <select name="preferenza">
+              <option>Carta bianca a Peter</option>
+              <option>Più rossi</option>
+              <option>Più bianchi & bollicine</option>
+              <option>Solo Valtellina</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Da quale mese</label>
+            <select name="mese">
+              <option>Dal mese prossimo</option>
+              <option>Tra due mesi</option>
+              <option>Dopo conferma telefonica</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label>Note (regalo, allergeni, consegna)</label><textarea name="note" placeholder="Es. è un regalo per..., consegnare dopo le 17, niente vini solforati..."></textarea></div>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Conferma iscrizione<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          <small>Riservato a maggiorenni. La consegna richiede una persona maggiorenne alla firma. Disdetta libera prima di ogni rinnovo.</small>
+        </div>
+      </form>
+
+      <aside class="reservation-aside reveal">
+        <div class="aside-block">
+          <h4>Da sapere</h4>
+          <p>Spedizione inclusa in tutta Italia. Addebito mensile, primo addebito alla conferma. Pausa, salta un mese o disdici quando vuoi.</p>
+        </div>
+        <div class="aside-block">
+          <h4>Vendita 18+</h4>
+          <p style="margin-bottom: 14px;">La vendita di alcolici è vietata ai minori di 18 anni. Alla consegna è richiesta una persona maggiorenne.</p>
+          <span class="age-note"><span class="age-badge">18+</span> Bevi responsabilmente</span>
+        </div>
+        <div class="aside-block">
+          <h4>Hai domande?</h4>
+          <p style="margin-bottom: 6px;">Scrivi a Peter, ti risponde di persona.</p>
+          <p><a href="https://wa.me/393394478342" target="_blank" rel="noopener" style="color: var(--accent-2);">WhatsApp · 339 447 8342</a></p>
+          <p><a href="mailto:pietrosilvestri@gmail.com" style="color: var(--accent-2);">pietrosilvestri@gmail.com</a></p>
+        </div>
+        <div class="aside-block">
+          <h4>Regalo?</h4>
+          <p>Vuoi regalare il Club o una singola cassa? Dai un'occhiata alle <a href="gift-card.html" style="color: var(--accent-2);">carte e box regalo</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>DOMANDE FREQUENTI</span>
+        <h2 class="h2" style="margin-top: 20px;">Tutto quello<br/>che vuoi sapere<br/>sul Club.</h2>
+      </div>
+      <p class="lede">Le domande che ci arrivano più spesso su iscrizione, spedizioni e disdetta. Tocca una domanda per la risposta.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 01</span>Posso scegliere io i vini?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Il bello del Club è che sceglie Peter — è il senso dell'abbonamento. Però all'iscrizione indichi una <strong>preferenza</strong> (più rossi, più bianchi e bollicine, solo Valtellina, o carta bianca) e da lì Peter costruisce la cassa. Se una bottiglia proprio non ti è piaciuta, scrivici: la prossima volta ne teniamo conto.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 02</span>La spedizione è davvero inclusa?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, <strong>la spedizione è inclusa nel prezzo del piano</strong>, in tutta Italia (isole comprese). Le bottiglie viaggiano in imballo anti-urto a sei posti con corriere tracciato. Alla consegna serve una persona <strong>maggiorenne</strong> per la firma. In alternativa puoi ritirare la cassa in enoteca, a Sondrio.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 03</span>Posso mettere in pausa o saltare un mese?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Quando vuoi. Dall'area socio puoi <strong>mettere in pausa</strong> l'abbonamento o <strong>saltare la cassa del mese</strong> con un clic, fino a 5 giorni prima del rinnovo. Riprendi quando sei pronto, senza perdere lo storico.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 04</span>Come funziona la disdetta?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Nessun vincolo di durata e nessuna penale. <strong>Disdici prima del rinnovo mensile</strong> e l'addebito si ferma: ricevi l'ultima cassa già pagata e poi niente più. Puoi rientrare quando vuoi.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 05</span>Che differenza c'è tra i tre piani?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p><strong>Esploratore</strong> (39 €) è il viaggio nel territorio: 2 bottiglie, Valtellina + Italia. <strong>Intenditore</strong> (69 €) aggiunge la bollicina, un invito a degustazione l'anno, l'accesso anticipato alle novità e −5% in enoteca. <strong>Collezionista</strong> (129 €) è per chi cerca rarità: 4–6 bottiglie tra verticali, magnum e riserve, etichette limited, 2 degustazioni l'anno e −10% in enoteca tutto l'anno.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 06</span>Posso regalare un abbonamento?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. Puoi attivare il Club a nome di chi vuoi (inserisci il suo indirizzo di spedizione nelle note) oppure scegliere una formula a 3, 6 o 12 mesi dalla pagina <a href="gift-card.html" style="color: var(--accent-2);">carte e box regalo</a>. Le formule regalo non si rinnovano da sole e prepariamo un biglietto di Peter da mettere nella prima cassa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>CLUB CANTINA</span>
+  <h2 class="h1">Riempi la cantina.<br/><em>Lascia fare</em> a Peter.</h2>
+  <p class="lede" style="margin: 0 auto;">Da 39 €/mese, spedizione inclusa, disdetta libera. La selezione di un sommelier AIS, ogni mese a casa tua.</p>
+  <div class="actions">
+    <a href="#piani" class="btn btn-primary">Scegli il tuo piano<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="https://wa.me/393394478342" target="_blank" rel="noopener" class="btn btn-ghost">Scrivi a Peter</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Orari</h5>
+      <ul>
+        <li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li>
+        <li><p>Sabato<br/>07:00 → 23:00</p></li>
+        <li><p>Mercoledì<br/>Riposo</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio · 18+ Bevi responsabilmente</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script>
+  /* Club Cantina — billing toggle + plan-chip sync (vanilla, null-guarded) */
+  (function () {
+    // Billing toggle: swaps monthly/annual price + note on each tier card
+    var toggle = document.querySelector('.bill-toggle');
+    if (toggle) {
+      var btns = toggle.querySelectorAll('button');
+      var setBilling = function (mode) {
+        btns.forEach(function (b) {
+          var on = b.getAttribute('data-bill') === mode;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tier .tier-price .num').forEach(function (num) {
+          var val = mode === 'annuale' ? num.getAttribute('data-a') : num.getAttribute('data-m');
+          if (val) num.textContent = val;
+        });
+        document.querySelectorAll('.tier .price-note').forEach(function (note) {
+          var txt = mode === 'annuale' ? note.getAttribute('data-note-a') : note.getAttribute('data-note-m');
+          if (txt) note.textContent = txt;
+        });
+      };
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          setBilling(b.getAttribute('data-bill') || 'mensile');
+        });
+      });
+    }
+
+    // Clicking a plan CTA pre-selects the matching chip in the form
+    var chipGroup = document.getElementById('plan-chips');
+    if (chipGroup) {
+      document.querySelectorAll('[data-pick]').forEach(function (cta) {
+        cta.addEventListener('click', function () {
+          var plan = cta.getAttribute('data-pick');
+          var chips = chipGroup.querySelectorAll('.chip');
+          chips.forEach(function (c) {
+            c.classList.toggle('selected', c.getAttribute('data-plan') === plan);
+          });
+        });
+      });
+    }
+  })();
+</script>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

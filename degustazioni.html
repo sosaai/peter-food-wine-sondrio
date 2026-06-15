@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Degustazioni guidate con Peter, sommelier AIS — Peter Food Wine & Bar · Sondrio</title>
+  <meta name="description" content="Degustazioni guidate da Peter Silvestri, sommelier AIS, nella cantina di Peter Food Wine & Bar a Sondrio. Aperitivo in cantina, Verticale di Sfursat, Valtellina in 6 calici, Bollicine d'Europa alla cieca e Cena con il vignaiolo. Prenotazione online." />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Degustazioni guidate con Peter — Peter Food Wine & Bar" />
+  <meta property="og:description" content="Cinque format di degustazione guidata con un sommelier AIS, nella cantina di Sondrio. Da 25 €/persona. Prenotazione online." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ====== DEGUSTAZIONI — page layer ====== */
+    .deg-hero {
+      position: relative; min-height: 90svh; display: flex; align-items: flex-end;
+      padding: 160px var(--gutter) clamp(48px, 7vw, 96px); overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(120% 90% at 78% 16%, rgba(160,25,22,0.30) 0%, transparent 55%),
+        radial-gradient(90% 70% at 12% 90%, rgba(203,162,79,0.13) 0%, transparent 60%),
+        linear-gradient(165deg, #160c0c 0%, #0a0606 62%, #0a0606 100%);
+    }
+    .deg-hero .scene { position: absolute; inset: 0; z-index: -1; opacity: 0.55;
+      -webkit-mask-image: linear-gradient(95deg, transparent 0%, #000 50%, #000 100%);
+              mask-image: linear-gradient(95deg, transparent 0%, #000 50%, #000 100%); }
+    .deg-hero-inner { position: relative; width: 100%; max-width: var(--container); margin: 0 auto; }
+    .deg-hero h1 { max-width: 15ch; margin: 22px 0 28px; }
+    .deg-hero h1 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .deg-hero .lede { max-width: 56ch; }
+    .deg-hero .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+
+    /* format list */
+    .formats { display: grid; gap: 4px; }
+    .format-row {
+      display: grid; grid-template-columns: 88px 1fr auto; gap: clamp(20px, 3vw, 44px); align-items: center;
+      padding: clamp(28px, 3vw, 40px); background: var(--bg-2); border: 1px solid var(--border);
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .format-row:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .format-row .f-ico { width: 64px; height: 64px; color: var(--accent-2); }
+    .format-row .f-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.1; }
+    .format-row .f-body .f-top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+    .format-row .f-body h3 { font-size: clamp(24px, 2.4vw, 30px); font-weight: 300; letter-spacing: 0; }
+    .format-row .f-body .f-cadence { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); border: 1px solid var(--border-gold); padding: 3px 10px; border-radius: 100px; }
+    .format-row .f-body .f-desc { font-size: 14.5px; color: var(--fg-muted); line-height: 1.6; max-width: 60ch; }
+    .format-row .f-body .f-meta { display: flex; gap: 22px; margin-top: 14px; flex-wrap: wrap; }
+    .format-row .f-body .f-meta span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--fg-muted); display: inline-flex; align-items: center; gap: 7px; }
+    .format-row .f-body .f-meta span b { color: var(--fg); font-weight: 500; }
+    .format-row .f-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; }
+    .format-row .f-side .f-price { font-size: clamp(30px, 3.4vw, 40px); font-weight: 200; letter-spacing: 0; color: var(--fg); line-height: 1; }
+    .format-row .f-side .f-price .per { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--fg-muted); margin-top: 6px; text-transform: uppercase; }
+    @media (max-width: 880px) {
+      .format-row { grid-template-columns: 1fr; gap: 18px; }
+      .format-row .f-ico { width: 48px; height: 48px; }
+      .format-row .f-side { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; border-top: 1px solid var(--border); padding-top: 18px; }
+      .format-row .f-side .f-price .per { display: inline; margin: 0 0 0 6px; }
+    }
+
+    /* calendario */
+    .cal-wrap { background: var(--bg-2); }
+    .calendar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    .cal-event {
+      display: grid; grid-template-columns: 84px 1fr auto; gap: 22px; align-items: center;
+      padding: 24px 28px; background: var(--bg-3); border: 1px solid var(--border);
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .cal-event:hover { border-color: var(--border-gold); background: var(--bg-4); }
+    .cal-event .date { text-align: center; border-right: 1px solid var(--border); padding-right: 22px; }
+    .cal-event .date .d { font-size: 30px; font-weight: 200; letter-spacing: 0; line-height: 1; color: var(--fg); }
+    .cal-event .date .m { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); margin-top: 6px; }
+    .cal-event .info .ev-name { font-size: 17px; font-weight: 400; letter-spacing: 0; margin-bottom: 5px; }
+    .cal-event .info .ev-time { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--fg-muted); }
+    .cal-event .ev-cta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: color 0.3s var(--ease); }
+    .cal-event:hover .ev-cta { color: var(--accent-2); }
+    .cal-event.soldout { opacity: 0.55; }
+    .cal-event.soldout .ev-cta { color: var(--accent); }
+    @media (max-width: 980px) { .calendar { grid-template-columns: 1fr; } }
+    @media (max-width: 460px) { .cal-event { grid-template-columns: 64px 1fr; } .cal-event .ev-cta { grid-column: 2; justify-self: start; } }
+
+    /* info strip */
+    .deg-info { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .deg-info .di { padding: 32px 24px; border-right: 1px solid var(--border); }
+    .deg-info .di:last-child { border-right: none; }
+    .deg-info .di .di-ico { width: 28px; height: 28px; color: var(--accent-2); margin-bottom: 14px; }
+    .deg-info .di .di-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .deg-info .di .di-k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 8px; }
+    .deg-info .di .di-v { font-size: 18px; font-weight: 300; color: var(--fg); letter-spacing: 0; }
+    .deg-info .di .di-v small { display: block; font-size: 13px; color: var(--fg-muted); margin-top: 5px; font-weight: 300; line-height: 1.5; }
+    @media (max-width: 880px) { .deg-info { grid-template-columns: repeat(2, 1fr); } .deg-info .di:nth-child(2) { border-right: none; } .deg-info .di:nth-child(1), .deg-info .di:nth-child(2) { border-bottom: 1px solid var(--border); } }
+    @media (max-width: 460px) { .deg-info { grid-template-columns: 1fr; } .deg-info .di { border-right: none; border-bottom: 1px solid var(--border); } .deg-info .di:last-child { border-bottom: none; } }
+
+    .age-note { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--fg-muted); border: 1px solid var(--border-strong); padding: 8px 16px; border-radius: 100px; }
+    .age-note .age-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 100px; background: var(--accent); color: #fff; font-weight: 500; letter-spacing: 0.04em; }
+
+    /* hero social proof strip */
+    .deg-hero .hero-trust { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 30px); margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .deg-hero .hero-trust .ht-block { display: flex; flex-direction: column; gap: 4px; }
+    .deg-hero .hero-trust .ht-v { font-size: clamp(26px, 3vw, 34px); font-weight: 200; letter-spacing: 0; line-height: 1; color: var(--fg); }
+    .deg-hero .hero-trust .ht-v .stars { color: var(--accent-2); font-size: 0.62em; letter-spacing: 2px; }
+    .deg-hero .hero-trust .ht-l { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); }
+    .deg-hero .hero-trust .ht-div { width: 1px; height: 38px; background: var(--border-strong); }
+    @media (max-width: 620px) { .deg-hero .hero-trust .ht-div { display: none; } }
+
+    /* perché — value cards */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .why-card { padding: clamp(28px, 3vw, 40px); background: var(--bg-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.4s var(--ease); }
+    .why-card:hover { border-color: var(--border-gold); background: var(--bg-3); transform: translateY(-3px); }
+    .why-card::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+    .why-card:hover::before { transform: scaleX(1); }
+    .why-card .w-ico { width: 44px; height: 44px; color: var(--accent-2); }
+    .why-card .w-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .why-card h3 { font-size: 21px; font-weight: 400; letter-spacing: 0; }
+    .why-card p { font-size: 14.5px; color: var(--fg-muted); line-height: 1.65; }
+    .why-card p strong { color: var(--fg); font-weight: 500; }
+    @media (max-width: 880px) { .why-grid { grid-template-columns: 1fr; } }
+
+    /* come prenotare — 3 step */
+    .deg-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+    .deg-step { position: relative; padding: 32px 30px; background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.4s var(--ease), transform 0.4s var(--ease); }
+    .deg-step:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+    .deg-step .n { font-family: var(--font-mono); font-size: 13px; color: var(--accent-2); border: 1px solid var(--border-gold); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 18px; }
+    .deg-step h3 { font-size: 19px; font-weight: 500; margin-bottom: 9px; letter-spacing: 0; }
+    .deg-step p { color: var(--fg-muted); font-size: 14.5px; line-height: 1.65; }
+    .deg-step p strong { color: var(--fg); font-weight: 500; }
+    .deg-step .arr { position: absolute; top: 50px; right: -13px; width: 26px; height: 26px; color: var(--fg-dim); z-index: 2; }
+    .deg-step .arr svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    @media (max-width: 880px) { .deg-steps { grid-template-columns: 1fr; } .deg-step .arr { display: none; } }
+
+    /* testimonials */
+    .deg-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .deg-quote { padding: clamp(28px, 3vw, 40px); background: var(--bg-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 20px; transition: border-color 0.4s var(--ease), background 0.4s var(--ease); }
+    .deg-quote:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .deg-quote .q-stars { color: var(--accent-2); font-size: 14px; letter-spacing: 3px; }
+    .deg-quote blockquote { font-size: 17px; font-weight: 300; line-height: 1.5; letter-spacing: 0; color: var(--fg); flex: 1; }
+    .deg-quote .q-by { display: flex; align-items: center; gap: 13px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .deg-quote .q-ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(150deg, var(--accent-deep), var(--accent)); display: grid; place-items: center; font-family: var(--font-mono); font-size: 14px; color: var(--fg); flex-shrink: 0; }
+    .deg-quote .q-meta .q-name { font-size: 14.5px; font-weight: 500; color: var(--fg); }
+    .deg-quote .q-meta .q-ctx { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); margin-top: 3px; }
+    @media (max-width: 880px) { .deg-quotes { grid-template-columns: 1fr; } }
+
+    /* regala + gruppi — two cards */
+    .deg-offer { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .offer-card { position: relative; padding: clamp(32px, 4vw, 52px); border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; gap: 16px; min-height: 320px; background: var(--bg-2); transition: border-color 0.4s var(--ease); }
+    .offer-card:hover { border-color: var(--border-gold); }
+    .offer-card.gift { background: linear-gradient(160deg, rgba(203,162,79,0.10), var(--bg-2) 55%); border-color: var(--border-gold); }
+    .offer-card.groups { background: linear-gradient(160deg, rgba(160,25,22,0.14), var(--bg-2) 55%); }
+    .offer-card .o-ico { width: 46px; height: 46px; color: var(--accent-2); }
+    .offer-card .o-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.25; }
+    .offer-card .o-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); }
+    .offer-card h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 300; letter-spacing: 0; }
+    .offer-card p { font-size: 15px; color: var(--fg-muted); line-height: 1.65; max-width: 46ch; }
+    .offer-card p strong { color: var(--fg); font-weight: 500; }
+    .offer-card .o-actions { margin-top: auto; padding-top: 12px; display: flex; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 768px) { .deg-offer { grid-template-columns: 1fr; } .offer-card { min-height: 0; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html" class="active">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="deg-hero">
+  <div class="scene scene-barrel" aria-hidden="true">
+    <div class="barrel"><span class="stave"></span></div>
+    <div class="grain"></div><div class="vign"></div>
+  </div>
+  <div class="deg-hero-inner">
+    <div class="crumb reveal in"><a href="index.html">Peter</a><span class="sep">/</span><span>Degustazioni</span></div>
+    <span class="eyebrow reveal in"><span class="dot"></span>DEGUSTAZIONI GUIDATE · EVENTI</span>
+    <h1 class="display reveal in">Degustazioni<br/>guidate con<br/>Peter, <em>sommelier AIS</em>.</h1>
+    <p class="lede reveal in">Una sera, un banco di legno, i calici in fila e Peter che racconta. Dalla Valtellina in sei calici alla verticale di Sforzato, dalle bollicine d'Europa alla cieca alla cena con il vignaiolo: cinque modi per imparare a bere meglio, nella cantina del locale.</p>
+    <div class="hero-actions reveal in">
+      <a href="#format" class="btn btn-primary">Scegli un format<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="#calendario" class="btn btn-ghost">Prossime date</a>
+    </div>
+    <div class="hero-trust reveal in">
+      <div class="ht-block">
+        <div class="ht-v"><span class="stars">★★★★★</span></div>
+        <div class="ht-l">Recensioni entusiaste a Sondrio</div>
+      </div>
+      <div class="ht-div" aria-hidden="true"></div>
+      <div class="ht-block">
+        <div class="ht-v">5</div>
+        <div class="ht-l">Format guidati · da € 25</div>
+      </div>
+      <div class="ht-div" aria-hidden="true"></div>
+      <div class="ht-block">
+        <div class="ht-v">14</div>
+        <div class="ht-l">Posti max · intorno al banco</div>
+      </div>
+      <div class="ht-div" aria-hidden="true"></div>
+      <div class="ht-block">
+        <div class="ht-v">AIS</div>
+        <div class="ht-l">Guida del sommelier Peter</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Aperitivo in cantina</span><span class="sep">·</span>
+    <span>Verticale di Sfursat</span><span class="sep">·</span>
+    <span>Valtellina in 6 calici</span><span class="sep">·</span>
+    <span>Bollicine d'Europa</span><span class="sep">·</span>
+    <span>Cena con il vignaiolo</span><span class="sep">·</span>
+    <span>Guida AIS</span><span class="sep">·</span>
+    <span>Aperitivo in cantina</span><span class="sep">·</span>
+    <span>Verticale di Sfursat</span><span class="sep">·</span>
+    <span>Valtellina in 6 calici</span><span class="sep">·</span>
+    <span>Bollicine d'Europa</span><span class="sep">·</span>
+    <span>Cena con il vignaiolo</span><span class="sep">·</span>
+    <span>Guida AIS</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- FORMAT -->
+<section id="format">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>CINQUE FORMAT · 01</span>
+        <h2 class="h2" style="margin-top: 20px;">Cinque sere,<br/>cinque modi<br/>di assaggiare.</h2>
+      </div>
+      <p class="lede">Ogni format ha il suo ritmo: l'aperitivo leggero del venerdì, l'approfondimento di una verticale, il viaggio nei cru della valle, la sfida alla cieca, la serata-evento con il produttore. Si prenota online, posti limitati.</p>
+    </div>
+
+    <div class="formats reveal">
+
+      <div class="format-row">
+        <div class="f-ico"><svg viewBox="0 0 48 48"><path d="M12 8h24l-2 4H14zM14 12l10 14 10-14"/><path d="M24 26v12M16 38h16"/><circle cx="31" cy="14" r="1.6"/></svg></div>
+        <div class="f-body">
+          <div class="f-top"><h3>Aperitivo in cantina</h3><span class="f-cadence">Ogni venerdì</span></div>
+          <p class="f-desc">Il modo più rilassato di entrare nel vino. Tre calici scelti da Peter — una bollicina, un bianco, un rosso di valle — accompagnati dai taglieri Slow Food della casa. Si chiacchiera, si assaggia, senza prendersi troppo sul serio.</p>
+          <div class="f-meta">
+            <span><b>3</b> calici + taglieri</span>
+            <span>Durata <b>~1h30</b></span>
+            <span>Venerdì <b>ore 19:00</b></span>
+          </div>
+        </div>
+        <div class="f-side">
+          <div class="f-price">€ 25<span class="per">a persona</span></div>
+          <a href="#prenota" class="btn btn-ghost" data-format="Aperitivo in cantina · €25">Prenota</a>
+        </div>
+      </div>
+
+      <div class="format-row">
+        <div class="f-ico"><svg viewBox="0 0 48 48"><path d="M16 6h16M16 6v8l-5 8a6 6 0 0 0 5 9h8a6 6 0 0 0 5-9l-5-8V6"/><path d="M13 24h22"/></svg></div>
+        <div class="f-body">
+          <div class="f-top"><h3>Verticale di Sfursat</h3><span class="f-cadence">Su calendario</span></div>
+          <p class="f-desc">Quattro annate dello stesso Sforzato di Valtellina, degustate in sequenza. Peter spiega come l'uva appassita e il tempo cambiano lo stesso vino: tannino, frutto, evoluzione. L'incontro che fa capire cos'è davvero lo Sforzato.</p>
+          <div class="f-meta">
+            <span><b>4</b> annate · stesso Sforzato</span>
+            <span>Durata <b>~2h</b></span>
+            <span>Con spiegazione guidata</span>
+          </div>
+        </div>
+        <div class="f-side">
+          <div class="f-price">€ 45<span class="per">a persona</span></div>
+          <a href="#prenota" class="btn btn-ghost" data-format="Verticale di Sfursat · €45">Prenota</a>
+        </div>
+      </div>
+
+      <div class="format-row">
+        <div class="f-ico"><svg viewBox="0 0 48 48"><path d="M9 9l4 12M19 9l2 12M29 9l-2 12M39 9l-4 12"/><path d="M7 21h34l-3 7a5 5 0 0 1-5 4H15a5 5 0 0 1-5-4z"/><path d="M24 32v8M17 40h14"/></svg></div>
+        <div class="f-body">
+          <div class="f-top"><h3>Valtellina in 6 calici</h3><span class="f-cadence">Su calendario</span></div>
+          <p class="f-desc">Un viaggio nei cinque cru del Nebbiolo di montagna — Sassella, Grumello, Inferno, Valgella, Maroggia — più lo Sforzato a chiudere. Sei calici per leggere come cambia lo stesso vitigno spostandosi di pochi chilometri lungo la costiera.</p>
+          <div class="f-meta">
+            <span><b>6</b> calici · i 5 cru + Sforzato</span>
+            <span>Durata <b>~2h</b></span>
+            <span>Con piccola tavola</span>
+          </div>
+        </div>
+        <div class="f-side">
+          <div class="f-price">€ 40<span class="per">a persona</span></div>
+          <a href="#prenota" class="btn btn-ghost" data-format="Valtellina in 6 calici · €40">Prenota</a>
+        </div>
+      </div>
+
+      <div class="format-row">
+        <div class="f-ico"><svg viewBox="0 0 48 48"><path d="M14 8h20l-2 5H16zM16 13l8 11 8-11"/><path d="M24 24v12M16 36h16"/><path d="M30 30a8 8 0 1 0 8 8"/><path d="M34 34l3-3 1 4"/></svg></div>
+        <div class="f-body">
+          <div class="f-top"><h3>Bollicine d'Europa</h3><span class="f-cadence">Su calendario</span></div>
+          <p class="f-desc">Franciacorta, Champagne e Trento DOC degustati <strong>alla cieca</strong>: niente etichette, solo il calice. Peter guida nel riconoscere metodo, dosaggio e territorio — e alla fine si svela cosa c'era nel bicchiere. La serata più divertente del calendario.</p>
+          <div class="f-meta">
+            <span><b>Alla cieca</b> · 3 metodo classico</span>
+            <span>Durata <b>~2h</b></span>
+            <span>Con abbinamenti</span>
+          </div>
+        </div>
+        <div class="f-side">
+          <div class="f-price">€ 50<span class="per">a persona</span></div>
+          <a href="#prenota" class="btn btn-ghost" data-format="Bollicine d'Europa · €50">Prenota</a>
+        </div>
+      </div>
+
+      <div class="format-row">
+        <div class="f-ico"><svg viewBox="0 0 48 48"><path d="M8 16c0-4 4-8 16-8s16 4 16 8M8 16h32M8 16c0 4 4 6 16 6s16-2 16-6"/><path d="M14 24c2 8 4 14 10 14s8-6 10-14"/><circle cx="33" cy="11" r="1.4"/></svg></div>
+        <div class="f-body">
+          <div class="f-top"><h3>Cena con il vignaiolo</h3><span class="f-cadence">Una volta al mese</span></div>
+          <p class="f-desc">La serata-evento del mese: un produttore ospite porta i suoi vini, Peter costruisce il menu in abbinamento e si cena tutti insieme al grande tavolo. Si conoscono le mani dietro la bottiglia, una vendemmia raccontata a voce.</p>
+          <div class="f-meta">
+            <span><b>Cena completa</b> in abbinamento</span>
+            <span>Durata <b>~3h</b></span>
+            <span>Produttore <b>ospite</b></span>
+          </div>
+        </div>
+        <div class="f-side">
+          <div class="f-price">€ 75<span class="per">a persona</span></div>
+          <a href="#prenota" class="btn btn-ghost" data-format="Cena con il vignaiolo · €75">Prenota</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="proof-row reveal" style="margin-top: 40px; justify-content: center;">
+      <div class="proof-pill"><span class="g-star">★</span> Guidate da <strong>Peter Silvestri</strong>, sommelier AIS</div>
+      <div class="proof-pill">Nella <strong>cantina del locale</strong> · Via Stelvio 51</div>
+      <div class="proof-pill"><strong>Posti limitati</strong> · max 14 persone</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERCHÉ -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>PERCHÉ DA PETER · 02</span>
+        <h2 class="h2" style="margin-top: 20px;">Non una lezione.<br/>Una serata<br/>tra il vino.</h2>
+      </div>
+      <p class="lede">C'è chi degusta per imparare e chi per il piacere di stare in compagnia: qui le due cose coincidono. Niente formalità, niente nozioni a memoria — solo buoni calici, una guida che sa raccontarli e il tempo per capire cosa ti piace davvero.</p>
+    </div>
+
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="w-ico"><svg viewBox="0 0 48 48"><path d="M24 6c-7 0-12 5-12 12 0 5 3 8 5 11 1 1.5 1.5 3 1.5 5h11c0-2 .5-3.5 1.5-5 2-3 5-6 5-11 0-7-5-12-12-12z"/><path d="M19 40h10M20.5 44h7"/></svg></div>
+        <h3>Una guida vera</h3>
+        <p>A condurre è <strong>Peter Silvestri, sommelier AIS</strong>: ti spiega cosa stai bevendo in modo semplice, risponde alle domande e ti aiuta a trovare le parole per quello che senti nel bicchiere.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-ico"><svg viewBox="0 0 48 48"><path d="M14 6h20l-2 7H16zM16 13l8 12 8-12M24 25v14M14 39h20"/><circle cx="33" cy="9" r="1.5"/></svg></div>
+        <h3>Vini che non trovi al bar</h3>
+        <p>Cru di Valtellina, verticali di Sforzato, metodi classici d'Europa: bottiglie scelte e spesso aperte <strong>solo per la serata</strong>, da assaggiare in sequenza per coglierne davvero le differenze.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-ico"><svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="6"/><circle cx="32" cy="18" r="5"/><path d="M5 39c0-7 5-11 12-11s12 4 12 11M28 31c4 0 15 2 15 9"/></svg></div>
+        <h3>Piccoli gruppi, atmosfera vera</h3>
+        <p>Massimo <strong>14 persone attorno al banco</strong> di legno della cantina: ci si guarda in faccia, si chiacchiera, si conoscono altri appassionati. La differenza tra una degustazione e una serata da ricordare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDARIO -->
+<section id="calendario" class="cal-wrap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>PROSSIME DATE · 03</span>
+        <h2 class="h2" style="margin-top: 20px;">Il calendario<br/>delle prossime<br/>serate.</h2>
+      </div>
+      <p class="lede">Le date confermate dei prossimi mesi. I posti sono limitati: quando una serata è esaurita lo segnaliamo. Per prenotare, scegli la data nel form qui sotto o scrivici su WhatsApp.</p>
+    </div>
+
+    <div class="calendar reveal">
+      <div class="cal-event">
+        <div class="date"><div class="d">05</div><div class="m">Giu</div></div>
+        <div class="info"><div class="ev-name">Aperitivo in cantina</div><div class="ev-time">Venerdì · 19:00 · € 25</div></div>
+        <a href="#prenota" class="ev-cta" data-format="Aperitivo in cantina · €25">Prenota →</a>
+      </div>
+      <div class="cal-event">
+        <div class="date"><div class="d">12</div><div class="m">Giu</div></div>
+        <div class="info"><div class="ev-name">Valtellina in 6 calici</div><div class="ev-time">Venerdì · 20:00 · € 40</div></div>
+        <a href="#prenota" class="ev-cta" data-format="Valtellina in 6 calici · €40">Prenota →</a>
+      </div>
+      <div class="cal-event soldout">
+        <div class="date"><div class="d">19</div><div class="m">Giu</div></div>
+        <div class="info"><div class="ev-name">Cena con il vignaiolo · Dirupi</div><div class="ev-time">Venerdì · 20:00 · € 75</div></div>
+        <span class="ev-cta">Esaurita</span>
+      </div>
+      <div class="cal-event">
+        <div class="date"><div class="d">26</div><div class="m">Giu</div></div>
+        <div class="info"><div class="ev-name">Bollicine d'Europa alla cieca</div><div class="ev-time">Venerdì · 20:00 · € 50</div></div>
+        <a href="#prenota" class="ev-cta" data-format="Bollicine d'Europa · €50">Prenota →</a>
+      </div>
+      <div class="cal-event">
+        <div class="date"><div class="d">03</div><div class="m">Lug</div></div>
+        <div class="info"><div class="ev-name">Verticale di Sfursat</div><div class="ev-time">Venerdì · 20:00 · € 45</div></div>
+        <a href="#prenota" class="ev-cta" data-format="Verticale di Sfursat · €45">Prenota →</a>
+      </div>
+      <div class="cal-event">
+        <div class="date"><div class="d">10</div><div class="m">Lug</div></div>
+        <div class="info"><div class="ev-name">Aperitivo in cantina</div><div class="ev-time">Venerdì · 19:00 · € 25</div></div>
+        <a href="#prenota" class="ev-cta" data-format="Aperitivo in cantina · €25">Prenota →</a>
+      </div>
+      <div class="cal-event">
+        <div class="date"><div class="d">17</div><div class="m">Lug</div></div>
+        <div class="info"><div class="ev-name">Cena con il vignaiolo · Mamete Prevostini</div><div class="ev-time">Venerdì · 20:00 · € 75</div></div>
+        <a href="#prenota" class="ev-cta" data-format="Cena con il vignaiolo · €75">Prenota →</a>
+      </div>
+      <div class="cal-event">
+        <div class="date"><div class="d">24</div><div class="m">Lug</div></div>
+        <div class="info"><div class="ev-name">Valtellina in 6 calici</div><div class="ev-time">Venerdì · 20:00 · € 40</div></div>
+        <a href="#prenota" class="ev-cta" data-format="Valtellina in 6 calici · €40">Prenota →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section style="padding-top: 0;">
+  <div class="wrap">
+    <div class="deg-info reveal">
+      <div class="di">
+        <div class="di-ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 4"/></svg></div>
+        <div class="di-k">Durata</div>
+        <div class="di-v">1h30 – 3h<small>In base al format. La cena con il vignaiolo è la più lunga.</small></div>
+      </div>
+      <div class="di">
+        <div class="di-ico"><svg viewBox="0 0 48 48"><circle cx="18" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M6 38c0-6 5-10 12-10s12 4 12 10M28 30c4 0 14 2 14 8"/></svg></div>
+        <div class="di-k">Max persone</div>
+        <div class="di-v">14 a serata<small>Posti limitati per restare attorno al banco. Gruppi privati su richiesta.</small></div>
+      </div>
+      <div class="di">
+        <div class="di-ico"><svg viewBox="0 0 48 48"><path d="M24 4C15 4 9 10 9 19c0 11 15 25 15 25s15-14 15-25c0-9-6-15-15-15z"/><circle cx="24" cy="19" r="5"/></svg></div>
+        <div class="di-k">Dove</div>
+        <div class="di-v">La cantina del locale<small>Via Stelvio 51, Sondrio. La sala bottiglie del wine bar.</small></div>
+      </div>
+      <div class="di">
+        <div class="di-ico"><svg viewBox="0 0 48 48"><path d="M14 8h20l-2 5H16zM16 13l8 11 8-11M24 24v12M16 36h16"/></svg></div>
+        <div class="di-k">Cosa è incluso</div>
+        <div class="di-v">Calici + tavola<small>Vini in degustazione, acqua e abbinamenti di cucina secondo il format.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME PRENOTARE · 3 PASSI -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME SI PRENOTA · 04</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre passi<br/>e sei a tavola.</h2>
+      </div>
+      <p class="lede">Prenotare è semplice come scrivere un messaggio. Scegli, mandaci la richiesta e pensa solo a presentarti: alla serata pensiamo noi.</p>
+    </div>
+
+    <div class="deg-steps reveal">
+      <div class="deg-step">
+        <div class="n">1</div>
+        <div class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+        <h3>Scegli format e data</h3>
+        <p>Decidi l'esperienza che ti incuriosisce di più e una serata dal <strong>calendario</strong>. Sei indeciso? Parti dall'Aperitivo in cantina, è il modo più semplice per cominciare.</p>
+      </div>
+      <div class="deg-step">
+        <div class="n">2</div>
+        <div class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+        <h3>Mandaci la richiesta</h3>
+        <p>Compila il <strong>form qui sotto</strong> o scrivici su WhatsApp con persone, eventuali allergie e l'occasione. Ti rispondiamo entro un'ora, dalle 10 alle 22.</p>
+      </div>
+      <div class="deg-step">
+        <div class="n">3</div>
+        <h3>Confermiamo noi</h3>
+        <p>Ti confermiamo disponibilità e dettagli. Il <strong>pagamento è in cantina</strong> la sera stessa e la disdetta è gratuita fino a 48 ore prima. Tutto qui.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRENOTA FORM -->
+<section id="prenota" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="reservation-layout">
+      <form class="form-card reveal" novalidate>
+        <h2 class="h2 form-title">Prenota una degustazione</h2>
+        <p class="form-sub">Scegli format, data e numero di persone. Ti confermiamo disponibilità e dettagli. Demo: nessun pagamento in pagina.</p>
+
+        <div class="field" style="margin-bottom: 18px;">
+          <label>Format</label>
+          <div class="chip-group">
+            <span class="chip selected">Aperitivo in cantina · €25</span>
+            <span class="chip">Verticale di Sfursat · €45</span>
+            <span class="chip">Valtellina in 6 calici · €40</span>
+            <span class="chip">Bollicine d'Europa · €50</span>
+            <span class="chip">Cena con il vignaiolo · €75</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field"><label>Nome e cognome</label><input type="text" name="nome" placeholder="Il tuo nome" required /></div>
+          <div class="field"><label>Email</label><input type="email" name="email" placeholder="nome@email.it" required /></div>
+        </div>
+        <div class="form-row triple">
+          <div class="field"><label>Data</label><input type="date" name="data" required /></div>
+          <div class="field"><label>Persone</label>
+            <select name="persone">
+              <option>1 persona</option>
+              <option selected>2 persone</option>
+              <option>3 persone</option>
+              <option>4 persone</option>
+              <option>5 persone</option>
+              <option>6+ (gruppo)</option>
+            </select>
+          </div>
+          <div class="field"><label>Telefono</label><input type="tel" name="telefono" placeholder="+39 ___ _______" /></div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label>Note (allergeni, occasione, gruppo privato)</label><textarea name="note" placeholder="Es. una persona vegetariana, è un regalo di compleanno, vorremmo una serata privata per 10..."></textarea></div>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Invia la richiesta<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          <small>Riservato a maggiorenni. Confermiamo entro un'ora dalle 10 alle 22. Disdetta gratuita fino a 48h prima.</small>
+        </div>
+      </form>
+
+      <aside class="reservation-aside reveal">
+        <div class="aside-block">
+          <h4>Come prenotare</h4>
+          <p style="margin-bottom: 6px;">Compila il form oppure scrivi a Peter:</p>
+          <p><a href="https://wa.me/393394478342" target="_blank" rel="noopener" style="color: var(--accent-2);">WhatsApp · 339 447 8342</a></p>
+          <p><a href="tel:+393394478342" style="color: var(--accent-2);">+39 339 447 8342</a></p>
+        </div>
+        <div class="aside-block">
+          <h4>Gruppi privati</h4>
+          <p>Vuoi una degustazione tutta per il tuo gruppo (compleanno, team, amici)? Organizziamo serate private su misura, anche in date diverse dal calendario. Indicalo nelle note.</p>
+        </div>
+        <div class="aside-block">
+          <h4>Vendita 18+</h4>
+          <p style="margin-bottom: 14px;">Le degustazioni prevedono il consumo di vino: riservate ai maggiorenni di 18 anni.</p>
+          <span class="age-note"><span class="age-badge">18+</span> Bevi responsabilmente</span>
+        </div>
+        <div class="aside-block">
+          <h4>Regala una degustazione</h4>
+          <p>Puoi regalarla con una <a href="gift-card.html" style="color: var(--accent-2);">gift card</a> o tramite il <a href="wine-club.html" style="color: var(--accent-2);">Club Cantina</a>, che include inviti alle serate.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>CHI C'È STATO · 05</span>
+        <h2 class="h2" style="margin-top: 20px;">Cosa si dice<br/>dopo la<br/>serata.</h2>
+      </div>
+      <p class="lede">Le parole di chi ha già preso posto al banco. Storie diverse — una coppia, un gruppo di amici, un curioso alle prime armi — ma sempre la stessa voglia di tornare.</p>
+    </div>
+
+    <div class="deg-quotes reveal">
+      <div class="deg-quote">
+        <div class="q-stars" aria-label="cinque stelle">★★★★★</div>
+        <blockquote>Siamo arrivati senza saperne nulla di Sforzato e siamo usciti che ne parlavamo come esperti. Peter ti fa capire le cose senza farti sentire ignorante. Serata bellissima.</blockquote>
+        <div class="q-by">
+          <div class="q-ava" aria-hidden="true">M</div>
+          <div class="q-meta"><div class="q-name">Marta e Davide</div><div class="q-ctx">Verticale di Sfursat</div></div>
+        </div>
+      </div>
+      <div class="deg-quote">
+        <div class="q-stars" aria-label="cinque stelle">★★★★★</div>
+        <blockquote>La degustazione alla cieca delle bollicine è stata divertentissima. Abbiamo fatto a gara a indovinare e alla fine quasi nessuno ci ha preso. Da rifare con altri amici.</blockquote>
+        <div class="q-by">
+          <div class="q-ava" aria-hidden="true">L</div>
+          <div class="q-meta"><div class="q-name">Luca</div><div class="q-ctx">Bollicine d'Europa</div></div>
+        </div>
+      </div>
+      <div class="deg-quote">
+        <div class="q-stars" aria-label="cinque stelle">★★★★★</div>
+        <blockquote>Sei calici per capire come cambia il Nebbiolo da una valle all'altra: non avevo mai assaggiato così, uno accanto all'altro. E i piatti in abbinamento erano ottimi.</blockquote>
+        <div class="q-by">
+          <div class="q-ava" aria-hidden="true">G</div>
+          <div class="q-meta"><div class="q-name">Giulia</div><div class="q-ctx">Valtellina in 6 calici</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGALA + GRUPPI -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>DUE MODI IN PIÙ · 06</span>
+        <h2 class="h2" style="margin-top: 20px;">Da regalare.<br/>O tutta<br/>per voi.</h2>
+      </div>
+      <p class="lede">Una degustazione è anche un bel regalo — e una serata privata è il modo perfetto per un compleanno, una squadra o un gruppo di amici che ama il vino.</p>
+    </div>
+
+    <div class="deg-offer reveal">
+      <div class="offer-card gift">
+        <div class="o-ico"><svg viewBox="0 0 48 48"><path d="M8 18h32v22H8zM6 12h36v6H6zM24 12v28"/><path d="M24 12c-4-8-12-4-8 0 1.5 1.5 8 0 8 0zM24 12c4-8 12-4 8 0-1.5 1.5-8 0-8 0z"/></svg></div>
+        <span class="o-tag">REGALO</span>
+        <h3>Regala una degustazione</h3>
+        <p>Una <strong>gift card</strong> dell'importo del format (o libero): chi la riceve sceglie la serata che preferisce dal calendario. Niente date imposte, solo una bella esperienza con un nastro intorno.</p>
+        <div class="o-actions">
+          <a href="gift-card.html#regala" class="btn btn-primary">Crea una gift card<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="wine-club.html" class="btn btn-ghost">Scopri il Club</a>
+        </div>
+      </div>
+      <div class="offer-card groups">
+        <div class="o-ico"><svg viewBox="0 0 48 48"><circle cx="16" cy="15" r="5"/><circle cx="32" cy="15" r="5"/><path d="M5 38c0-6 5-10 11-10s11 4 11 10M27 30c1.5-1.2 3.2-2 5-2 6 0 11 4 11 10"/></svg></div>
+        <span class="o-tag">GRUPPI PRIVATI</span>
+        <h3>Una serata su misura</h3>
+        <p>Compleanno, cena aziendale, addio al celibato enofilo o semplicemente amici che vogliono la cantina <strong>tutta per loro</strong>: costruiamo format, vini e date insieme a te, anche fuori calendario.</p>
+        <div class="o-actions">
+          <a href="https://wa.me/393394478342" target="_blank" rel="noopener" class="btn btn-primary">Organizza con Peter<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="private-events.html" class="btn btn-ghost">Eventi privati</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>DOMANDE FREQUENTI · 07</span>
+        <h2 class="h2" style="margin-top: 20px;">Prima di<br/>prenotare<br/>la serata.</h2>
+      </div>
+      <p class="lede">Le domande che riceviamo più spesso sulle degustazioni. Tocca una domanda per la risposta.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 01</span>Serve esperienza con il vino?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Assolutamente no. Le degustazioni sono pensate sia per curiosi alle prime armi sia per appassionati. <strong>Peter spiega in modo semplice</strong>, senza tecnicismi inutili: l'obiettivo è capire cosa ti piace e perché. L'<strong>Aperitivo in cantina</strong> è il punto di partenza ideale per chi inizia.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 02</span>Quante persone per serata? Posso venire da solo?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Le serate sono a <strong>posti limitati, massimo 14 persone</strong>, proprio per restare raccolti attorno al banco. Puoi prenotare anche per <strong>una sola persona</strong>: spesso è il modo migliore per conoscere altri appassionati. Per gruppi sopra le 6 persone, o per una serata privata, scrivici.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 03</span>C'è da mangiare o solo vino?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Dipende dal format. L'<strong>Aperitivo</strong> include i taglieri Slow Food; <strong>Valtellina in 6 calici</strong> e <strong>Bollicine d'Europa</strong> hanno una piccola tavola in abbinamento; la <strong>Cena con il vignaiolo</strong> è una cena completa con i piatti pensati sui vini. In ogni caso non si beve mai a stomaco vuoto.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 04</span>Posso disdire o spostare la prenotazione?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. La <strong>disdetta è gratuita fino a 48 ore prima</strong> della serata; entro le 48 ore proviamo a spostarti su un'altra data del calendario. Per le serate-evento (Cena con il vignaiolo), data la preparazione dedicata, ti chiediamo di avvisarci il prima possibile.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 05</span>Posso regalare una degustazione?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Certo. Acquisti una <a href="gift-card.html" style="color: var(--accent-2);">gift card</a> dell'importo del format (o libero) e chi la riceve sceglie la serata che preferisce. In alternativa, il <a href="wine-club.html" style="color: var(--accent-2);">Club Cantina</a> include uno o due inviti alle degustazioni all'anno, a seconda del piano.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>DEGUSTAZIONI</span>
+  <h2 class="h1">Una sera in cantina,<br/><em>il calice</em> in mano.</h2>
+  <p class="lede" style="margin: 0 auto;">Cinque format guidati da un sommelier AIS, da 25 €/persona. Posti limitati: prenota la tua serata.</p>
+  <div class="actions">
+    <a href="#prenota" class="btn btn-primary">Prenota una degustazione<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="https://wa.me/393394478342" target="_blank" rel="noopener" class="btn btn-ghost">Scrivi a Peter</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Orari</h5>
+      <ul>
+        <li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li>
+        <li><p>Sabato<br/>07:00 → 23:00</p></li>
+        <li><p>Mercoledì<br/>Riposo</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio · 18+ Bevi responsabilmente</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+<script>
+  // Click su "Prenota" di un format/data -> preseleziona il chip e scrolla al form
+  document.querySelectorAll('[data-format]').forEach(el => {
+    el.addEventListener('click', () => {
+      const label = el.dataset.format;
+      document.querySelectorAll('#prenota .chip').forEach(chip => {
+        chip.classList.toggle('selected', chip.textContent.trim() === label);
+      });
+    });
+  });
+</script>
+</body>
+</html>

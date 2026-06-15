@@ -1,0 +1,264 @@
+/* ============================================
+   PETER FOOD & WINE — Enoteca · Schede vino
+   Wine-shop layer · estende styles.css (bordeaux + oro)
+   ============================================ */
+
+/* ---------- breadcrumb ---------- */
+.wine-breadcrumb {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 120px var(--gutter) 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wine-breadcrumb a { color: var(--fg-muted); transition: color .3s var(--ease); }
+.wine-breadcrumb a:hover { color: var(--accent-2); }
+.wine-breadcrumb .sep { color: var(--fg-dim); opacity: .6; }
+.wine-breadcrumb .cur { color: var(--fg); }
+
+/* ---------- HERO scheda ---------- */
+.wine-hero { padding: 40px 0 clamp(40px, 6vw, 80px); position: relative; }
+.wine-hero .wrap { position: relative; z-index: 2; }
+.wine-hero-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(36px, 6vw, 90px);
+  align-items: center;
+}
+@media (max-width: 900px) { .wine-hero-grid { grid-template-columns: 1fr; gap: 44px; } }
+
+/* bottle stage */
+.bottle-stage {
+  position: relative;
+  aspect-ratio: 3/4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 42%, rgba(200,162,88,0.10), transparent 70%),
+    linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.bottle-stage::after {
+  content: "";
+  position: absolute; left: 50%; bottom: 8%;
+  width: 56%; height: 26px; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.55), transparent 70%);
+  filter: blur(6px);
+}
+.bottle-stage svg { position: relative; z-index: 1; height: 86%; width: auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.5)); }
+.bottle-stage .stage-cap {
+  position: absolute; left: 16px; bottom: 14px; z-index: 2;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--fg-dim);
+}
+.bottle-stage img.bottle-photo { position: relative; z-index: 1; height: 90%; width: auto; object-fit: contain; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.5)); }
+
+/* hero meta */
+.wine-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.wine-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 100px;
+  border: 1px solid var(--border-gold); color: var(--accent-2);
+  background: rgba(200,162,88,0.06);
+}
+.wine-badge.solid { background: var(--accent); border-color: var(--accent); color: var(--fg); }
+.wine-badge.region { border-color: var(--border-strong); color: var(--fg-muted); background: rgba(255,255,255,0.03); }
+
+.wine-producer { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 14px; }
+.wine-title { font-size: clamp(38px, 5.4vw, 76px); font-weight: 300; letter-spacing: 0; line-height: 0.98; }
+.wine-title em { font-family: var(--font-jp); font-style: normal; font-weight: 200; color: var(--accent-2); }
+.wine-subtitle { margin-top: 18px; font-size: clamp(16px, 1.4vw, 19px); color: var(--fg-muted); font-weight: 300; max-width: 48ch; line-height: 1.6; }
+
+.wine-quickfacts { display: flex; flex-wrap: wrap; gap: 0; margin-top: 26px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.wine-quickfacts .qf { padding: 16px 22px 16px 0; margin-right: 22px; border-right: 1px solid var(--border); }
+.wine-quickfacts .qf:last-child { border-right: none; margin-right: 0; }
+.wine-quickfacts .qf .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-dim); margin-bottom: 6px; }
+.wine-quickfacts .qf .v { font-size: 18px; font-weight: 400; color: var(--fg); }
+
+/* ---------- BUY BOX ---------- */
+.buy-box {
+  margin-top: 30px;
+  background: linear-gradient(180deg, rgba(200,162,88,0.05), var(--bg-2));
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  padding: clamp(22px, 3vw, 30px);
+}
+.buy-price-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.buy-price { font-size: clamp(34px, 4vw, 46px); font-weight: 300; letter-spacing: 0; color: var(--fg); }
+.buy-price .cur { color: var(--accent-2); font-size: 0.62em; vertical-align: 0.18em; margin-right: 2px; }
+.buy-vol { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--fg-muted); text-transform: uppercase; }
+.buy-case { margin-top: 6px; font-size: 14px; color: var(--fg-muted); }
+.buy-case strong { color: var(--accent-2); font-weight: 500; }
+.buy-case .old { text-decoration: line-through; color: var(--fg-dim); margin-left: 6px; }
+
+.buy-options { display: flex; gap: 10px; margin: 22px 0 18px; flex-wrap: wrap; }
+.buy-opt {
+  flex: 1; min-width: 120px;
+  padding: 12px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: rgba(255,255,255,0.02);
+  transition: all .3s var(--ease); text-align: left;
+}
+.buy-opt:hover { border-color: var(--border-gold); }
+.buy-opt.selected { border-color: var(--accent-2); background: rgba(200,162,88,0.08); }
+.buy-opt .o-label { font-size: 14px; font-weight: 500; color: var(--fg); }
+.buy-opt .o-price { font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); margin-top: 3px; }
+
+.buy-stock { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-muted); margin-bottom: 18px; }
+.buy-stock .led { width: 8px; height: 8px; border-radius: 50%; background: #5fbf6a; box-shadow: 0 0 10px rgba(95,191,106,0.7); }
+.buy-stock.low .led { background: var(--accent-2); box-shadow: 0 0 10px rgba(200,162,88,0.7); }
+
+.buy-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.buy-actions .btn { flex: 1; justify-content: center; }
+.btn-cart { background: var(--accent); color: var(--fg); }
+.btn-cart:hover { background: #d8403c; transform: translateY(-1px); box-shadow: 0 12px 30px rgba(160,25,22,0.35); }
+.btn-cart.added { background: var(--accent-2); color: #1a0e0e; }
+.qty-stepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 100px; overflow: hidden; }
+.qty-stepper button { width: 42px; height: 52px; font-size: 18px; color: var(--fg-muted); transition: all .25s var(--ease); }
+.qty-stepper button:hover { background: rgba(255,255,255,0.06); color: var(--fg); }
+.qty-stepper .qv { min-width: 30px; text-align: center; font-family: var(--font-mono); font-size: 15px; color: var(--fg); }
+.buy-note { margin-top: 16px; font-size: 12.5px; color: var(--fg-dim); line-height: 1.5; }
+.buy-note a { color: var(--accent-2); }
+
+/* ---------- generic section blocks ---------- */
+.wine-section { padding: clamp(56px, 7vw, 96px) 0; }
+.wine-section.alt { background: var(--bg-2); }
+.wine-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fg-muted); display: inline-flex; align-items: center; }
+.wine-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 10px; }
+.wine-h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 300; letter-spacing: 0; line-height: 1.05; margin-top: 16px; }
+
+/* ---------- TASTING NOTES ---------- */
+.tasting-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+@media (max-width: 900px) { .tasting-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .tasting-grid { grid-template-columns: 1fr; } }
+.tasting-card {
+  background: var(--bg-3); border: 1px solid var(--border); border-radius: 6px;
+  padding: 26px 22px; transition: all .4s var(--ease);
+}
+.tasting-card:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+.tasting-card .t-ico { width: 34px; height: 34px; color: var(--accent-2); margin-bottom: 18px; }
+.tasting-card .t-ico svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.3; }
+.tasting-card .t-step { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-dim); margin-bottom: 6px; }
+.tasting-card .t-title { font-size: 19px; font-weight: 400; color: var(--fg); margin-bottom: 12px; }
+.tasting-card p { font-size: 14.5px; line-height: 1.62; color: var(--fg-muted); }
+
+/* ---------- TECH SPEC ---------- */
+.spec-pairing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+@media (max-width: 880px) { .spec-pairing-grid { grid-template-columns: 1fr; gap: 56px; } }
+
+.spec-table { margin-top: 36px; border-top: 1px solid var(--border-strong); }
+.spec-row { display: flex; justify-content: space-between; gap: 20px; padding: 15px 2px; border-bottom: 1px solid var(--border); }
+.spec-row .s-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-dim); }
+.spec-row .s-v { font-size: 15px; color: var(--fg); text-align: right; font-weight: 400; }
+
+/* serving temp dial */
+.serve-temp { display: flex; align-items: center; gap: 16px; margin-top: 30px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-3); }
+.serve-temp .ring { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
+.serve-temp .ring svg { transform: rotate(-90deg); }
+.serve-temp .ring .deg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; color: var(--accent-2); }
+.serve-temp .st-txt .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-dim); }
+.serve-temp .st-txt .v { font-size: 15px; color: var(--fg); margin-top: 4px; }
+
+/* ---------- PAIRINGS ---------- */
+.pairing-list { margin-top: 36px; display: flex; flex-direction: column; gap: 2px; }
+.pairing-item { display: flex; align-items: flex-start; gap: 16px; padding: 16px 2px; border-bottom: 1px solid var(--border); transition: padding .3s var(--ease); }
+.pairing-item:hover { padding-left: 8px; }
+.pairing-item .p-num { font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); flex-shrink: 0; padding-top: 3px; }
+.pairing-item .p-body .p-dish { font-size: 16px; color: var(--fg); font-weight: 400; }
+.pairing-item .p-body .p-why { font-size: 13.5px; color: var(--fg-muted); margin-top: 4px; line-height: 1.5; }
+
+/* ---------- CANTINA (producer) ---------- */
+.producer-block {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(36px, 5vw, 80px);
+  align-items: center;
+}
+@media (max-width: 880px) { .producer-block { grid-template-columns: 1fr; gap: 36px; } }
+.producer-emblem {
+  aspect-ratio: 1; border: 1px solid var(--border-gold); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; padding: 14%;
+  background: radial-gradient(ellipse at 50% 35%, rgba(200,162,88,0.08), var(--bg-2));
+}
+.producer-emblem svg { width: 100%; height: auto; }
+.producer-block .content p { color: var(--fg-muted); font-size: 16px; line-height: 1.65; font-weight: 300; margin-top: 18px; max-width: 56ch; }
+.producer-block .content p + p { margin-top: 14px; }
+.producer-meta { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 26px; }
+.producer-meta .pm .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-dim); }
+.producer-meta .pm .v { font-size: 16px; color: var(--fg); margin-top: 5px; }
+
+/* ---------- IL CONSIGLIO DI PETER ---------- */
+.peter-tip {
+  display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  background: linear-gradient(135deg, rgba(160,25,22,0.16), var(--bg-3));
+  border: 1px solid var(--border-gold); border-radius: 10px;
+  padding: clamp(30px, 4vw, 52px);
+}
+@media (max-width: 760px) { .peter-tip { grid-template-columns: 1fr; gap: 22px; } }
+.peter-tip .pt-avatar {
+  width: 96px; height: 96px; border-radius: 50%; overflow: hidden;
+  border: 2px solid var(--border-gold); flex-shrink: 0;
+}
+.peter-tip .pt-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.peter-tip .pt-quote-mark { font-family: var(--font-jp); font-size: 64px; line-height: 0.5; color: var(--accent-2); opacity: 0.5; height: 30px; }
+.peter-tip blockquote { font-size: clamp(18px, 2vw, 24px); font-weight: 300; line-height: 1.5; color: var(--fg); letter-spacing: 0; margin: 14px 0 18px; }
+.peter-tip blockquote em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+.peter-tip cite { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); font-style: normal; }
+
+/* ---------- RELATED ---------- */
+.related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+@media (max-width: 760px) { .related-grid { grid-template-columns: 1fr; } }
+.related-card {
+  display: flex; align-items: center; gap: 18px;
+  background: var(--bg-3); border: 1px solid var(--border); border-radius: 8px;
+  padding: 18px; transition: all .4s var(--ease);
+}
+.related-card:hover { border-color: var(--border-gold); transform: translateY(-3px); background: var(--bg-4); }
+.related-card .rc-bottle {
+  width: 46px; height: 110px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.related-card .rc-bottle svg { height: 100%; width: auto; }
+.related-card .rc-info .rc-prod { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); }
+.related-card .rc-info .rc-name { font-size: 16px; color: var(--fg); font-weight: 400; margin: 5px 0; line-height: 1.2; }
+.related-card .rc-info .rc-price { font-size: 14px; color: var(--fg-muted); }
+.related-card .rc-info .rc-price .cur { color: var(--accent-2); }
+
+/* ---------- 18+ disclaimer ---------- */
+.age-disclaimer {
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding: 22px var(--gutter);
+}
+.age-disclaimer .inner {
+  max-width: var(--container); margin: 0 auto;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--fg-dim); line-height: 1.5;
+}
+.age-disclaimer .badge18 {
+  flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid var(--border-gold); color: var(--accent-2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+}
+
+/* ---------- cart toast ---------- */
+.cart-toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120%);
+  z-index: 200; background: var(--bg-4); border: 1px solid var(--border-gold);
+  border-radius: 100px; padding: 14px 24px; color: var(--fg);
+  font-size: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  display: flex; align-items: center; gap: 12px;
+  transition: transform .5s var(--ease); pointer-events: none;
+}
+.cart-toast.show { transform: translateX(-50%) translateY(0); }
+.cart-toast .ct-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }

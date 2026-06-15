@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peter Silvestri · Peter Food Wine & Bar — Sondrio</title>
+  <meta name="description" content="Peter Silvestri, fondatore di Peter Food Wine & Bar. Sondrio, dal 2015. Sommelier AIS, undici anni di servizio, una cantina di cinquecento etichette." />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ============================================================
+       chef.html · pagina fondatore "Peter, il sommelier"
+       (solo layer di pagina — classi e variabili dal design system)
+       ============================================================ */
+
+    /* hero: firma sotto al titolo */
+    .ch-sign {
+      display: flex; align-items: center; gap: 16px;
+      margin-top: 28px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--fg-dim);
+    }
+    .ch-sign .sig {
+      font-family: 'Geist', sans-serif; font-weight: 200; font-style: italic;
+      font-size: clamp(30px, 4.6vw, 50px); letter-spacing: 0;
+      color: var(--fg); line-height: 1;
+    }
+    .ch-sign .sig .accent { color: var(--accent-2); }
+    .ch-sign .line { width: 38px; height: 1px; background: var(--border-gold); }
+
+    /* striscia di firma sotto al titolo, prove rapide */
+    .hero .proof-row { margin-top: 26px; }
+
+    /* ---- VALORI / FILOSOFIA (3 principi) ---- */
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .value {
+      position: relative; padding: 44px 34px 38px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: background 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .value:hover { background: var(--bg-3); border-color: var(--border-gold); transform: translateY(-4px); }
+    .value::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      transform: scaleY(0); transform-origin: top; transition: transform 0.6s var(--ease);
+    }
+    .value:hover::before { transform: scaleY(1); }
+    .value .v-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--fg-dim); }
+    .value .v-ico { width: 48px; height: 48px; margin: 22px 0 22px; color: var(--accent-2); }
+    .value .v-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.25; }
+    .value h3 { font-size: 25px; font-weight: 300; letter-spacing: 0; margin-bottom: 12px; line-height: 1.12; }
+    .value p { font-size: 14.5px; color: var(--fg-muted); line-height: 1.65; }
+    @media (max-width: 900px) { .values { grid-template-columns: 1fr; } }
+
+    /* ---- firma manoscritta nel pull-quote testimonial ---- */
+    .testimonial .ch-handsign {
+      display: block; margin-top: 30px;
+      font-family: 'Geist', sans-serif; font-weight: 200; font-style: italic;
+      font-size: clamp(26px, 3.4vw, 40px); letter-spacing: 0; color: var(--accent-2); line-height: 1;
+    }
+
+    /* badge AIS accanto al titolo competenze */
+    .ch-pledge {
+      display: grid; grid-template-columns: 1fr; gap: 0;
+      max-width: 760px; margin: 56px auto 0;
+      border-top: 1px solid var(--border);
+    }
+    .ch-pledge .pl-row {
+      display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start;
+      padding: 26px 0; border-bottom: 1px solid var(--border);
+    }
+    .ch-pledge .pl-ico { width: 26px; height: 26px; color: var(--accent-2); flex-shrink: 0; margin-top: 2px; }
+    .ch-pledge .pl-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .ch-pledge .pl-row p { font-size: 16px; color: var(--fg-muted); line-height: 1.65; }
+    .ch-pledge .pl-row p strong { color: var(--fg); font-weight: 500; }
+    @media (max-width: 540px) { .ch-pledge .pl-row { grid-template-columns: 1fr; gap: 10px; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem" class="active">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="hero hero-art" style="min-height: 92svh;">
+  <div class="hero-cellar" aria-hidden="true">
+    <div class="rack">
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+      <div class="bcol"><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+      <div class="bcol"><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+    </div>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><a href="index.html">Il Locale</a><span class="sep">/</span><span>Peter</span></div>
+      <span class="eyebrow"><span class="dot"></span>PIETRO «PETER» SILVESTRI · OSTE &amp; SOMMELIER AIS</span>
+    </div>
+    <h1 class="display reveal in">Versare bene<br/>è <em>ascoltare</em>.</h1>
+    <p class="lede reveal in" style="max-width: 58ch;">
+      Sono Peter. Un ragazzo di Sondrio che ha imparato a stappare a Cortina e a Milano, è tornato a casa e nel 2015 ha aperto otto tavoli in Via Stelvio. Da allora scelgo a mano ogni bottiglia che entra qui — una stretta di mano alla volta.
+    </p>
+    <div class="ch-sign reveal in" aria-hidden="true">
+      <span class="line"></span>
+      <span class="sig">Peter<span class="accent">.</span></span>
+      <span>Oste dal 2015</span>
+    </div>
+    <div class="hero-actions reveal in" style="margin-top: 30px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="#storia" class="btn btn-primary">La mia storia<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="reservations.html" class="btn btn-ghost">Siediti al bancone</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span class="bar"></span><span>Scorri</span></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Sommelier AIS dal 2005</span><span class="sep">·</span>
+    <span>11 anni dietro al bancone</span><span class="sep">·</span>
+    <span>Slow Food · Bresaola di Chiavenna</span><span class="sep">·</span>
+    <span>3 vendemmie all'anno in valle</span><span class="sep">·</span>
+    <span>500 etichette scelte a mano</span><span class="sep">·</span>
+    <span>Sommelier AIS dal 2005</span><span class="sep">·</span>
+    <span>11 anni dietro al bancone</span><span class="sep">·</span>
+    <span>Slow Food · Bresaola di Chiavenna</span><span class="sep">·</span>
+    <span>3 vendemmie all'anno in valle</span><span class="sep">·</span>
+    <span>500 etichette scelte a mano</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- INTRO SPLIT -->
+<section id="storia">
+  <div class="wrap">
+    <div class="split reveal">
+      <div class="media" style="display:flex;align-items:center;">
+        <div class="ring-frame">
+          <img src="assets/img/official_personale.jpg" alt="Peter Silvestri con Arianna e la squadra di Peter Food Wine & Bar" />
+        </div>
+      </div>
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>LA STORIA</span>
+        <h2 class="h2" style="margin-top: 18px;">Un ragazzo<br/>di Sondrio che<br/>ha imparato a versare.</h2>
+        <p class="lede mt-6">
+          Pietro all'anagrafe, Peter per tutti. Sono nato a Sondrio e cresciuto fra Albosaggia e Mossini. Il primo bicchiere di Sassella alla fine degli anni Novanta, a casa di un amico vignaiolo: ricordo ancora la sera. Da lì il salto — tre anni di servizio a Cortina, sei a Milano in enoteche storiche, e un quaderno di degustazioni che tengo aggiornato ancora oggi.
+        </p>
+        <p class="lede mt-4">
+          Nel 2015, con mia moglie Arianna, ho deciso di tornare. Una sera di gennaio, in Via Stelvio 51, abbiamo alzato le serrande: otto tavoli, un bancone in legno e ottone, e ottanta etichette. Oggi sono cinquecento. Tre vendemmie all'anno le passo ancora nei vigneti della valle, perché un vino lo capisci solo dove nasce.
+        </p>
+        <div class="quote-block">
+          <p>Il vino non lo scegli sul tablet. Lo scegli quando lo bevi con chi te l'ha fatto.</p>
+          <cite>— Peter Silvestri, 2015</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<div class="facts reveal">
+  <div class="fact">
+    <div class="num">2015<span class="unit">→ oggi</span></div>
+    <div class="label">Stesso bancone, Sondrio</div>
+  </div>
+  <div class="fact">
+    <div class="num">500<span class="unit">etichette</span></div>
+    <div class="label">Scelte a mano, una a una</div>
+  </div>
+  <div class="fact">
+    <div class="num">80<span class="unit">valtell.</span></div>
+    <div class="label">Vini della valle in carta</div>
+  </div>
+  <div class="fact">
+    <div class="num">3<span class="unit">/anno</span></div>
+    <div class="label">Vendemmie in vigna</div>
+  </div>
+</div>
+
+<!-- VALORI / FILOSOFIA -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME LAVORO</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre regole<br/>che non cambio.</h2>
+      </div>
+      <p class="lede">Non ho un manifesto appeso al muro. Ho tre cose in cui credo da vent'anni, e che senti in ogni bicchiere che ti verso.</p>
+    </div>
+
+    <div class="values reveal">
+      <div class="value">
+        <span class="v-num">01</span>
+        <div class="v-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M5 3h14l-1 7a6 6 0 0 1-12 0z"/><path d="M5 6H3a2 2 0 0 0 0 4h2M19 6h2a2 2 0 0 1 0 4h-2"/></svg>
+        </div>
+        <h3>Prima la persona,<br/>poi la bottiglia.</h3>
+        <p>Da me non esiste il «vino della casa». Esiste il vino giusto per te stasera, scelto guardandoti in faccia: cosa mangi, quanto vuoi spendere, quanto tempo hai voglia di restare. La carta la porto al tavolo e ne parliamo.</p>
+      </div>
+      <div class="value">
+        <span class="v-num">02</span>
+        <div class="v-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Conosco<br/>chi lo fa.</h3>
+        <p>Gran parte dei produttori in carta li conosco di persona: i nomi storici accanto ai giovani che stanno riscrivendo la valle terrazzo per terrazzo. Quando un'annata è difficile, lo so prima di stapparla. Niente liste comprate a scatola chiusa.</p>
+      </div>
+      <div class="value">
+        <span class="v-num">03</span>
+        <div class="v-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 4v3"/></svg>
+        </div>
+        <h3>Onesto,<br/>sempre.</h3>
+        <p>Se un vino non vale il suo prezzo, te lo dico. Se il tagliere non ti convince, lo cambio senza discutere. Preferisco perdere una vendita che la tua fiducia. È così che dopo undici anni i clienti tornano — e portano gli amici.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="percorso" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>IL PERCORSO</span>
+        <h2 class="h2" style="margin-top: 20px;">Vent'anni,<br/>sei banchi.</h2>
+      </div>
+      <p class="lede">Da una cantina di Cortina a un locale di otto tavoli in Sondrio. Una carriera lenta, quasi nascosta — esattamente come piace a me.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-row">
+        <div class="year">1999 — 2002</div>
+        <div class="content">
+          <h3>Cameriere · prima formazione <span class="place">Cortina d'Ampezzo</span></h3>
+          <p>Tre stagioni invernali in una storica enoteca di Cortina. Imparo a leggere la carta, a stappare lo Champagne senza schiocco, a riconoscere un tappo difettoso prima di servirlo al tavolo.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="year">2002 — 2007</div>
+        <div class="content">
+          <h3>Sommelier · Corso AIS <span class="place">Milano</span></h3>
+          <p>Cinque anni a Milano, in due enoteche storiche di Brera. Concludo il terzo livello AIS nel 2005. Comincio ad assaggiare seriamente la Valtellina, con il cuore di chi è cresciuto lì.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="year">2007 — 2012</div>
+        <div class="content">
+          <h3>Responsabile cantina <span class="place">Ristorante stellato · Bormio</span></h3>
+          <p>Cinque anni in alta Valtellina, in un ristorante stellato di Bormio. Costruisco una carta vini da quattrocento etichette. Conosco Arianna in sala.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="year">2015</div>
+        <div class="content">
+          <h3>Apro Peter Food Wine &amp; Bar <span class="place">Via Stelvio 51 · Sondrio</span></h3>
+          <p>Otto tavoli, ottanta etichette, un bancone in legno e ottone. Il primo mese serviamo solo amici. Il secondo si presentano i primi clienti del passaparola.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="year">2018</div>
+        <div class="content">
+          <h3>Slow Food Presidio <span class="place">Bresaola di Chiavenna</span></h3>
+          <p>Entriamo nella rete dei locali Slow Food per la Bresaola di Chiavenna. Da allora il tagliere principale porta solo presìdi e prodotti di chi conosco.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="year">2026</div>
+        <div class="content">
+          <h3>Ancora qui <span class="place">Sondrio</span></h3>
+          <p>Cinque giorni a settimana al bancone, due in vigneto. Arianna in sala. Cinquecento etichette in carta, di cui ottanta valtellinesi. Undici anni dopo, lo stesso bancone e lo stesso passaparola.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section>
+  <div class="wrap">
+    <div class="split reverse reveal">
+      <div class="media">
+        <div class="scene scene-room" role="img" aria-label="La sala di Peter Food Wine & Bar">
+          <span class="lamp l1"></span><span class="lamp l2"></span><span class="lamp l3"></span>
+          <span class="arch a1"></span><span class="arch a2"></span><span class="arch a3"></span>
+          <span class="bar"></span>
+          <div class="grain"></div><div class="vign"></div>
+          <span class="scene-cap">Il bancone in legno e ottone</span>
+        </div>
+      </div>
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>FILOSOFIA</span>
+        <h2 class="h2" style="margin-top: 18px;">Prima il vino.<br/>Poi la persona.<br/>Poi la cena.</h2>
+        <p class="lede mt-6">
+          Da me non c'è la carta digitale: la porto al tavolo, ne discutiamo, e poi versiamo. Voglio sapere per quanto tempo hai voglia di stare, cosa stai mangiando, se è una serata qualsiasi o una da ricordare. Solo dopo apro la bottiglia giusta.
+        </p>
+        <p class="lede mt-4">
+          Non correggo i bicchieri. Non rifaccio il tagliere se non ti piace il salame — te lo cambio con un altro, senza discutere. Una serata che parte male, parte storta. Una serata che parte bene, dura tre ore.
+        </p>
+        <div class="quote-block">
+          <p>Una cantina è un autoritratto. Tutto quello che ho bevuto in vent'anni, è qui dentro.</p>
+          <cite>— Peter Silvestri</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNA GIORNATA DA PETER -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>UNA GIORNATA DA PETER</span>
+        <h2 class="h2" style="margin-top: 20px;">Dal caffè<br/>all'ultimo calice.</h2>
+      </div>
+      <p class="lede">Non è solo un'enoteca. È il posto dove la valle si ferma a ogni ora del giorno — e a ogni ora c'è il bicchiere giusto. Quattro momenti, un'unica casa.</p>
+    </div>
+
+    <div class="moments reveal">
+      <div class="moment">
+        <span class="m-index">01 · 07:00</span>
+        <span class="m-time">Mattino</span>
+        <div class="m-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M2 8h16v5a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z"/><path d="M6 1c-.3 1 .3 2 0 3M10 1c-.3 1 .3 2 0 3M14 1c-.3 1 .3 2 0 3"/></svg>
+        </div>
+        <div class="m-title">Il caffè</div>
+        <div class="m-desc">Apriamo alle sette. Espresso al banco, una brioche, e la valle che si sveglia. È il momento più tranquillo: due chiacchiere prima che la giornata cominci davvero.</div>
+      </div>
+      <div class="moment">
+        <span class="m-index">02 · 12:30</span>
+        <span class="m-time">Pranzo</span>
+        <div class="m-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M16 2c-1.5 0-3 1.5-3 5s1.5 5 3 5 3-1.5 3-5-1.5-5-3-5zM16 12v10"/></svg>
+        </div>
+        <div class="m-title">Il tagliere</div>
+        <div class="m-desc">A mezzogiorno arrivano i presìdi: bresaola di Chiavenna, formaggi d'alpeggio, un calice al bicchiere. Una pausa pranzo che sa di Valtellina, senza fretta.</div>
+      </div>
+      <div class="moment">
+        <span class="m-index">03 · 18:30</span>
+        <span class="m-time">Aperitivo</span>
+        <div class="m-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 3h14l-7 9zM12 12v8M8 20h8"/></svg>
+        </div>
+        <div class="m-title">L'aperitivo</div>
+        <div class="m-desc">L'ora in cui il bancone si riempie. Un calice di bollicine o un rosso di montagna, qualcosa da spizzicare, e la sala che si accende. Il mio momento preferito.</div>
+      </div>
+      <div class="moment">
+        <span class="m-index">04 · 20:00</span>
+        <span class="m-time">Sera</span>
+        <div class="m-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 12 0V3zM4 3h16M12 15v6M9 21h6"/></svg>
+        </div>
+        <div class="m-title">La cena</div>
+        <div class="m-desc">A cena ci sediamo davvero. Sei sgabelli al banco, otto tavoli, e io che scelgo per te la bottiglia giusta. Quando parte bene, dura tre ore. Ed è proprio così che deve andare.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICAZIONI / FORMAZIONE -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>FORMAZIONE &amp; COMPETENZE</span>
+        <h2 class="h2" style="margin-top: 20px;">Il mestiere,<br/>per intero.</h2>
+      </div>
+      <p class="lede">Non mi sono mai fermato al «mi piace questo vino». Dietro al consiglio al tavolo ci sono i tre livelli AIS, l'aggiornamento continuo e l'impegno Slow Food sui prodotti della valle. Una competenza che non sbandiero, ma che uso ogni sera.</p>
+    </div>
+
+    <div class="wine-regions reveal">
+      <div class="wine-region feat">
+        <div class="wr-count">III<span class="u">liv.</span></div>
+        <div class="wr-name">Sommelier AIS</div>
+        <div class="wr-sub">Terzo livello completato nel 2005. Socio attivo AIS Lombardia da vent'anni, aggiornamento e degustazioni alla cieca ogni stagione.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-count">★<span class="u">Slow</span></div>
+        <div class="wr-name">Slow Food</div>
+        <div class="wr-sub">Locale nella rete Slow Food per la Bresaola di Chiavenna dal 2018. Il tagliere principale porta solo presìdi.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-count">3<span class="u">/anno</span></div>
+        <div class="wr-name">Vendemmie in valle</div>
+        <div class="wr-sub">Tre periodi l'anno tra i vigneti della Valtellina: assaggi in cantina, prima ancora che il vino entri in carta.</div>
+      </div>
+      <div class="wine-region">
+        <div class="wr-count">20<span class="u">anni</span></div>
+        <div class="wr-name">Dietro al banco</div>
+        <div class="wr-sub">Da Cortina a Milano fino a Bormio, prima di Sondrio. Una vita di servizio, non un corso e via.</div>
+      </div>
+    </div>
+
+    <!-- impegni concreti / promesse -->
+    <div class="ch-pledge reveal">
+      <div class="pl-row">
+        <span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <p><strong>Assaggio tutto prima di metterlo in carta.</strong> Nessuna bottiglia entra qui senza che l'abbia bevuta io. Se non la consiglierei a un amico, non la trovi sulla mia lista.</p>
+      </div>
+      <div class="pl-row">
+        <span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <p><strong>Ti dico la verità sul prezzo.</strong> C'è il vino da quindici euro che vale come quello da quaranta. Il mio lavoro è farti spendere bene, non farti spendere tanto.</p>
+      </div>
+      <div class="pl-row">
+        <span class="pl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><strong>Rispondo io.</strong> Una domanda su un'annata, un consiglio per un regalo, un abbinamento per una cena a casa: scrivimi. Al bancone o su WhatsApp, c'è sempre una persona, non un modulo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE / TESTIMONIAL -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="testimonial reveal">
+      <blockquote>Non vendo bottiglie. Vendo le sere che ci passi attorno. Se te ne vai con una storia da raccontare, ho fatto il mio mestiere.</blockquote>
+      <cite>Pietro «Peter» Silvestri<span class="src">Oste &amp; Sommelier AIS</span></cite>
+      <span class="ch-handsign" aria-hidden="true">Peter.</span>
+    </div>
+  </div>
+</section>
+
+<!-- IL RAPPORTO COI VIGNAIOLI -->
+<section id="vignaioli">
+  <div class="wrap">
+    <div class="split reveal" style="align-items:center;">
+      <div class="media">
+        <div class="scene scene-barrel" role="img" aria-label="La cantina dei vignaioli valtellinesi"><div class="barrel"><span class="stave"></span></div><div class="grain"></div><div class="vign"></div><span class="scene-cap">Una cantina si cammina, vigna per vigna</span></div>
+      </div>
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>I VIGNAIOLI</span>
+        <h2 class="h2" style="margin-top:18px;">Li chiamo<br/>per nome.</h2>
+        <p class="lede mt-6">Il filo che tiene insieme la mia cantina sono le persone che il vino lo fanno. Molti dei produttori in carta — i nomi storici accanto ai giovani che stanno riscrivendo la valle terrazzo per terrazzo — li conosco di persona. Quando un'annata è difficile, lo so prima di stapparla.</p>
+        <div class="team-people" style="margin-top:8px;">
+          <div class="team-person">
+            <div class="tp-role">I grandi storici</div>
+            <div class="tp-name" style="font-size:22px;">ARPEPE · Nino Negri · Rainoldi · Mamete Prevostini</div>
+            <p class="tp-bio">Le cantine che hanno fatto la storia del Nebbiolo di montagna. Da loro arrivano i Sassella di lungo affinamento e gli Sforzato che tengo per le sere grandi.</p>
+          </div>
+          <div class="team-person">
+            <div class="tp-role">I vignaioli giovani</div>
+            <div class="tp-name" style="font-size:22px;">Dirupi · Sandro Fay · Conti Sertoli Salis</div>
+            <p class="tp-bio">Le mani nuove della Valtellina: rese basse, lavoro pulito in vigna, etichette che parlano del singolo terrazzamento. Li seguo dalla prima annata.</p>
+          </div>
+        </div>
+        <a href="la-cantina.html" class="btn-link mt-6">Come nasce la cantina<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>LA SQUADRA</span>
+        <h2 class="h2" style="margin-top: 20px;">Lui al bancone,<br/>lei in sala.</h2>
+      </div>
+      <p class="lede">Un locale piccolo chiede una squadra piccola. Io e Arianna siamo qui dal primo giorno: la cantina e il consiglio sul vino io, l'accoglienza e le prenotazioni lei.</p>
+    </div>
+
+    <div class="split reveal" style="align-items:center;">
+      <div class="media" style="display:flex;align-items:center;">
+        <div class="ring-frame">
+          <img src="assets/img/official_personale.jpg" alt="Peter e Arianna Silvestri al bancone di Peter Food Wine & Bar" />
+        </div>
+      </div>
+      <div class="content">
+        <div class="team-people">
+          <div class="team-person">
+            <div class="tp-role">Oste &amp; Sommelier AIS</div>
+            <div class="tp-name">Pietro "Peter" Silvestri</div>
+            <p class="tp-bio">Fondatore. Scelgo ogni etichetta della cantina, verso al bancone cinque sere su sette e passo tre vendemmie all'anno tra i vigneti della valle.</p>
+          </div>
+          <div class="team-person">
+            <div class="tp-role">Sala &amp; Accoglienza</div>
+            <div class="tp-name">Arianna</div>
+            <p class="tp-bio">La padrona di casa. Gestisce le prenotazioni, risponde su WhatsApp entro un'ora e fa sentire a Sondrio anche chi viene da fuori valle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>SIEDITI AL BANCONE</span>
+  <h2 class="h1">Lascia che<br/>sia <em>Peter</em><br/>a versare.</h2>
+  <p class="lede" style="margin: 0 auto;">Il bancone ha sei sgabelli. Sono al servizio cinque sere su sette — e mi piace ancora scegliere io la bottiglia per te.</p>
+  <div class="actions">
+    <a href="reservations.html" class="btn btn-primary">Prenota un tavolo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="omakase.html" class="btn btn-ghost">Vai alla carta vini</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /><p>Enoteca, cucina e aperitivo. Via Stelvio 51, 23100 Sondrio (SO).</p></div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>Trovaci</h5><ul><li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li><li><a href="tel:+393394478342">+39 339 447 8342</a></li><li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li></ul></div>
+    <div class="footer-col"><h5>Orari</h5><ul><li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li><li><p>Sabato<br/>07:00 → 23:00</p></li><li><p>Mercoledì<br/>Riposo</p></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine & Bar · Sondrio</span>
+    <div class="socials"><a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a></div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

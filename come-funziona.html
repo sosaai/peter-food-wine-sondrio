@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Come si gestisce il sito — semplice, in autonomia · Peter Food Wine & Bar</title>
+  <meta name="description" content="Il sito di Peter Food Wine & Bar lo gestisci tu, in pochi minuti: aggiorni vini e prezzi, segui ordini e prenotazioni, conosci i tuoi clienti. Nessuna conoscenza tecnica. Provalo dal vivo." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ---- pagina "come si gestisce" ---- */
+    .cf-hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    .cf-promise { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    @media (max-width: 880px) { .cf-promise { grid-template-columns: 1fr; gap: 28px; } }
+    .cf-promise p { color: var(--fg-muted); font-size: 16px; line-height: 1.75; margin-top: 18px; }
+    .cf-promise p strong { color: var(--fg); font-weight: 500; }
+
+    /* mock dashboard */
+    .cf-mock { background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,0.45); }
+    .cf-mock-top { display: flex; align-items: center; gap: 8px; padding: 13px 16px; border-bottom: 1px solid var(--border); background: var(--bg-3); }
+    .cf-mock-top .d { width: 10px; height: 10px; border-radius: 50%; background: #3a2020; }
+    .cf-mock-top .u { margin-left: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); }
+    .cf-mock-body { padding: 20px; }
+    .cf-mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .cf-mk { background: var(--bg-3); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .cf-mk .l { font-size: 11px; color: var(--fg-dim); }
+    .cf-mk .v { font-size: 22px; font-weight: 500; margin-top: 4px; color: var(--fg); }
+    .cf-mk .v.gold { color: var(--accent-2); }
+    .cf-mock-rows { display: flex; flex-direction: column; gap: 0; }
+    .cf-mock-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .cf-mock-row:last-child { border-bottom: none; }
+    .cf-mock-row .nm { flex: 1; color: var(--fg); }
+    .cf-mock-row .nm small { color: var(--fg-dim); }
+    .cf-mock-row .pr { font-family: var(--font-mono); color: var(--fg-muted); }
+    .cf-mini-tgl { width: 34px; height: 19px; border-radius: 100px; background: var(--accent); position: relative; }
+    .cf-mini-tgl::after { content: ''; position: absolute; top: 2px; right: 2px; width: 15px; height: 15px; border-radius: 50%; background: #fff; }
+
+    /* feature cards */
+    .cf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 880px) { .cf-grid { grid-template-columns: 1fr; } }
+    .cf-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 26px; transition: border-color .25s, transform .25s; }
+    .cf-card:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+    .cf-card .ico { width: 46px; height: 46px; border-radius: 11px; background: var(--bg-4); display: grid; place-items: center; margin-bottom: 16px; }
+    .cf-card .ico svg { width: 22px; height: 22px; stroke: var(--accent-2); fill: none; stroke-width: 1.6; }
+    .cf-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 9px; }
+    .cf-card p { color: var(--fg-muted); font-size: 14px; line-height: 1.65; }
+
+    /* steps */
+    .cf-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+    @media (max-width: 880px) { .cf-steps { grid-template-columns: 1fr; } }
+    .cf-step { position: relative; padding: 28px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; }
+    .cf-step .n { font-family: var(--font-mono); font-size: 13px; color: var(--accent-2); border: 1px solid var(--border-gold); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 16px; }
+    .cf-step h3 { font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+    .cf-step p { color: var(--fg-muted); font-size: 14px; line-height: 1.65; }
+
+    /* objections */
+    .cf-obj { display: flex; flex-direction: column; gap: 16px; }
+    .cf-obj-item { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; }
+    @media (max-width: 680px) { .cf-obj-item { grid-template-columns: 1fr; gap: 10px; } }
+    .cf-obj-q { font-size: 17px; font-weight: 500; color: var(--fg); }
+    .cf-obj-q .qm { color: var(--accent); font-family: var(--font-jp); margin-right: 8px; }
+    .cf-obj-a { color: var(--fg-muted); font-size: 15px; line-height: 1.7; }
+    .cf-obj-a strong { color: var(--fg); font-weight: 500; }
+
+    /* managed strip */
+    .cf-managed { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    @media (max-width: 880px) { .cf-managed { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .cf-managed { grid-template-columns: 1fr; } }
+    .cf-mng { text-align: left; }
+    .cf-mng .ico { width: 40px; height: 40px; border-radius: 10px; background: var(--bg-3); display: grid; place-items: center; margin-bottom: 14px; }
+    .cf-mng .ico svg { width: 20px; height: 20px; stroke: var(--accent-2); fill: none; stroke-width: 1.6; }
+    .cf-mng h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    .cf-mng p { color: var(--fg-muted); font-size: 13.5px; line-height: 1.6; }
+
+    .cf-demo-band { background: linear-gradient(120deg, rgba(160,25,22,0.16), rgba(203,162,79,0.08)); border: 1px solid var(--border-gold); border-radius: 16px; padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .cf-demo-band h2 { font-size: 26px; font-weight: 500; letter-spacing: 0; }
+    .cf-demo-band p { color: var(--fg-muted); margin-top: 8px; max-width: 460px; }
+    .cf-note { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-dim); margin-top: 14px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- PAGE HEAD -->
+<header class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Come si gestisce</span></div>
+      <h1 class="h1">Il sito è tuo.<br/><em>Lo gestisci tu.</em></h1>
+      <div class="cf-hero-cta">
+        <a href="gestione.html" class="btn btn-primary">Apri il Gestionale<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a href="#come" class="btn btn-ghost">Come funziona</a>
+      </div>
+    </div>
+    <div class="meta">
+      <span>5 minuti al giorno</span>
+      <span>Zero conoscenze tecniche</span>
+      <span>Assistenza inclusa</span>
+    </div>
+  </div>
+</header>
+
+<!-- PROMISE + MOCK -->
+<section>
+  <div class="wrap">
+    <div class="cf-promise reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>LA TUA AUTONOMIA · 01</span>
+        <p>In tanti pensano che un sito così sia complicato da tenere aggiornato. <strong>È l'esatto contrario.</strong> Dietro le quinte c'è un pannello — il tuo <strong>Gestionale</strong> — disegnato per te, non per un informatico.</p>
+        <p>È arrivata una nuova annata di Sassella? Cambi il prezzo in dieci secondi. Finisce una bottiglia? La togli dalla vetrina con un interruttore. Arriva un ordine? Lo vedi, lo prepari, lo spedisci. <strong>Sempre dal tuo telefono o dal computer del bancone.</strong></p>
+        <p class="cf-note">Qui sotto: il tuo pannello, davvero funzionante.</p>
+      </div>
+      <div class="cf-mock" aria-hidden="true">
+        <div class="cf-mock-top"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">gestionale · peter</span></div>
+        <div class="cf-mock-body">
+          <div class="cf-mock-kpis">
+            <div class="cf-mk"><div class="l">Incasso mese</div><div class="v gold">€ 4.234</div></div>
+            <div class="cf-mk"><div class="l">Ordini</div><div class="v">22</div></div>
+            <div class="cf-mk"><div class="l">Bottiglie</div><div class="v">140</div></div>
+          </div>
+          <div class="cf-mock-rows">
+            <div class="cf-mock-row"><span class="nm">Sassella Stella Retica <small>· Ar.Pe.Pe.</small></span><span class="pr">€ 34</span><span class="cf-mini-tgl"></span></div>
+            <div class="cf-mock-row"><span class="nm">Sfursat 5 Stelle <small>· Nino Negri</small></span><span class="pr">€ 62</span><span class="cf-mini-tgl"></span></div>
+            <div class="cf-mock-row"><span class="nm">Inferno Carlo Negri <small>· Nino Negri</small></span><span class="pr">€ 24</span><span class="cf-mini-tgl"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSA PUOI FARE -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COSA FAI DA SOLO · 02</span>
+        <h2 class="h2" style="margin-top: 20px;">Tutto il tuo locale,<br/>in un'unica schermata.</h2>
+      </div>
+      <p class="lede">Sei cose che prima richiedevano una telefonata a qualcuno. Adesso le fai tu, quando vuoi, in pochi secondi.</p>
+    </div>
+
+    <div class="cf-grid reveal">
+      <div class="cf-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 2h8M9 2v6l-2 4v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8l-2-4V2"/><path d="M7 14h10"/></svg></div>
+        <h3>Vini, prezzi e giacenze</h3>
+        <p>Aggiorni un prezzo, segni le bottiglie rimaste, aggiungi una nuova etichetta. Quello che è esaurito sparisce dalla vetrina con un click.</p>
+      </div>
+      <div class="cf-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <h3>Ordini sotto controllo</h3>
+        <p>Ogni ordine — online, al telefono, in sala — arriva qui. Lo segni "in preparazione", stampi la bolla, lo spedisci. Tutto tracciato.</p>
+      </div>
+      <div class="cf-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Prenotazioni e degustazioni</h3>
+        <p>Confermi un tavolo o una verticale di Sfursat con un click. Vedi i coperti previsti per la settimana. Addio agenda di carta.</p>
+      </div>
+      <div class="cf-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+        <h3>I tuoi clienti, conosciuti</h3>
+        <p>Chi ha speso di più, chi ama lo Sforzato, chi è nel Wine Club. La tua rubrica diventa oro: richiami le persone giuste al momento giusto.</p>
+      </div>
+      <div class="cf-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 15 8l6 .9-4.5 4.3 1 6L12 16.5 6.5 19.2l1-6L3 8.9 9 8z"/></svg></div>
+        <h3>Wine Club &amp; incasso ricorrente</h3>
+        <p>Vedi gli abbonati e quanto incassi ogni mese, ancora prima di alzare la saracinesca. Una rendita fissa, sempre sotto controllo.</p>
+      </div>
+      <div class="cf-card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg></div>
+        <h3>Magazine &amp; Google</h3>
+        <p>Scrivi una storia su un vignaiolo o su un cru: porta clienti nuovi e ti fa salire su Google. Come tenere un quaderno, ma online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA · 3 PASSI -->
+<section id="come">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>IN TRE PASSI · 03</span>
+        <h2 class="h2" style="margin-top: 20px;">Se sai usare WhatsApp,<br/>sai usare questo.</h2>
+      </div>
+      <p class="lede">Nessun corso, nessun manuale. Il flusso è sempre lo stesso, per qualsiasi cosa tu voglia cambiare.</p>
+    </div>
+
+    <div class="cf-steps reveal">
+      <div class="cf-step">
+        <div class="n">1</div>
+        <h3>Accedi</h3>
+        <p>Apri il Gestionale ed entri con la tua password. Da telefono, tablet o computer — dove preferisci, anche da casa.</p>
+      </div>
+      <div class="cf-step">
+        <div class="n">2</div>
+        <h3>Modifichi</h3>
+        <p>Scrivi nel campo del prezzo, sposti un interruttore, confermi una prenotazione. Campi grandi, italiano semplice, nessun termine tecnico.</p>
+      </div>
+      <div class="cf-step">
+        <div class="n">3</div>
+        <h3>È online</h3>
+        <p>Premi salva. Il sito si aggiorna da solo, all'istante: i tuoi clienti vedono subito il prezzo nuovo o l'etichetta appena arrivata.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBIEZIONI -->
+<section style="background: var(--bg-2);">
+  <div class="wrap-narrow">
+    <div class="section-head reveal" style="display:block; text-align:center;">
+      <span class="eyebrow" style="justify-content:center;"><span class="dot"></span>I DUBBI PIÙ COMUNI · 04</span>
+      <h2 class="h2" style="margin-top: 20px;">«Sì, ma non sono un tecnico.»</h2>
+      <p class="lede" style="margin: 16px auto 0;">Lo sappiamo. Per questo l'abbiamo pensato così.</p>
+    </div>
+
+    <div class="cf-obj reveal" style="margin-top: 40px;">
+      <div class="cf-obj-item">
+        <div class="cf-obj-q"><span class="qm">「</span>Non sono pratico col computer.</div>
+        <div class="cf-obj-a"><strong>Non serve esserlo.</strong> L'abbiamo costruito come un'app del telefono: pulsanti grandi, tutto in italiano, niente sigle. E la prima settimana ti affianchiamo noi finché non ti senti a tuo agio.</div>
+      </div>
+      <div class="cf-obj-item">
+        <div class="cf-obj-q"><span class="qm">「</span>E se sbaglio qualcosa?</div>
+        <div class="cf-obj-a"><strong>Non puoi "rompere" il sito.</strong> Ogni modifica si annulla, e facciamo un backup automatico ogni notte. Nel peggiore dei casi torniamo indietro di un giorno. Sperimenta tranquillo.</div>
+      </div>
+      <div class="cf-obj-item">
+        <div class="cf-obj-q"><span class="qm">「</span>Chi mi aiuta se ho un problema?</div>
+        <div class="cf-obj-a"><strong>Noi, sempre.</strong> Assistenza inclusa: un messaggio e ti rispondiamo. Hosting, sicurezza, backup e aggiornamenti li gestiamo noi, in silenzio, mentre tu pensi al vino.</div>
+      </div>
+      <div class="cf-obj-item">
+        <div class="cf-obj-q"><span class="qm">「</span>Non ho tempo da dedicarci.</div>
+        <div class="cf-obj-a"><strong>Bastano cinque minuti.</strong> La maggior parte delle cose — un prezzo, una prenotazione, un ordine — si fanno in pochi secondi, magari mentre aspetti che apra la cantina al mattino.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSA GESTIAMO NOI -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>IL RESTO LO FACCIAMO NOI · 05</span>
+        <h2 class="h2" style="margin-top: 20px;">Tu pensi al vino.<br/>Al resto pensiamo noi.</h2>
+      </div>
+      <p class="lede">Quello che non si vede ma fa la differenza: lavora in sottofondo, senza che tu debba muovere un dito.</p>
+    </div>
+
+    <div class="cf-managed reveal">
+      <div class="cf-mng">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 12 12 2 2 12M5 10v10h14V10"/></svg></div>
+        <h4>Hosting &amp; velocità</h4>
+        <p>Il sito è sempre online e si apre in un attimo, anche da telefono. Pronto per Google.</p>
+      </div>
+      <div class="cf-mng">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.4 2.6L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <h4>Backup ogni notte</h4>
+        <p>Una copia di sicurezza automatica ogni notte. I tuoi dati non si perdono mai.</p>
+      </div>
+      <div class="cf-mng">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4>Sicurezza &amp; SSL</h4>
+        <p>Certificato di sicurezza, pagamenti protetti, lucchetto verde. I clienti si fidano.</p>
+      </div>
+      <div class="cf-mng">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h4>Assistenza inclusa</h4>
+        <p>Un dubbio, una modifica grossa, un'idea nuova? Ci scrivi e ci pensiamo noi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO BAND -->
+<section>
+  <div class="wrap">
+    <div class="cf-demo-band reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>PROVALO ADESSO</span>
+        <h2 style="margin-top: 14px;">Non crederci. Provalo.</h2>
+        <p>Apri il Gestionale e cambia davvero un prezzo, conferma una prenotazione, sfoglia gli ordini. È la versione dimostrativa, ma funziona sul serio.</p>
+      </div>
+      <a href="gestione.html" class="btn btn-primary">Apri il Gestionale<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>NE PARLIAMO?</span>
+  <h2 class="h1">Un sito che lavora per te,<br/>e che <em>governi tu</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Ti mostriamo dal vivo come si gestisce, con i tuoi vini e i tuoi numeri. Senza impegno.</p>
+  <div class="actions">
+    <a href="contact.html" class="btn btn-primary">Fissiamo una demo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="gestione.html" class="btn btn-ghost">Apri il Gestionale</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Orari</h5>
+      <ul>
+        <li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li>
+        <li><p>Sabato<br/>07:00 → 23:00</p></li>
+        <li><p>Mercoledì<br/>Riposo</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="gestione.html">Gestionale</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

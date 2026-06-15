@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cucina · Peter Food Wine & Bar — Sondrio</title>
+  <meta name="description" content="Il menu di Peter Food Wine & Bar: taglieri Slow Food, piadine, tartare di Fassona, pizzoccheri valtellinesi, sciatt, secondi della tradizione. Cucina aperta dalle 12 alle 23." />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ===== menu · abbinamenti cucina × cantina (scoped) ===== */
+    .pairings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .pairing {
+      position: relative; display: flex; flex-direction: column;
+      background: var(--bg-2); border: 1px solid var(--border); overflow: hidden;
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.5s var(--ease);
+    }
+    .pairing:hover { background: var(--bg-3); border-color: var(--border-gold); transform: translateY(-4px); }
+    .pairing::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+    .pairing:hover::before { transform: scaleX(1); }
+    .pairing .p-scene { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .pairing .p-scene .scene { position: absolute; inset: 0; transition: transform 0.8s var(--ease); }
+    .pairing:hover .p-scene .scene { transform: scale(1.05); }
+    .pairing .p-photo {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.9) saturate(1.02);
+      transition: transform 0.8s var(--ease), filter 0.45s var(--ease);
+    }
+    .pairing:hover .p-photo { transform: scale(1.05); filter: brightness(1.04) saturate(1.06); }
+    .pairing .p-idx { position: absolute; top: 16px; left: 18px; z-index: 4; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--fg); text-transform: uppercase; }
+    .pairing .p-body { padding: 28px 28px 30px; display: flex; flex-direction: column; flex: 1; }
+    .pairing .p-dish { font-size: 21px; font-weight: 400; letter-spacing: 0; margin-bottom: 6px; }
+    .pairing .p-dish-sub { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); margin-bottom: 18px; }
+    .pairing .p-arrow { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; color: var(--accent-2); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+    .pairing .p-arrow::before, .pairing .p-arrow::after { content: ""; height: 1px; background: var(--border-gold); flex: 1; }
+    .pairing .p-wine { font-size: 17px; font-weight: 400; color: var(--fg); margin-bottom: 4px; }
+    .pairing .p-wine .p-prod { display: block; font-size: 13px; color: var(--accent-2); font-weight: 300; margin-top: 3px; }
+    .pairing .p-note { font-size: 13.5px; color: var(--fg-muted); line-height: 1.6; margin-top: 12px; }
+    .pairing .p-foot { margin-top: auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pairing .p-price { font-family: var(--font-mono); font-size: 13px; color: var(--fg); }
+    .pairing .p-price .by { color: var(--fg-dim); }
+    @media (max-width: 980px) { .pairings { grid-template-columns: 1fr; } }
+
+    /* ===== leader puntinati nome → prezzo (carta elegante) ===== */
+    .menu-item .body { position: relative; }
+    .menu-item .body .name { position: relative; }
+    .menu-item .body .name::after {
+      content: ""; flex: 1 1 auto; align-self: center; height: 0;
+      margin: 0 4px; min-width: 24px;
+      border-bottom: 1px dotted var(--border-gold);
+      opacity: 0; transition: opacity 0.4s var(--ease);
+    }
+    @media (min-width: 721px) {
+      .menu-item .body .name::after { opacity: 0.55; }
+      .menu-item:hover .body .name::after { opacity: 1; }
+    }
+    .menu-item:hover .price { color: var(--accent-2); }
+
+    /* ===== intro di sezione (riga sotto al titolo) ===== */
+    .sec-intro {
+      font-size: 14.5px; color: var(--fg-muted); line-height: 1.7;
+      max-width: 62ch; margin: -24px 0 40px;
+      padding-left: 16px; border-left: 2px solid var(--border-gold);
+    }
+    .sec-intro em { font-style: normal; color: var(--accent-2); }
+
+    /* ===== "il consiglio di Peter" · nota d'abbinamento in linea ===== */
+    .peter-tip {
+      display: flex; gap: 18px; align-items: flex-start;
+      margin: 28px 0 4px; padding: 20px 22px;
+      background: linear-gradient(120deg, rgba(160,25,22,0.10), rgba(203,162,79,0.05));
+      border: 1px solid var(--border-gold); border-radius: var(--radius);
+    }
+    .peter-tip .pt-ico { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--bg-4); border: 1px solid var(--border-gold); }
+    .peter-tip .pt-ico svg { width: 20px; height: 20px; stroke: var(--accent-2); fill: none; stroke-width: 1.4; }
+    .peter-tip .pt-body { flex: 1; }
+    .peter-tip .pt-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent-2); display: block; margin-bottom: 6px; }
+    .peter-tip .pt-text { font-size: 14.5px; color: var(--fg-muted); line-height: 1.65; }
+    .peter-tip .pt-text strong { color: var(--fg); font-weight: 500; }
+    .peter-tip .pt-text a { color: var(--accent-2); border-bottom: 1px solid var(--border-gold); transition: border-color .3s var(--ease); }
+    .peter-tip .pt-text a:hover { border-color: var(--accent-2); }
+    @media (max-width: 520px) { .peter-tip { flex-direction: column; gap: 12px; } }
+
+    /* ===== highlight Bresaola di Chiavenna IGP / Slow Food ===== */
+    .bresaola {
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 0;
+      background: var(--bg-2); border: 1px solid var(--border-gold);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .bresaola .br-media { position: relative; min-height: 380px; overflow: hidden; background: radial-gradient(130% 100% at 30% 20%, #2a1414, #0c0707 78%); }
+    .bresaola .br-media .scene { position: absolute; inset: 0; }
+    .bresaola .br-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.9) saturate(1.03); }
+    .bresaola .br-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,6,6,0.12), rgba(10,6,6,0.42)); pointer-events: none; }
+    .bresaola .br-badge {
+      position: absolute; top: 22px; left: 22px; z-index: 5;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--fg); background: rgba(12,7,7,0.7); backdrop-filter: blur(6px);
+      border: 1px solid var(--border-gold); border-radius: 100px; padding: 8px 14px;
+    }
+    .bresaola .br-badge .g-star { color: var(--accent-2); }
+    .bresaola .br-body { padding: clamp(32px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; }
+    .bresaola .br-body .h3 { margin: 14px 0 16px; }
+    .bresaola .br-body .h3 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .bresaola .br-body p { color: var(--fg-muted); font-size: 15px; line-height: 1.75; max-width: 52ch; }
+    .bresaola .br-facts { display: flex; gap: 36px; margin: 28px 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .bresaola .br-facts > div { display: flex; flex-direction: column; gap: 5px; }
+    .bresaola .br-facts label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-dim); }
+    .bresaola .br-facts .v { font-size: 17px; color: var(--fg); font-weight: 400; }
+    .bresaola .br-facts .v em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .bresaola .br-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+    @media (max-width: 860px) { .bresaola { grid-template-columns: 1fr; } .bresaola .br-media { min-height: 260px; } }
+
+    /* ===== legenda / allergeni & note di servizio ===== */
+    .legend {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: clamp(28px, 3.5vw, 44px);
+    }
+    .legend h3 { font-size: 22px; font-weight: 400; margin-bottom: 18px; letter-spacing: 0; }
+    .legend .lg-keys { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; }
+    .legend .lg-key { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--fg-muted); }
+    .legend .lg-key .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--accent-2);
+      border: 1px solid var(--border-gold); padding: 2px 8px; border-radius: 100px; text-transform: uppercase; white-space: nowrap; }
+    .legend .lg-notes { border-left: 1px solid var(--border); padding-left: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .legend .lg-notes p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.65; }
+    .legend .lg-notes p strong { color: var(--fg); font-weight: 500; }
+    .legend .lg-notes .lg-allerg { font-size: 12.5px; color: var(--fg-dim); line-height: 1.6; }
+    @media (max-width: 760px) { .legend { grid-template-columns: 1fr; gap: 24px; } .legend .lg-notes { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 24px; } .legend .lg-keys { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="active">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="hero hero-photo" style="min-height: 82svh;">
+  <div class="hero-photo-bg" aria-hidden="true">
+    <img src="assets/img/apee.webp" alt="Tagliere e calici al tavolo da Peter Food Wine &amp; Bar" />
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Cucina</span></div>
+      <span class="eyebrow"><span class="dot"></span>LA CUCINA · TAGLIERI SLOW FOOD · VALTELLINA</span>
+    </div>
+    <h1 class="display reveal in">
+      La cucina<br/>della <em>casa</em>.
+    </h1>
+    <p class="lede reveal in" style="max-width: 58ch;">
+      Niente cucina da chef stellato: salumi e formaggi della valle, taglieri Slow Food, piadine farcite a vista, i pizzoccheri del giovedì. Piatti pensati per accompagnare un calice — perché qui prima si sceglie il vino, poi cosa metterci accanto.
+    </p>
+    <div class="hero-actions reveal in" style="margin-top: 28px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="#abbinamenti" class="btn btn-primary">Gli abbinamenti di Peter<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="reservations.html" class="btn btn-ghost">Prenota un tavolo</a>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Taglieri Slow Food</span><span class="sep">·</span>
+    <span>Bresaola di Chiavenna IGP</span><span class="sep">·</span>
+    <span>Pizzoccheri della Valtellina</span><span class="sep">·</span>
+    <span>Sciatt &amp; polenta taragna</span><span class="sep">·</span>
+    <span>Tartare a coltello</span><span class="sep">·</span>
+    <span>Caffè Mokaflor</span><span class="sep">·</span>
+    <span>Taglieri Slow Food</span><span class="sep">·</span>
+    <span>Bresaola di Chiavenna IGP</span><span class="sep">·</span>
+    <span>Pizzoccheri della Valtellina</span><span class="sep">·</span>
+    <span>Sciatt &amp; polenta taragna</span><span class="sep">·</span>
+    <span>Tartare a coltello</span><span class="sep">·</span>
+    <span>Caffè Mokaflor</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section style="padding-bottom: 0;">
+  <div class="wrap-narrow text-center reveal">
+    <span class="eyebrow"><span class="dot"></span>LA CARTA</span>
+    <h2 class="h2" style="margin-top: 24px; margin-bottom: 24px;">Sei capitoli,<br/>una sola valle.</h2>
+    <p class="lede" style="margin: 0 auto; max-width: 64ch;">
+      La cucina di Peter è gastronomia di territorio, non ristorazione: taglieri di presìdi, piatti caldi della tradizione solo la sera, una caffetteria che apre alle sette del mattino. Tutto pensato per stare al tavolo con calma — e per chiamare il calice giusto.
+    </p>
+    <div class="meta-inline" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:30px;">
+      <div class="proof-pill"><span class="g-star">★</span> <strong>Slow Food</strong> · Bresaola di Chiavenna</div>
+      <div class="proof-pill">Cucina · <strong>12–14:30 / 18–23</strong></div>
+      <div class="proof-pill">Caffetteria dalle <strong>07:00</strong></div>
+      <div class="proof-pill">Prezzi in € · IVA incl.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="menu-layout reveal">
+
+      <aside class="menu-nav">
+        <a href="#taglieri" class="active">Taglieri <span class="ct">07</span></a>
+        <a href="#piadine">Piadine <span class="ct">06</span></a>
+        <a href="#valtellina">Valtellina <span class="ct">06</span></a>
+        <a href="#tartare">Tartare & crudi <span class="ct">04</span></a>
+        <a href="#colazione">Colazione & caffè <span class="ct">05</span></a>
+        <a href="#dolci">Dolci <span class="ct">04</span></a>
+      </aside>
+
+      <div class="menu-content">
+
+        <!-- TAGLIERI -->
+        <div class="menu-section" id="taglieri">
+          <div class="head">
+            <h2 class="h2"><span>Taglieri</span><span class="sub-label">salumi & formaggi</span></h2>
+            <span class="eyebrow">Prezzo · singolo / per due</span>
+          </div>
+          <p class="sec-intro">Il cuore della nostra tavola fredda: presìdi della valle affettati al momento, serviti su legno con pane di segale, miele di castagno e confetture della casa. <em>Si dividono in due</em> — pensati per stare al banco con un calice in mano.</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="num">01</span>
+              <div class="body">
+                <div class="name">Tagliere Slow Food</div>
+                <p class="desc">Bresaola di Chiavenna IGP, slinzega, violino di capra, Bitto DOP stagionato 70 mesi, Casera. Pane di segale, miele di castagno.</p>
+                <div class="tags"><span class="tag">Più ordinato</span><span class="tag">Slow Food</span></div>
+              </div>
+              <span class="price">€ 18 / 28</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">02</span>
+              <div class="body">
+                <div class="name">Tagliere della Valle</div>
+                <p class="desc">Solo carni: bresaola, slinzega, salame nostrano, prosciutto cotto al fieno, mocetta. Mostarda di mele cotogne.</p>
+              </div>
+              <span class="price">€ 16 / 26</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">03</span>
+              <div class="body">
+                <div class="name">Tagliere dei formaggi</div>
+                <p class="desc">Sette tipi: Bitto, Casera, Branzi, Valtellina Casera DOP, capra fresca, blu di Lanzada, ricotta di malga. Confetture della casa.</p>
+                <div class="tags"><span class="tag">Vegetariano</span></div>
+              </div>
+              <span class="price">€ 15 / 24</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">04</span>
+              <div class="body">
+                <div class="name">Tagliere caldo dell'oca</div>
+                <p class="desc">Petto d'oca affumicato a freddo, scaldato in forno, rucola, scaglie di Bitto. Da prenotare il giorno prima.</p>
+                <div class="tags"><span class="tag">Su prenotazione</span></div>
+              </div>
+              <span class="price">€ 22</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">05</span>
+              <div class="body">
+                <div class="name">Bresaola in purezza · 100 g</div>
+                <p class="desc">Bresaola di Chiavenna IGP, taglio sottile a coltello, olio extravergine ligure, scaglie di Casera, pepe.</p>
+              </div>
+              <span class="price">€ 14</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">06</span>
+              <div class="body">
+                <div class="name">Tagliere del lago</div>
+                <p class="desc">Trota salmonata affumicata della Valtellina, lavarello marinato, missoltino del Lario, burro di malga. Pane di segale tostato.</p>
+              </div>
+              <span class="price">€ 19 / 30</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">07</span>
+              <div class="body">
+                <div class="name">Misto Peter</div>
+                <p class="desc">Mezzo tagliere salumi + mezzo formaggi. La proposta di chi viene da noi per la prima volta.</p>
+                <div class="tags"><span class="tag">Per due</span></div>
+              </div>
+              <span class="price">€ 24</span>
+            </div>
+          </div>
+          <div class="peter-tip reveal">
+            <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 22h8M12 11v11M5 3h14l-1 6a6 6 0 0 1-12 0z"/></svg></span>
+            <div class="pt-body">
+              <span class="pt-label">Il consiglio di Peter · l'abbinamento</span>
+              <p class="pt-text">Sui taglieri di salumi apro quasi sempre una <strong>bollicina alpina</strong> — un Trento DOC sgrassa la bresaola e pulisce la bocca tra un Bitto e l'altro. Sui formaggi stagionati, invece, oso un rosso di montagna. <a href="enoteca.html">Scegli la bottiglia in enoteca →</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PIADINE -->
+        <div class="menu-section" id="piadine">
+          <div class="head">
+            <h2 class="h2"><span>Piadine</span><span class="sub-label">farcite a vista</span></h2>
+            <span class="eyebrow">Impasto della casa · farina semintegrale</span>
+          </div>
+          <p class="sec-intro">Impastate e cotte qui, farcite davanti a te con gli stessi salumi e formaggi dei taglieri. Il pranzo veloce di chi lavora in centro a Sondrio — <em>pronte in cinque minuti</em>, perfette anche d'asporto.</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="num">08</span>
+              <div class="body">
+                <div class="name">Piadina della casa</div>
+                <p class="desc">Bresaola, stracchino, rucola, scorza di limone. Il classico — la piadina più venduta del 2025.</p>
+                <div class="tags"><span class="tag">Top seller</span></div>
+              </div>
+              <span class="price">€ 9</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">09</span>
+              <div class="body">
+                <div class="name">Piadina valtellinese</div>
+                <p class="desc">Slinzega, formaggio Casera, miele di castagno, noci.</p>
+              </div>
+              <span class="price">€ 10</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">10</span>
+              <div class="body">
+                <div class="name">Piadina caprese</div>
+                <p class="desc">Mozzarella fior di latte, pomodorini confit, basilico, olio extravergine.</p>
+                <div class="tags"><span class="tag">Vegetariana</span></div>
+              </div>
+              <span class="price">€ 8</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">11</span>
+              <div class="body">
+                <div class="name">Piadina vegana</div>
+                <p class="desc">Hummus di ceci, melanzane grigliate, pomodorini, rucola, semi misti.</p>
+                <div class="tags"><span class="tag">Vegana</span></div>
+              </div>
+              <span class="price">€ 9</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">12</span>
+              <div class="body">
+                <div class="name">Piadina d'oca</div>
+                <p class="desc">Petto d'oca affumicato, Casera, mostarda di mele, songino. Da ottobre a marzo.</p>
+                <div class="tags"><span class="tag">Stagionale</span></div>
+              </div>
+              <span class="price">€ 11</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">13</span>
+              <div class="body">
+                <div class="name">Piadina del giorno</div>
+                <p class="desc">La proposta di Peter. Cambia ogni due settimane sulla base dei prodotti freschi.</p>
+              </div>
+              <span class="price">€ 10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VALTELLINA -->
+        <div class="menu-section" id="valtellina">
+          <div class="head">
+            <h2 class="h2"><span>Piatti caldi</span><span class="sub-label">tradizione valtellinese</span></h2>
+            <span class="eyebrow">Solo cena · da prenotare a pranzo</span>
+          </div>
+          <p class="sec-intro">La cucina della valle come la facevano le nonne, con i prodotti di sempre: grano saraceno, burro di malga, Casera, polenta taragna. Pochi piatti, fatti bene, <em>solo la sera</em> — perché serve tempo e ne vale la pena.</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="num">14</span>
+              <div class="body">
+                <div class="name">Pizzoccheri della Valtellina IGP</div>
+                <p class="desc">Pasta di grano saraceno, verza, patate, burro fuso, Casera, salvia croccante. Giovedì sera e sabato a pranzo e cena.</p>
+                <div class="tags"><span class="tag">Signature</span><span class="tag">IGP</span></div>
+              </div>
+              <span class="price">€ 16</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">15</span>
+              <div class="body">
+                <div class="name">Sciatt</div>
+                <p class="desc">Frittelle di grano saraceno con cuore di formaggio Casera, servite su letto di cicorino. Piatto di apertura della cena.</p>
+                <div class="tags"><span class="tag">Vegetariano</span></div>
+              </div>
+              <span class="price">€ 12</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">16</span>
+              <div class="body">
+                <div class="name">Polenta taragna con bresaola scottata</div>
+                <p class="desc">Polenta di grano saraceno e mais, mantecata al Casera, bresaola passata in padella e cipolla rossa di Tropea.</p>
+              </div>
+              <span class="price">€ 17</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">17</span>
+              <div class="body">
+                <div class="name">Zuppa di castagne e funghi porcini</div>
+                <p class="desc">Castagne del Trabuchello, porcini secchi della valle, crostino di pane di segale, olio nuovo. Da ottobre a gennaio.</p>
+                <div class="tags"><span class="tag">Stagionale</span></div>
+              </div>
+              <span class="price">€ 13</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">18</span>
+              <div class="body">
+                <div class="name">Brasato al Sforzato</div>
+                <p class="desc">Guancia di vitello brasata otto ore al Sforzato di Valtellina di Nino Negri, purè di patate al Casera.</p>
+                <div class="tags"><span class="tag">Solo sabato sera</span></div>
+              </div>
+              <span class="price">€ 22</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">19</span>
+              <div class="body">
+                <div class="name">Pizzoccheri bianchi</div>
+                <p class="desc">Versione con grano tenero, porri di Cervere, fonduta di Casera. La variante senza grano saraceno.</p>
+              </div>
+              <span class="price">€ 15</span>
+            </div>
+          </div>
+          <div class="peter-tip reveal">
+            <span class="pt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 22h8M12 11v11M5 3h14l-1 6a6 6 0 0 1-12 0z"/></svg></span>
+            <div class="pt-body">
+              <span class="pt-label">Il consiglio di Peter · l'abbinamento</span>
+              <p class="pt-text">Il grasso del burro e del Casera chiede tannino e acidità: sui <strong>pizzoccheri</strong> verso un Nebbiolo di montagna — un Sassella o un Inferno della Valtellina taglia e rinfresca a ogni forchettata. Sul brasato, lo Sforzato chiude il cerchio. <a href="omakase.html">Guarda la carta vini in sala →</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARTARE -->
+        <div class="menu-section" id="tartare">
+          <div class="head">
+            <h2 class="h2"><span>Tartare & crudi</span><span class="sub-label">a coltello, al momento</span></h2>
+            <span class="eyebrow">Portate · piatto singolo</span>
+          </div>
+          <p class="sec-intro">Carne e pesce tagliati a coltello sul momento, mai macinati: Fassona piemontese, trota della valle, bresaola di Chiavenna. <em>Materia prima cruda</em> che parla da sola — la stessa attenzione che mettiamo nella scelta di una bottiglia.</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="num">20</span>
+              <div class="body">
+                <div class="name">Tartare di Fassona piemontese</div>
+                <p class="desc">Carne tagliata a coltello al momento, capperi di Pantelleria, senape antica, tuorlo marinato. Pane tostato.</p>
+                <div class="tags"><span class="tag">Top seller</span></div>
+              </div>
+              <span class="price">€ 18</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">21</span>
+              <div class="body">
+                <div class="name">Tartare di trota e mela</div>
+                <p class="desc">Trota salmonata della valle a coltello, mela verde, erba cipollina, scorza di limone, olio extravergine. Crostino di segale.</p>
+                <div class="tags"><span class="tag">Stagionale</span></div>
+              </div>
+              <span class="price">€ 22</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">22</span>
+              <div class="body">
+                <div class="name">Carpaccio di bresaola al tartufo</div>
+                <p class="desc">Bresaola di Chiavenna IGP, olio al tartufo nero estivo, scaglie di Casera 12 mesi, rucola.</p>
+              </div>
+              <span class="price">€ 16</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">23</span>
+              <div class="body">
+                <div class="name">Tartare vegetale</div>
+                <p class="desc">Avocado, zucchina trombetta, peperoni arrostiti, semi di chia, salsa allo yogurt e menta.</p>
+                <div class="tags"><span class="tag">Vegetariana</span></div>
+              </div>
+              <span class="price">€ 13</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLAZIONE -->
+        <div class="menu-section" id="colazione">
+          <div class="head">
+            <h2 class="h2"><span>Colazione & caffè</span><span class="sub-label">dalle 07:00 alle 11:30</span></h2>
+            <span class="eyebrow">Pasticceria artigianale · forno Brusa</span>
+          </div>
+          <p class="sec-intro">Apriamo alle sette: caffè Mokaflor in tazza grande, brioche del forno Brusa appena sfornate, latte di malga. <em>Lo stesso bancone</em> che la sera versa Sforzato, al mattino è la caffetteria del quartiere.</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="num">24</span>
+              <div class="body">
+                <div class="name">Espresso Mokaflor</div>
+                <p class="desc">Miscela 80% arabica, tostatura media, servito in tazza grande con un quadratino di cioccolato Domori.</p>
+              </div>
+              <span class="price">€ 1,50</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">25</span>
+              <div class="body">
+                <div class="name">Cappuccino</div>
+                <p class="desc">Latte fresco intero di malga, schiuma vellutata, cacao a piacere.</p>
+              </div>
+              <span class="price">€ 1,80</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">26</span>
+              <div class="body">
+                <div class="name">Brioche del forno Brusa</div>
+                <p class="desc">Crema, marmellata di albicocche, cioccolato, integrale ai sette cereali. Cottura quotidiana.</p>
+              </div>
+              <span class="price">€ 1,80</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">27</span>
+              <div class="body">
+                <div class="name">Cioccolata al mou della casa</div>
+                <p class="desc">Cioccolato 70% sciolto a bagnomaria, caramello al burro salato. La preferita dei bambini.</p>
+                <div class="tags"><span class="tag">Signature</span></div>
+              </div>
+              <span class="price">€ 4,50</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">28</span>
+              <div class="body">
+                <div class="name">Yogurt con frutta fresca</div>
+                <p class="desc">Yogurt bianco di malga, frutta di stagione, granola fatta in casa, miele di acacia.</p>
+              </div>
+              <span class="price">€ 6,50</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOLCI -->
+        <div class="menu-section" id="dolci">
+          <div class="head">
+            <h2 class="h2"><span>Dolci</span><span class="sub-label">della pasticceria</span></h2>
+            <span class="eyebrow">Fatti in casa o selezionati artigiani</span>
+          </div>
+          <p class="sec-intro">La chiusura: torta di grano saraceno e mirtilli, tiramisù al passito, il panettone Filippi tutto l'anno. <em>Da accompagnare a un calice dolce</em> — un passito di Valtellina sullo stesso vitigno della valle.</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="num">29</span>
+              <div class="body">
+                <div class="name">Panettone Filippi</div>
+                <p class="desc">Panettone classico del maestro Filippi (Treviso). Tutto l'anno, lievito madre da settant'anni.</p>
+                <div class="tags"><span class="tag">Signature</span></div>
+              </div>
+              <span class="price">€ 7</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">30</span>
+              <div class="body">
+                <div class="name">Torta di grano saraceno e mirtilli</div>
+                <p class="desc">Torta della tradizione, mirtilli rossi del Trabuchello, panna montata al miele.</p>
+              </div>
+              <span class="price">€ 6</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">31</span>
+              <div class="body">
+                <div class="name">Gelato yogurt e frutta fresca</div>
+                <p class="desc">Gelato artigianale allo yogurt magro, lamponi, fragoline di bosco, granola di nocciole.</p>
+              </div>
+              <span class="price">€ 7</span>
+            </div>
+            <div class="menu-item">
+              <span class="num">32</span>
+              <div class="body">
+                <div class="name">Tiramisù al passito</div>
+                <p class="desc">Mascarpone, savoiardi inzuppati nel passito di Valtellina, cacao Domori.</p>
+              </div>
+              <span class="price">€ 7</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT · BRESAOLA DI CHIAVENNA IGP / SLOW FOOD -->
+<section style="background: var(--bg);">
+  <div class="wrap">
+    <div class="bresaola reveal">
+      <div class="br-media" aria-hidden="true">
+        <span class="br-badge"><span class="g-star">★</span> Presidio Slow Food</span>
+        <img src="assets/img/ape.webp" alt="" loading="lazy" />
+      </div>
+      <div class="br-body">
+        <span class="eyebrow"><span class="dot"></span>LA NOSTRA FIRMA · IGP</span>
+        <h3 class="h3">Bresaola di <em>Chiavenna</em> IGP.<br/>Il salume che ci racconta.</h3>
+        <p>Punta d'anca di manzo salata a secco e stagionata nell'aria della Valchiavenna, dove il vento di lago incontra quello di montagna. La affettiamo sottile a coltello, con un filo d'olio extravergine, scaglie di Casera e pepe: nient'altro, perché parla da sola.</p>
+        <div class="br-facts">
+          <div><label>Origine</label><span class="v">Valchiavenna <em>(SO)</em></span></div>
+          <div><label>Tutela</label><span class="v">IGP · <em>Slow Food</em></span></div>
+          <div><label>Taglio</label><span class="v">A coltello, sottile</span></div>
+        </div>
+        <div class="br-cta">
+          <a href="#taglieri" class="btn btn-primary">Vedi i taglieri<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="chef.html" class="btn btn-ghost">La scelta di Peter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABBINAMENTI CUCINA × CANTINA (cross-sell enoteca) -->
+<section id="abbinamenti" style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>GLI ABBINAMENTI DI PETER · CUCINA × CANTINA</span>
+        <h2 class="h2" style="margin-top: 20px;">Per ogni piatto,<br/>il calice giusto.</h2>
+      </div>
+      <p class="lede">Da sommelier, Peter pensa la carta della cucina e quella dei vini insieme. Ecco gli abbinamenti che consiglia al tavolo per i piatti chiave — al calice in sala, in bottiglia da portare a casa dall'enoteca.</p>
+    </div>
+
+    <div class="pairings reveal">
+
+      <div class="pairing">
+        <div class="p-scene"><span class="p-idx">01 · Aperitivo</span><img class="p-photo" src="assets/img/apee.webp" alt="Tagliere Slow Food con calici al tavolo" loading="lazy" /></div>
+        <div class="p-body">
+          <div class="p-dish">Tagliere Slow Food</div>
+          <div class="p-dish-sub">Bresaola di Chiavenna · Bitto · Casera</div>
+          <div class="p-arrow">si beve con</div>
+          <div class="p-wine">Trento DOC Brut · Ferrari<span class="p-prod">Chardonnay · metodo classico di montagna</span></div>
+          <p class="p-note">La bollicina alpina sgrassa i salumi e pulisce la bocca tra un formaggio e l'altro. Il modo in cui Peter apre quasi tutte le sere.</p>
+          <div class="p-foot">
+            <span class="p-price">€ 6 <span class="by">calice</span> · € 32 <span class="by">bottiglia</span></span>
+            <a href="enoteca.html" class="btn-link">In enoteca<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pairing">
+        <div class="p-scene"><span class="p-idx">02 · Pizzoccheri</span><img class="p-photo" src="assets/img/ta_22_1e_cf_a8_peter-food-wine-bar.jpg" alt="Menu, calice e mise en place al tavolo" loading="lazy" /></div>
+        <div class="p-body">
+          <div class="p-dish">Pizzoccheri della Valtellina IGP</div>
+          <div class="p-dish-sub">Grano saraceno · verza · burro · Casera</div>
+          <div class="p-arrow">si beve con</div>
+          <div class="p-wine">Sassella Riserva · Nino Negri<span class="p-prod">Chiavennasca 100% · Valtellina Superiore DOCG</span></div>
+          <p class="p-note">Il grasso del burro e del Casera chiede tannino e acidità: il Nebbiolo di montagna taglia e rinfresca a ogni forchettata.</p>
+          <div class="p-foot">
+            <span class="p-price">€ 9 <span class="by">calice</span> · € 48 <span class="by">bottiglia</span></span>
+            <a href="vino/arpepe-sassella-rocce-rosse.html" class="btn-link">La scheda<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pairing">
+        <div class="p-scene"><span class="p-idx">03 · Tartare</span><img class="p-photo" src="assets/img/aper.webp" alt="Piatto caldo con carne, verdure e patate" loading="lazy" /></div>
+        <div class="p-body">
+          <div class="p-dish">Tartare di Fassona piemontese</div>
+          <div class="p-dish-sub">A coltello · tuorlo marinato · senape antica</div>
+          <div class="p-arrow">si beve con</div>
+          <div class="p-wine">Pinot Bianco «Vorberg» Riserva · Terlano<span class="p-prod">Alto Adige · vigne d'altura</span></div>
+          <p class="p-note">Un bianco strutturato che tiene testa alla carne cruda senza coprirla. La freschezza alpina pulisce la grassezza del tuorlo.</p>
+          <div class="p-foot">
+            <span class="p-price">€ 10 <span class="by">calice</span> · € 54 <span class="by">bottiglia</span></span>
+            <a href="enoteca.html" class="btn-link">In enoteca<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pairing">
+        <div class="p-scene"><span class="p-idx">04 · Sciatt</span><img class="p-photo" src="assets/img/sl_4413006.jpg" alt="Tagliere servito davanti alla parete vini" loading="lazy" /></div>
+        <div class="p-body">
+          <div class="p-dish">Sciatt</div>
+          <div class="p-dish-sub">Frittelle di grano saraceno · cuore di Casera</div>
+          <div class="p-arrow">si beve con</div>
+          <div class="p-wine">Riesling Trocken «Sonnenuhr» · J.J. Prüm<span class="p-prod">Mosella · acidità sferzante</span></div>
+          <p class="p-note">Il fritto e il formaggio fuso chiamano acidità tagliente: il Riesling sgrassa e fa ricominciare da capo. L'abbinamento preferito di Peter sui sciatt.</p>
+          <div class="p-foot">
+            <span class="p-price">€ 68 <span class="by">bottiglia</span></span>
+            <a href="enoteca.html" class="btn-link">In enoteca<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pairing">
+        <div class="p-scene"><span class="p-idx">05 · Brasato</span><img class="p-photo" src="assets/img/winrr.webp" alt="Bottiglie e tappi nella selezione del locale" loading="lazy" /></div>
+        <div class="p-body">
+          <div class="p-dish">Brasato al Sforzato</div>
+          <div class="p-dish-sub">Guancia di vitello · 8 ore · purè al Casera</div>
+          <div class="p-arrow">si beve con</div>
+          <div class="p-wine">Sforzato «5 Stelle» · Nino Negri<span class="p-prod">Uve appassite 100 giorni · 14% vol.</span></div>
+          <p class="p-note">Lo Sforzato è già dentro al piatto: nel bicchiere chiude il cerchio. Potenza su potenza — da fare almeno una volta nella vita.</p>
+          <div class="p-foot">
+            <span class="p-price">€ 14 <span class="by">calice</span> · € 78 <span class="by">bottiglia</span></span>
+            <a href="vino/nino-negri-5-stelle-sfursat.html" class="btn-link">La scheda<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pairing">
+        <div class="p-scene"><span class="p-idx">06 · Dolce</span><img class="p-photo" src="assets/img/sl_4413114.jpg" alt="Coppa gelato e dessert" loading="lazy" /></div>
+        <div class="p-body">
+          <div class="p-dish">Torta di grano saraceno e mirtilli</div>
+          <div class="p-dish-sub">Mirtilli del Trabuchello · panna al miele</div>
+          <div class="p-arrow">si beve con</div>
+          <div class="p-wine">Passito di Valtellina «Tre Stelle»<span class="p-prod">Chiavennasca appassita · dolcezza misurata</span></div>
+          <p class="p-note">Stesso vitigno della valle, in versione dolce. Accompagna senza stancare — la chiusura naturale di una cena valtellinese.</p>
+          <div class="p-foot">
+            <span class="p-price">€ 7 <span class="by">calice</span></span>
+            <a href="omakase.html#dolci-vini" class="btn-link">In carta<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="proof-row reveal" style="margin-top: 40px; justify-content: center;">
+      <div class="proof-pill"><span class="g-star">★</span> <strong>30 vini</strong> al calice, ogni sera</div>
+      <div class="proof-pill"><strong>−15%</strong> sulla bottiglia da asporto</div>
+      <div class="proof-pill">Chiedi l'abbinamento <strong>a Peter</strong> al tavolo</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGENDA · ALLERGENI & NOTE DI SERVIZIO -->
+<section style="background: var(--bg);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>NOTE DI SERVIZIO · ALLERGENI</span>
+        <h2 class="h2" style="margin-top: 20px;">Qualche nota,<br/>prima di accomodarti.</h2>
+      </div>
+      <p class="lede">La carta cambia con le stagioni e con ciò che troviamo dai produttori della valle. Per allergie e intolleranze chiedi pure in sala: conosciamo ogni ingrediente di ogni piatto.</p>
+    </div>
+    <div class="legend reveal">
+      <div>
+        <h3>Come leggere la carta</h3>
+        <div class="lg-keys">
+          <div class="lg-key"><span class="tag">Slow Food</span> Presidio o prodotto tutelato</div>
+          <div class="lg-key"><span class="tag">IGP</span> Indicazione Geografica Protetta</div>
+          <div class="lg-key"><span class="tag">Signature</span> Il piatto che ci rappresenta</div>
+          <div class="lg-key"><span class="tag">Più ordinato</span> Il preferito dai clienti</div>
+          <div class="lg-key"><span class="tag">Vegetariano</span> Senza carne né pesce</div>
+          <div class="lg-key"><span class="tag">Vegana</span> Senza ingredienti animali</div>
+          <div class="lg-key"><span class="tag">Stagionale</span> Solo in alcuni mesi dell'anno</div>
+          <div class="lg-key"><span class="tag">Su prenotazione</span> Da ordinare il giorno prima</div>
+        </div>
+      </div>
+      <div class="lg-notes">
+        <p><strong>Orari cucina.</strong> Caffetteria dalle 07:00. Cucina 12:00–14:30 e 18:00–23:00. Taglieri e tavola fredda per tutto l'orario di apertura. Riposo il mercoledì.</p>
+        <p><strong>Coperto e prezzi.</strong> Prezzi in euro, IVA inclusa. Servizio e coperto non addebitati. I piatti caldi della tradizione, su prenotazione entro pranzo.</p>
+        <p class="lg-allerg">Allergeni — alcuni piatti contengono glutine, latte, frutta a guscio, uova, pesce e solfiti. Su richiesta forniamo l'elenco completo degli allergeni ai sensi del Reg. UE 1169/2011. In caso di intolleranze, segnalalo al personale prima dell'ordine.</p>
+        <a href="reservations.html" class="btn-link">Prenota un tavolo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>OPPURE LASCIA SCEGLIERE PETER</span>
+  <h2 class="h1">La cucina<br/>e la <em>cantina</em>,<br/>insieme.</h2>
+  <p class="lede" style="margin: 0 auto;">Vai alla carta vini: 500 etichette, di cui 80 valtellinesi e 30 al calice. Oppure porta a casa la bottiglia dall'enoteca online.</p>
+  <div class="actions">
+    <a href="omakase.html" class="btn btn-primary">Vai alla carta vini<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="enoteca.html" class="btn btn-ghost">Enoteca online</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca, cucina e aperitivo. Via Stelvio 51, 23100 Sondrio (SO).</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>Trovaci</h5><ul><li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li><li><a href="tel:+393394478342">+39 339 447 8342</a></li><li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li></ul></div>
+    <div class="footer-col"><h5>Orari</h5><ul><li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li><li><p>Sabato<br/>07:00 → 23:00</p></li><li><p>Mercoledì<br/>Riposo</p></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine & Bar · Sondrio</span>
+    <div class="socials"><a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a></div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

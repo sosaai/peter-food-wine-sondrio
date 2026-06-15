@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I Vignaioli · Peter Food Wine & Bar — i produttori della Valtellina e del mondo</title>
+  <meta name="description" content="I vignaioli partner di Peter: Ar.Pe.Pe., Nino Negri, Rainoldi, Mamete Prevostini, Sandro Fay, Dirupi, Plozza, Conti Sertoli Salis e i grandi nomi d'Italia e di Francia. Storia, zona, stile e vini in carta." />
+  <meta name="keywords" content="vignaioli Valtellina, produttori vino, Ar.Pe.Pe., Nino Negri, Rainoldi, Mamete Prevostini, Sandro Fay, Dirupi, Gaja, Biondi-Santi, Krug, enoteca Sondrio" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="I Vignaioli · Enoteca Peter Food Wine & Bar" />
+  <meta property="og:description" content="I produttori della Valtellina e del mondo selezionati da Peter: storia, zona, stile e vini in carta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ============================================================
+       VIGNAIOLI — pagina autorità produttori
+       Variabili e classi base da styles.css. Dark bordeaux + oro.
+       ============================================================ */
+
+    /* ---------- HERO ---------- */
+    .vg-hero { position: relative; padding: clamp(132px, 17vw, 210px) 0 clamp(48px, 6vw, 78px); overflow: hidden; isolation: isolate; }
+    .vg-hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background:
+        radial-gradient(62% 78% at 22% 0%, rgba(160,25,22,0.22), transparent 68%),
+        radial-gradient(48% 60% at 92% 14%, rgba(203,162,79,0.10), transparent 64%);
+      pointer-events: none;
+    }
+    .vg-hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: repeating-linear-gradient(90deg, rgba(245,235,208,0.022) 0 1px, transparent 1px 52px);
+      mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+    }
+    .vg-hero .h1 { max-width: 15ch; }
+    .vg-hero .h1 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .vg-hero .lede { margin-top: 20px; }
+
+    .vg-hero-stats {
+      display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px);
+      margin-top: clamp(40px, 5vw, 60px); padding-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+    .vg-hs .n { font-size: clamp(34px, 4.4vw, 54px); font-weight: 200; letter-spacing: 0; line-height: 1; color: var(--fg); }
+    .vg-hs .n .u { font-family: var(--font-mono); font-size: 16px; color: var(--accent-2); margin-left: 5px; font-weight: 400; letter-spacing: 0; }
+    .vg-hs .l { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); margin-top: 12px; }
+
+    /* ---------- SECTION HEAD (locale) ---------- */
+    .vg-section-head { margin-bottom: clamp(30px, 4vw, 50px); max-width: 64ch; }
+    .vg-section-head h2 { font-size: clamp(28px, 4vw, 52px); font-weight: 300; letter-spacing: 0; margin-top: 18px; }
+    .vg-section-head h2 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .vg-section-head p { color: var(--fg-muted); max-width: 62ch; margin-top: 16px; line-height: 1.65; }
+
+    /* ---------- PHILOSOPHY ---------- */
+    .vg-philo-wrap { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .vg-philo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .vg-pcard {
+      background: var(--bg-3); border: 1px solid var(--border);
+      padding: clamp(28px, 3vw, 42px);
+      display: flex; flex-direction: column; gap: 16px;
+      transition: border-color .4s var(--ease), background .4s var(--ease);
+    }
+    .vg-pcard:hover { border-color: var(--border-gold); background: var(--bg-4); }
+    .vg-pseal {
+      width: 56px; height: 56px; flex-shrink: 0;
+    }
+    .vg-pseal svg { width: 100%; height: 100%; display: block; }
+    .vg-pcard h3 { font-size: 20px; font-weight: 500; letter-spacing: 0; }
+    .vg-pcard p { color: var(--fg-muted); font-size: 14.5px; line-height: 1.68; }
+    .vg-pcard p strong { color: var(--fg); font-weight: 500; }
+
+    /* ---------- PRODUCER CARDS (Valtellina) ---------- */
+    .vg-list { display: flex; flex-direction: column; gap: clamp(18px, 2.6vw, 28px); }
+    .vg-card {
+      display: grid; grid-template-columns: 188px 1fr; gap: clamp(22px, 3vw, 44px);
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px;
+      padding: clamp(26px, 3vw, 44px);
+      position: relative; overflow: hidden;
+      transition: border-color .4s var(--ease), transform .4s var(--ease);
+    }
+    .vg-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
+      opacity: 0; transition: opacity .4s var(--ease);
+    }
+    .vg-card:hover { border-color: var(--border-gold); transform: translateY(-2px); }
+    .vg-card:hover::before { opacity: 0.85; }
+
+    .vg-emblem { align-self: start; position: relative; }
+    .vg-emblem svg { width: 100%; height: auto; max-width: 188px; display: block; }
+
+    .vg-prod-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .vg-chip { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--fg-muted); }
+    .vg-chip.gold { border-color: var(--border-gold); color: var(--accent-2); }
+    .vg-name { font-size: clamp(27px, 3vw, 40px); font-weight: 300; letter-spacing: 0; line-height: 1.04; }
+    .vg-tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-2); letter-spacing: .05em; margin: 8px 0 16px; text-transform: uppercase; }
+    .vg-body p { color: var(--fg-muted); line-height: 1.68; font-size: 15px; }
+    .vg-body p + p { margin-top: 12px; }
+    .vg-facts { display: flex; flex-wrap: wrap; gap: clamp(20px, 3vw, 34px); margin: 20px 0; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .vg-fact .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--fg-dim); }
+    .vg-fact .v { font-size: 15px; margin-top: 4px; color: var(--fg); }
+    .vg-wines-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg-dim); margin-bottom: 11px; }
+    .vg-wines { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
+    .vg-wine-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 8px 14px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--border); color: var(--fg); transition: all .28s var(--ease); }
+    .vg-wine-pill:hover { border-color: var(--border-gold); background: var(--bg-4); }
+    .vg-wine-pill .pr { color: var(--accent-2); font-family: var(--font-mono); font-size: 12px; }
+    .vg-wine-pill.muted { color: var(--fg-muted); cursor: default; }
+    .vg-wine-pill.muted:hover { border-color: var(--border); background: var(--bg-3); }
+    .vg-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .vg-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; padding: 11px 19px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--fg); transition: all .35s var(--ease); }
+    .vg-btn:hover { border-color: var(--accent-2); color: var(--accent-2); gap: 12px; }
+    .vg-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .vg-btn.solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .vg-btn.solid:hover { background: var(--accent-2); border-color: var(--accent-2); color: var(--bg); }
+
+    /* ---------- WORLD / GROUP GRID (compatto) ---------- */
+    .vg-world-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .vg-world-card {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 28px; position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color .35s var(--ease), transform .35s var(--ease);
+    }
+    .vg-world-card:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+    .vg-world-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+    .vg-world-mono { width: 46px; height: 46px; flex-shrink: 0; }
+    .vg-world-mono svg { width: 100%; height: 100%; display: block; }
+    .vg-world-flag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-2); }
+    .vg-world-name { font-size: 23px; font-weight: 400; letter-spacing: 0; margin: 6px 0 3px; }
+    .vg-world-zone { font-size: 12.5px; color: var(--fg-dim); margin-bottom: 14px; font-family: var(--font-mono); letter-spacing: 0.02em; }
+    .vg-world-card p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.6; }
+    .vg-world-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 13px; color: var(--accent-2); align-self: flex-start; }
+    .vg-world-link:hover { gap: 10px; }
+    .vg-world-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* ---------- DISCLAIMER ---------- */
+    .age-disclaimer { border-top: 1px solid var(--border); background: var(--bg-2); padding: 30px var(--gutter); }
+    .age-disclaimer .inner { max-width: var(--container); margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+    .age-disclaimer .badge18 { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-gold); display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--accent-2); letter-spacing: 0.02em; }
+    .age-disclaimer p { color: var(--fg-dim); font-size: 13px; line-height: 1.65; max-width: 90ch; }
+    .age-disclaimer p strong { color: var(--fg-muted); font-weight: 500; }
+
+    @media (max-width: 980px) { .vg-world-grid { grid-template-columns: repeat(2, 1fr); } .vg-philo { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) {
+      .vg-card { grid-template-columns: 1fr; }
+      .vg-emblem { max-width: 148px; }
+      .vg-emblem svg { max-width: 148px; }
+    }
+    @media (max-width: 620px) {
+      .vg-world-grid { grid-template-columns: 1fr; }
+      .age-disclaimer .inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="vg-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><a href="enoteca.html">Enoteca</a><span class="sep">/</span><span>I Vignaioli</span></div>
+    <span class="eyebrow"><span class="dot"></span>LE MANI DIETRO OGNI BOTTIGLIA</span>
+    <h1 class="h1">I vignaioli<br/>che <em>scegliamo</em>.</h1>
+    <p class="lede">Dietro ogni etichetta della nostra cantina c'è una famiglia, una vigna, una storia. Peter conosce di persona i vignaioli della Valtellina e seleziona uno per uno i grandi nomi d'Italia e di Francia. Non compriamo marchi: scegliamo persone.</p>
+    <div class="vg-hero-stats reveal">
+      <div class="vg-hs">
+        <div class="n">8<span class="u">famiglie</span></div>
+        <div class="l">Vignaioli della Valtellina</div>
+      </div>
+      <div class="vg-hs">
+        <div class="n">6<span class="u">cru</span></div>
+        <div class="l">Sassella · Grumello · Inferno · Valgella</div>
+      </div>
+      <div class="vg-hs">
+        <div class="n">3<span class="u">paesi</span></div>
+        <div class="l">Italia · Francia · oltre</div>
+      </div>
+      <div class="vg-hs">
+        <div class="n">1<span class="u">criterio</span></div>
+        <div class="l">La mano del vignaiolo</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PHILOSOPHY · perché lavoriamo coi vignaioli -->
+<section class="vg-philo-wrap reveal">
+  <div class="wrap">
+    <div class="vg-section-head">
+      <span class="eyebrow"><span class="dot"></span>IL NOSTRO METODO</span>
+      <h2>Perché lavoriamo <em>coi vignaioli</em>.</h2>
+      <p>Un'enoteca vale quanto le persone che ci stanno dietro. Peter sceglie ogni produttore con tre domande in testa &mdash; le stesse che farebbe a un amico prima di sedersi a tavola.</p>
+    </div>
+    <div class="vg-philo">
+      <article class="vg-pcard">
+        <div class="vg-pseal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#cba24f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c-3.5 4-5 7-5 10a5 5 0 0 0 10 0c0-3-1.5-6-5-10z"/>
+            <path d="M9.5 12.5c.6 1 1.5 1.6 2.5 1.6"/>
+          </svg>
+        </div>
+        <h3>La mano, non il marchio</h3>
+        <p>Cerchiamo vini in cui si sente <strong>chi li ha fatti</strong>: la pendenza della vigna, la scelta dell'annata, la pazienza in cantina. Niente prodotti anonimi, solo firme riconoscibili.</p>
+      </article>
+      <article class="vg-pcard">
+        <div class="vg-pseal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#cba24f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 20h18"/>
+            <path d="M5 20V9l4-3 4 3v11"/>
+            <path d="M13 20V12l4-2.5 4 2.5v8"/>
+            <path d="M8.5 20v-4"/>
+          </svg>
+        </div>
+        <h3>Il territorio prima di tutto</h3>
+        <p>La Valtellina è casa nostra: i suoi <strong>terrazzamenti di Nebbiolo</strong> sono il cuore della carta. Da lì allarghiamo lo sguardo solo a chi racconta il proprio luogo con la stessa onestà.</p>
+      </article>
+      <article class="vg-pcard">
+        <div class="vg-pseal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#cba24f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>
+          </svg>
+        </div>
+        <h3>Un rapporto, non un listino</h3>
+        <p>Con molti vignaioli ci sentiamo, ci troviamo, assaggiamo le nuove annate prima che escano. Questo ci permette di portarti <strong>bottiglie vere, raccontate</strong> &mdash; non righe di catalogo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VALTELLINA PRODUCERS -->
+<section style="padding: clamp(56px,7vw,120px) 0 clamp(40px,5vw,72px);">
+  <div class="wrap">
+    <div class="vg-section-head">
+      <span class="eyebrow"><span class="dot"></span>IL CUORE &middot; LA VALTELLINA</span>
+      <h2>Le famiglie <em>della valle</em>.</h2>
+      <p>Otto realtà che fanno la viticoltura eroica del Nebbiolo di montagna, sui terrazzamenti scoscesi tra Sondrio, Chiuro, Teglio e Tirano. Sono i nostri vicini di casa &mdash; e i nostri partner.</p>
+    </div>
+    <div class="vg-list" id="vg-valtellina"><!-- popolato da JS --></div>
+  </div>
+</section>
+
+<!-- ITALIA — grandi firme -->
+<section class="wine-section alt" style="border-top:1px solid var(--border);">
+  <div class="wrap">
+    <div class="vg-section-head">
+      <span class="eyebrow"><span class="dot"></span>I GRANDI &middot; ITALIA</span>
+      <h2>Le firme <em>d'Italia</em>.</h2>
+      <p>Accanto alla Valtellina, Peter custodisce alcune delle case più leggendarie del vino italiano: dalle Langhe a Montalcino, dal Chianti alla Valpolicella. Pochi nomi, scelti con cura.</p>
+    </div>
+    <div class="vg-world-grid" id="vg-italia"><!-- popolato da JS --></div>
+  </div>
+</section>
+
+<!-- BOLLICINE & FRANCIA -->
+<section style="border-top:1px solid var(--border);">
+  <div class="wrap">
+    <div class="vg-section-head">
+      <span class="eyebrow"><span class="dot"></span>LE BOLLE &middot; ITALIA &amp; CHAMPAGNE</span>
+      <h2>Bollicine <em>&amp; Francia</em>.</h2>
+      <p>Dal metodo classico di montagna di Ferrari alle grandi maison della Champagne. Le bolle che apriamo per brindare &mdash; e qualche etichetta francese che vale il viaggio.</p>
+    </div>
+    <div class="vg-world-grid" id="vg-bolle"><!-- popolato da JS --></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>VUOI CONOSCERLI MEGLIO?</span>
+  <h2 class="h1">Una verticale,<br/>un <em>vignaiolo</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Organizziamo degustazioni guidate dedicate ai singoli produttori, con Peter a raccontarne la storia calice dopo calice.</p>
+  <div class="actions">
+    <a href="degustazioni.html" class="btn btn-primary">Scopri le degustazioni<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="enoteca.html" class="btn btn-ghost">Vai all'enoteca</a>
+  </div>
+</section>
+
+<!-- alcohol disclaimer -->
+<div class="age-disclaimer">
+  <div class="inner">
+    <div class="badge18">18+</div>
+    <p>La vendita di alcolici è vietata ai minori di 18 anni. <strong>Bevi responsabilmente.</strong> Le informazioni sui produttori hanno scopo divulgativo. Prezzi e disponibilità delle etichette in carta sono indicativi e possono variare.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Spedizione vini in tutta Italia.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="vignaioli.html">I Vignaioli</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="confronta.html">Confronta vini</a></li>
+        <li><a href="trova-vino.html">Trova il tuo vino</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Spedizioni</h5>
+      <ul>
+        <li><p>Gratis sopra &euro; 80</p></li>
+        <li><p>Altrimenti &euro; 9 assicurata</p></li>
+        <li><p>Consegna in 48&ndash;72 h</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Peter Food Wine &amp; Bar &middot; Sondrio &middot; Vendita vietata ai minori di 18 anni</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <span>P.IVA &middot; Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var VINI = window.PETER_VINI || [];
+  var euro = function (n) { return Number(n).toLocaleString('it-IT', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); };
+
+  // tutti i vini di una cantina, dal più economico
+  function winesByCantina(name) {
+    return VINI.filter(function (v) { return v.cantina === name; })
+      .sort(function (a, b) { return a.prezzo - b.prezzo; });
+  }
+  function find(id) { return VINI.find(function (v) { return v.id === id; }); }
+
+  /* ---- emblema / sigillo dei produttori della Valtellina ---- */
+  function emblem(initials, sub) {
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="Emblema ' + sub + '">' +
+      '<defs><radialGradient id="vgr" cx="50%" cy="42%" r="62%">' +
+        '<stop offset="0%" stop-color="rgba(200,162,88,0.10)"/>' +
+        '<stop offset="100%" stop-color="rgba(200,162,88,0)"/>' +
+      '</radialGradient></defs>' +
+      '<circle cx="100" cy="100" r="92" fill="url(#vgr)" stroke="#cba24f" stroke-width="1.5"/>' +
+      '<circle cx="100" cy="100" r="80" fill="none" stroke="rgba(200,162,88,0.30)" stroke-width="0.8"/>' +
+      // corona di tacche (sigillo)
+      '<g stroke="rgba(200,162,88,0.55)" stroke-width="1">' +
+        '<line x1="100" y1="9" x2="100" y2="17"/>' +
+        '<line x1="100" y1="183" x2="100" y2="191"/>' +
+        '<line x1="9" y1="100" x2="17" y2="100"/>' +
+        '<line x1="183" y1="100" x2="191" y2="100"/>' +
+      '</g>' +
+      // monogramma
+      '<text x="100" y="104" text-anchor="middle" font-family="Geist, sans-serif" font-size="40" fill="#cba24f" letter-spacing="2" font-weight="500">' + initials + '</text>' +
+      // tralcio stilizzato
+      '<path d="M70 122 Q100 134 130 122" fill="none" stroke="#a01916" stroke-width="1.4"/>' +
+      '<circle cx="100" cy="129" r="2.2" fill="#a01916"/>' +
+      '<text x="100" y="150" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.5" fill="#c4b08e" letter-spacing="1">' + sub + '</text>' +
+      '</svg>';
+  }
+
+  /* ---- monogramma compatto per Italia / Bollicine & Francia ---- */
+  function monogram(initials) {
+    return '<svg viewBox="0 0 48 48" role="img" aria-label="Monogramma ' + initials + '">' +
+      '<circle cx="24" cy="24" r="22" fill="none" stroke="rgba(200,162,88,0.42)" stroke-width="1.2"/>' +
+      '<circle cx="24" cy="24" r="17" fill="none" stroke="rgba(200,162,88,0.18)" stroke-width="0.7"/>' +
+      '<text x="24" y="29.5" text-anchor="middle" font-family="Geist, sans-serif" font-size="15" fill="#cba24f" letter-spacing="0.5" font-weight="500">' + initials + '</text>' +
+      '</svg>';
+  }
+
+  function initialsOf(name) {
+    return name.replace(/[^A-Za-zÀ-ÿ\s\.]/g, '').split(/\s+/)
+      .map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+  }
+
+  /* ============== VALTELLINA — profili editoriali ==============
+     'cantina' deve combaciare ESATTAMENTE con vini-data.js. */
+  var VALT = [
+    { cantina: "Ar.Pe.Pe.", initials: "AP", crest: "DAL 1860 · SONDRIO",
+      zona: "Sassella · Sondrio", fond: "1860", stile: "Classico · longevo", icona: true,
+      p1: "Ar.Pe.Pe. — acronimo di Arturo Pelizzatti Perego — è la cantina-icona della Valtellina, custode di uno stile fatto di pazienza estrema e lunghissimi affinamenti. Nessun legno nuovo, nessuna concessione alla moda: solo Nebbiolo di montagna lasciato evolvere con il tempo.",
+      p2: "I terrazzamenti di Sassella, sui versanti più vocati della valle, regalano vini di tensione, finezza e longevità straordinarie, amati dai sommelier di tutto il mondo." },
+    { cantina: "Nino Negri", initials: "NN", crest: "DAL 1897 · CHIURO",
+      zona: "Sforzato · Chiuro", fond: "1897", stile: "Storico · iconico", icona: true,
+      p1: "Fondata nel 1897 a Chiuro, Nino Negri è la cantina storica della Valtellina, custode del castello Quadrio e dei suoi fruttai. È la firma che ha portato in alto lo Sforzato 5 Stelle.",
+      p2: "Dalla potenza dello Sfursat al calore dell'Inferno, Nino Negri ha accompagnato il Nebbiolo di montagna sui tavoli di tutto il mondo, restando un riferimento della denominazione." },
+    { cantina: "Aldo Rainoldi", initials: "AR", crest: "DAL 1925 · CHIURO",
+      zona: "Sassella · Chiuro", fond: "1925", stile: "Classico · equilibrato",
+      p1: "La cantina Rainoldi, a Chiuro, è uno dei nomi storici della Valtellina, attiva dal 1925. Aldo Rainoldi ha saputo coniugare la tradizione del Nebbiolo di montagna con una visione moderna.",
+      p2: "Riferimento per Sassella, Grumello e soprattutto per lo Sforzato, affinato nei fruttai di Chiuro. Vini equilibrati e affidabili, costruiti per durare." },
+    { cantina: "Mamete Prevostini", initials: "MP", crest: "CASACLIMA · MESE",
+      zona: "Sforzato · Mese", fond: "1991", stile: "Sostenibile · moderno",
+      p1: "Mamete Prevostini, a Mese in Valchiavenna, è una delle realtà più dinamiche della valle e una delle prime cantine d'Italia certificate CasaClima per la sostenibilità.",
+      p2: "Tradizione del Nebbiolo di montagna e visione contemporanea convivono in ogni etichetta, dal cru di Sassella Sommarovina allo Sforzato Albareda. Eleganza alpina di oggi." },
+    { cantina: "Sandro Fay", initials: "SF", crest: "DAL 1973 · TEGLIO",
+      zona: "Valgella · Teglio", fond: "1973", stile: "Fine · territoriale",
+      p1: "L'azienda Sandro Fay, a Teglio, è il punto di riferimento per la Valgella, la sottozona più orientale e fresca della Valtellina. Oggi è guidata dai figli Marco ed Elena.",
+      p2: "Dai rossi di pronta beva ai cru affinati in barrique, Fay racconta la Valgella in tutte le sue sfumature, con vini di grande finezza e personalità." },
+    { cantina: "Dirupi", initials: "DI", crest: "DAL 2009 · PONTE",
+      zona: "Grumello · Ponte in V.", fond: "2009", stile: "Fresco · contemporaneo",
+      p1: "Dirupi nasce dall'intuizione di due giovani agronomi, Davide Fasolini e Pierpaolo Di Franco, che dal 2009 hanno recuperato vigneti terrazzati abbandonati sui versanti di Ponte in Valtellina.",
+      p2: "Il nome racconta la viticoltura eroica di questi pendii scoscesi. In pochi anni Dirupi è diventata simbolo di un Nebbiolo fresco e vibrante, riaccendendo i riflettori sulla valle." },
+    { cantina: "Plozza", initials: "PL", crest: "DAL 1919 · TIRANO",
+      zona: "Sassella · Tirano", fond: "1919", stile: "Storico · accessibile",
+      p1: "La casa Plozza, a Tirano, è una delle realtà storiche della Valtellina, attiva dal 1919 con radici anche oltre confine, nella vicina Svizzera.",
+      p2: "Una produzione ampia e affidabile, dallo storico Sassella Numero Uno alle Riserve, che ha portato il Nebbiolo di montagna su tante tavole a un prezzo sempre onesto." },
+    { cantina: "Conti Sertoli Salis", initials: "SS", crest: "DAL XVI SEC. · TIRANO",
+      zona: "Valt. Superiore · Tirano", fond: "XVI sec.", stile: "Nobile · elegante",
+      p1: "I Conti Sertoli Salis sono una delle più antiche e nobili casate della Valtellina, presenti a Tirano fin dal Cinquecento. Il palazzo di famiglia e le cantine storiche custodiscono secoli di tradizione.",
+      p2: "Dal Valtellina Superiore Corte della Meridiana ai vini più rari, Sertoli Salis unisce la finezza del Nebbiolo alla compostezza di una grande casata storica." }
+  ];
+
+  function pill(v) {
+    if (v.dettaglio) {
+      return '<a class="vg-wine-pill" href="' + v.dettaglio + '">' + v.nome + ' <span class="pr">€' + euro(v.prezzo) + '</span></a>';
+    }
+    return '<a class="vg-wine-pill" href="enoteca.html"><span>' + v.nome + '</span> <span class="pr">€' + euro(v.prezzo) + '</span></a>';
+  }
+
+  var html = VALT.map(function (p) {
+    var wines = winesByCantina(p.cantina);
+    var winesHtml = wines.length ? wines.map(pill).join('') : '<span class="vg-wine-pill muted">In arrivo in carta</span>';
+    var schedaTop = wines.find(function (w) { return w.dettaglio; });
+    return '<article class="vg-card reveal">' +
+      '<div class="vg-emblem">' + emblem(p.initials, p.crest) + '</div>' +
+      '<div class="vg-body">' +
+        '<div class="vg-prod-meta">' +
+          (p.icona ? '<span class="vg-chip gold">★ Icona della valle</span>' : '') +
+          '<span class="vg-chip">' + p.zona + '</span>' +
+        '</div>' +
+        '<h3 class="vg-name">' + p.cantina + '</h3>' +
+        '<div class="vg-tag">' + p.stile + '</div>' +
+        '<p>' + p.p1 + '</p><p>' + p.p2 + '</p>' +
+        '<div class="vg-facts">' +
+          '<div class="vg-fact"><div class="k">Zona</div><div class="v">' + p.zona + '</div></div>' +
+          '<div class="vg-fact"><div class="k">Dal</div><div class="v">' + p.fond + '</div></div>' +
+          '<div class="vg-fact"><div class="k">Stile</div><div class="v">' + p.stile + '</div></div>' +
+          '<div class="vg-fact"><div class="k">In carta</div><div class="v">' + wines.length + ' etichett' + (wines.length === 1 ? 'a' : 'e') + '</div></div>' +
+        '</div>' +
+        '<div class="vg-wines-label">I vini in carta</div>' +
+        '<div class="vg-wines">' + winesHtml + '</div>' +
+        '<div class="vg-actions">' +
+          (schedaTop ? '<a class="vg-btn solid" href="' + schedaTop.dettaglio + '">Scheda di punta<svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>' : '') +
+          '<a class="vg-btn" href="enoteca.html">Vedi nell\'enoteca<svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+  document.getElementById('vg-valtellina').innerHTML = html;
+
+  /* ============== ITALIA — grandi firme ============== */
+  var ITALIA = [
+    { id: 'gaja-barbaresco', flag: "Italia · Piemonte", zona: "Langhe — Barbaresco", desc: "Angelo Gaja, l'uomo che ha portato il Nebbiolo delle Langhe sull'Olimpo mondiale. Potenza ed eleganza in un vino da collezione." },
+    { id: 'giacosa-barolo', flag: "Italia · Piemonte", zona: "Langhe — Barolo", desc: "Il Barolo del leggendario Bruno Giacosa, maestro assoluto del Nebbiolo. Austero, nobile, costruito per sfidare i decenni." },
+    { id: 'biondi-santi-brunello', flag: "Italia · Toscana", zona: "Montalcino — Il Greppo", desc: "Dove è nato il Brunello: la tenuta in cui la famiglia Biondi Santi creò, nell'Ottocento, il primo Brunello di Montalcino. Un mito vivente." },
+    { id: 'antinori-tignanello', flag: "Italia · Toscana", zona: "Chianti — Supertuscan", desc: "La famiglia Antinori produce vino dal 1385. Con il Tignanello ha aperto la strada al fenomeno Supertuscan, cambiando la storia del vino italiano." },
+    { id: 'allegrini-amarone', flag: "Italia · Veneto", zona: "Valpolicella — Amarone", desc: "Una delle cantine simbolo della Valpolicella: calore e opulenza da uve appassite, nell'icona veneta dell'Amarone Classico." },
+    { id: 'masi-costasera-amarone', flag: "Italia · Veneto", zona: "Valpolicella — Amarone", desc: "Maestri dell'appassimento da generazioni, Masi è ambasciatrice dell'Amarone nel mondo. Profondità e calore di una grande casa veneta." }
+  ];
+
+  /* ============== BOLLICINE & FRANCIA ============== */
+  var BOLLE = [
+    { id: 'ferrari-perle', flag: "Italia · Trentino", zona: "Trento DOC — Metodo Classico", desc: "La maison Ferrari, metodo classico di montagna dalle Dolomiti dal 1902. La bollicina italiana per eccellenza, finezza e cremosità." },
+    { id: 'bellavista-alma-cuvee', flag: "Italia · Lombardia", zona: "Franciacorta", desc: "Bellavista, eleganza e ampiezza nel cuore della Franciacorta. Una delle firme più raffinate della bollicina lombarda." },
+    { id: 'ca-del-bosco-cuvee-prestige', flag: "Italia · Lombardia", zona: "Franciacorta", desc: "Ca' del Bosco, pioniera e icona della Franciacorta. Precisione, freschezza e un metodo quasi maniacale in cantina." },
+    { id: 'krug-grande-cuvee', flag: "Francia · Champagne", zona: "Reims — Maison Krug", desc: "La Grande Cuvée, assemblaggio di oltre 120 vini di più annate. L'apice assoluto dello Champagne, da collezione." },
+    { id: 'bollinger-special-cuvee', flag: "Francia · Champagne", zona: "Aÿ — Maison Bollinger", desc: "Potenza, dominanza di Pinot Nero e affinamento prolungato: lo stile inconfondibile di Bollinger, lo Champagne preferito di 007." },
+    { id: 'pol-roger-brut', flag: "Francia · Champagne", zona: "Épernay — Pol Roger", desc: "La maison amata dalla corona britannica e da Winston Churchill. Finezza ed equilibrio assoluti nel Brut Réserve." }
+  ];
+
+  function worldCard(w) {
+    var v = find(w.id);
+    if (!v) return '';
+    var href = v.dettaglio || 'enoteca.html';
+    var linkLabel = v.dettaglio ? 'Vai alla scheda' : 'Trova nell\'enoteca';
+    return '<article class="vg-world-card reveal">' +
+      '<div class="vg-world-top">' +
+        '<div>' +
+          '<div class="vg-world-flag">' + w.flag + '</div>' +
+          '<h3 class="vg-world-name">' + v.cantina + '</h3>' +
+        '</div>' +
+        '<div class="vg-world-mono" aria-hidden="true">' + monogram(initialsOf(v.cantina)) + '</div>' +
+      '</div>' +
+      '<div class="vg-world-zone">' + w.zona + ' · da € ' + euro(v.prezzo) + '</div>' +
+      '<p>' + w.desc + '</p>' +
+      '<a class="vg-world-link" href="' + href + '">' + linkLabel + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>' +
+    '</article>';
+  }
+
+  document.getElementById('vg-italia').innerHTML = ITALIA.map(worldCard).join('');
+  document.getElementById('vg-bolle').innerHTML = BOLLE.map(worldCard).join('');
+
+  /* ---- osservatore reveal per le card iniettate ---- */
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

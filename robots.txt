@@ -1,0 +1,13 @@
+# Peter Food & Wine — Sondrio
+# robots.txt
+
+User-agent: *
+Allow: /
+
+# Risorse tecniche non utili in indice
+Disallow: /service-worker.js
+Disallow: /manifest.json
+Disallow: /assets/img/_candidates/
+
+# Sitemap
+Sitemap: https://www.peterfoodwine.it/sitemap.xml

@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Cantina · 500 etichette, 80 della valle — Peter Food Wine & Bar · Sondrio</title>
+  <meta name="description" content="La cantina di Peter Food Wine & Bar: 500 etichette di cui 80 valtellinesi. Le cinque sottozone del Nebbiolo di montagna — Sassella, Grumello, Inferno, Valgella, Maroggia — lo Sforzato di Valtellina e i criteri di selezione di Peter Silvestri, sommelier AIS. Via Stelvio 51, Sondrio." />
+  <meta name="keywords" content="cantina Sondrio, vini Valtellina, Sassella, Grumello, Inferno, Valgella, Maroggia, Sforzato di Valtellina, Sfursat, Nebbiolo Chiavennasca, enoteca Sondrio, Peter Food Wine" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="La Cantina di Peter — 500 etichette, 80 della valle · Sondrio" />
+  <meta property="og:description" content="Le cinque sottozone della Valtellina, lo Sforzato e i criteri di selezione di Peter Silvestri, sommelier AIS. 500 etichette nel cuore di Sondrio." />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ====== la-cantina · stili di pagina (scoped, nessuna modifica al sistema) ====== */
+
+    /* intro racconto */
+    .cantina-intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+    .cantina-intro .lead-q { font-family: var(--font-jp); font-weight: 300; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.32; letter-spacing: 0; color: var(--fg); }
+    .cantina-intro .lead-q em { font-style: normal; color: var(--accent-2); }
+    .cantina-intro .body p { color: var(--fg-muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.7; font-weight: 300; }
+    .cantina-intro .body p + p { margin-top: 18px; }
+    .cantina-intro .body strong { color: var(--fg); font-weight: 500; }
+    @media (max-width: 880px) { .cantina-intro { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* mappa sottozone — i cru */
+    .cru-map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; }
+    .cru {
+      position: relative; padding: 34px 26px 30px; min-height: 320px;
+      background: var(--bg-3); border: 1px solid var(--border); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: background 0.5s var(--ease), border-color 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .cru:hover { background: var(--bg-4); border-color: var(--border-gold); transform: translateY(-4px); }
+    .cru::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+    .cru:hover::before { transform: scaleX(1); }
+    .cru .cru-idx { font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.12em; }
+    .cru .cru-name { font-size: 25px; font-weight: 300; letter-spacing: 0; margin: 16px 0 6px; }
+    .cru .cru-ha { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 16px; }
+    .cru .cru-desc { font-size: 13.5px; color: var(--fg-muted); line-height: 1.6; margin-top: auto; }
+    .cru .cru-note { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    @media (max-width: 1100px) { .cru-map { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .cru-map { grid-template-columns: 1fr; } .cru { min-height: 0; } }
+
+    /* nastro valle (mappa lineare orientata est→ovest) */
+    .valle-strip { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 28px; }
+    .valle-strip .vs-seg { flex: 1; padding: 18px 16px; border-right: 1px solid var(--border); background: var(--bg-2); position: relative; transition: background 0.4s var(--ease); }
+    .valle-strip .vs-seg:last-child { border-right: none; }
+    .valle-strip .vs-seg:hover { background: var(--bg-3); }
+    .valle-strip .vs-seg .vs-name { font-size: 14px; color: var(--fg); font-weight: 400; }
+    .valle-strip .vs-seg .vs-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); display: block; margin-top: 4px; }
+    .valle-axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-dim); margin-top: 12px; }
+    @media (max-width: 760px) { .valle-strip { flex-wrap: wrap; } .valle-strip .vs-seg { flex: 1 1 40%; border-bottom: 1px solid var(--border); } }
+
+    /* sforzato feature */
+    .sforzato { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+    .sforzato .sf-steps { display: flex; flex-direction: column; gap: 0; }
+    .sforzato .sf-step { display: grid; grid-template-columns: 56px 1fr; gap: 22px; padding: 22px 0; border-top: 1px solid var(--border); align-items: start; }
+    .sforzato .sf-step:last-child { border-bottom: 1px solid var(--border); }
+    .sforzato .sf-step .sf-n { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; color: var(--accent-2); padding-top: 3px; }
+    .sforzato .sf-step h4 { font-size: 18px; font-weight: 400; margin-bottom: 6px; letter-spacing: 0; }
+    .sforzato .sf-step p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; max-width: 46ch; }
+    @media (max-width: 880px) { .sforzato { grid-template-columns: 1fr; gap: 36px; } }
+
+    /* criteri selezione */
+    .criteri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .criterio {
+      padding: 38px 30px 34px; background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .criterio:hover { background: var(--bg-3); border-color: var(--border-gold); }
+    .criterio .cr-ico { width: 42px; height: 42px; color: var(--accent-2); }
+    .criterio .cr-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .criterio h3 { font-size: 21px; font-weight: 300; letter-spacing: 0; }
+    .criterio p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+    @media (max-width: 880px) { .criteri { grid-template-columns: 1fr; } }
+
+    /* numeri della cantina */
+    .cantina-numbers { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+    .cn { padding: 30px 22px 26px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .cn .n { font-size: clamp(34px, 4vw, 50px); font-weight: 200; letter-spacing: 0; line-height: 1; color: var(--fg); }
+    .cn .n .u { font-size: 15px; color: var(--accent-2); font-family: var(--font-mono); margin-left: 5px; }
+    .cn .l { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-top: 14px; }
+    @media (max-width: 880px) { .cantina-numbers { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 480px) { .cantina-numbers { grid-template-columns: repeat(2, 1fr); } }
+
+    /* nastro statistiche nell'hero */
+    .hero-stats { display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 56px); margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .hero-stats .hs { display: flex; flex-direction: column; gap: 7px; }
+    .hero-stats .hs .v { font-size: clamp(26px, 3vw, 38px); font-weight: 200; letter-spacing: 0; line-height: 1; color: var(--fg); }
+    .hero-stats .hs .v .u { font-size: 13px; color: var(--accent-2); font-family: var(--font-mono); margin-left: 5px; }
+    .hero-stats .hs .l { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); }
+    @media (max-width: 520px) { .hero-stats { gap: 24px 32px; } }
+
+    /* ====== ripartizione della carta — barre in CSS (no immagini) ====== */
+    .cellar-breakdown { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(36px, 6vw, 84px); align-items: center; }
+    @media (max-width: 880px) { .cellar-breakdown { grid-template-columns: 1fr; gap: 36px; } }
+    .cb-aside .lede { margin-top: 18px; }
+    .cb-legend { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .cb-legend .li { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--fg-muted); }
+    .cb-legend .sw { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+    .cb-bars { display: flex; flex-direction: column; gap: 4px; }
+    .cb-row {
+      position: relative; display: grid; grid-template-columns: 168px 1fr auto; gap: 22px; align-items: center;
+      padding: 20px 22px; background: var(--bg-3); border: 1px solid var(--border);
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .cb-row:hover { background: var(--bg-4); border-color: var(--border-gold); }
+    .cb-row .cb-label { display: flex; flex-direction: column; gap: 4px; }
+    .cb-row .cb-name { font-size: 16px; font-weight: 400; color: var(--fg); letter-spacing: 0; }
+    .cb-row .cb-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--fg-dim); }
+    .cb-track { position: relative; height: 8px; border-radius: 100px; background: rgba(245,235,208,0.06); overflow: hidden; }
+    .cb-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 100px; transition: width 1.3s var(--ease); }
+    .reveal.in .cb-fill { width: var(--w); }
+    .cb-row .cb-val { font-family: var(--font-mono); font-size: 14px; color: var(--fg); font-weight: 500; white-space: nowrap; }
+    .cb-row .cb-val .pct { color: var(--fg-dim); font-size: 11px; margin-left: 6px; }
+    .cb-fill.f-valle { background: linear-gradient(90deg, var(--accent), #d8403c); }
+    .cb-fill.f-italia { background: linear-gradient(90deg, #8a3a1c, var(--accent-2)); }
+    .cb-fill.f-bolle { background: linear-gradient(90deg, var(--accent-2), var(--accent-2-bright)); }
+    .cb-fill.f-mondo { background: linear-gradient(90deg, #5a3f6b, #9a7bb0); }
+    .sw.f-valle { background: var(--accent); } .sw.f-italia { background: var(--accent-2); }
+    .sw.f-bolle { background: var(--accent-2-bright); } .sw.f-mondo { background: #9a7bb0; }
+    @media (max-width: 600px) { .cb-row { grid-template-columns: 1fr auto; gap: 8px 16px; padding: 16px 16px; } .cb-row .cb-track { grid-column: 1 / -1; order: 3; } }
+
+    /* ====== conservazione & servizio ====== */
+    .serve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 880px) { .serve-grid { grid-template-columns: 1fr; } }
+    .serve-card {
+      padding: 36px 30px 32px; background: var(--bg-3); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 16px;
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .serve-card:hover { background: var(--bg-4); border-color: var(--border-gold); }
+    .serve-card .sc-ico { width: 40px; height: 40px; color: var(--accent-2); }
+    .serve-card .sc-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .serve-card h3 { font-size: 20px; font-weight: 300; letter-spacing: 0; }
+    .serve-card p { font-size: 14px; color: var(--fg-muted); line-height: 1.65; }
+    .serve-card p strong { color: var(--fg); font-weight: 500; }
+
+    /* tabella temperature di servizio */
+    .temps { display: grid; gap: 4px; margin-top: 36px; }
+    .temp-row {
+      display: grid; grid-template-columns: 1fr 120px 1.4fr; gap: 24px; align-items: center;
+      padding: 18px 24px; background: var(--bg-2); border: 1px solid var(--border);
+      transition: background 0.35s var(--ease);
+    }
+    .temp-row:hover { background: var(--bg-3); }
+    .temp-row .t-type { font-size: 15px; color: var(--fg); font-weight: 400; }
+    .temp-row .t-deg { font-family: var(--font-mono); font-size: 15px; color: var(--accent-2); font-weight: 500; letter-spacing: 0.02em; }
+    .temp-row .t-note { font-size: 13px; color: var(--fg-muted); line-height: 1.5; }
+    .temp-row.is-head { background: transparent; border: none; padding-bottom: 8px; }
+    .temp-row.is-head span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-dim); }
+    @media (max-width: 680px) { .temp-row { grid-template-columns: 1fr auto; gap: 6px 16px; } .temp-row .t-note { grid-column: 1 / -1; } .temp-row.is-head { display: none; } }
+
+    /* ====== dalla cantina al calice — 3 vie ====== */
+    .vie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 880px) { .vie { grid-template-columns: 1fr; } }
+    .via {
+      position: relative; padding: 38px 32px 34px; background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px; overflow: hidden;
+      transition: background 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .via:hover { background: var(--bg-3); border-color: var(--border-gold); transform: translateY(-4px); }
+    .via::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+    .via:hover::before { transform: scaleX(1); }
+    .via .via-n { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); }
+    .via .via-ico { width: 44px; height: 44px; color: var(--accent-2); margin: 6px 0 4px; }
+    .via .via-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .via h3 { font-size: 24px; font-weight: 300; letter-spacing: 0; }
+    .via p { font-size: 14px; color: var(--fg-muted); line-height: 1.65; flex: 1; }
+    .via p strong { color: var(--fg); font-weight: 500; }
+    .via .via-link { margin-top: 8px; }
+
+    /* disclaimer 18+ */
+    .age-note {
+      max-width: var(--container); margin: 0 auto; padding: 22px var(--gutter) 0;
+      display: flex; align-items: center; gap: 14px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim);
+    }
+    .age-note .badge { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--border-gold); border-radius: 50%; color: var(--accent-2); font-size: 11px; letter-spacing: 0; flex-shrink: 0; }
+    .age-note p { line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="hero hero-art" style="min-height: 88svh;">
+  <div class="hero-cellar" aria-hidden="true">
+    <div class="rack">
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+      <div class="bcol"><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+      <div class="bcol"><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div></div>
+      <div class="bcol"><div class="btl"></div><div class="btl gold"></div><div class="btl"></div><div class="btl"></div><div class="btl gold"></div></div>
+    </div>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><a href="omakase.html">Carta vini</a><span class="sep">/</span><span>La cantina</span></div>
+      <span class="eyebrow"><span class="dot"></span>LA CANTINA · IL RACCONTO</span>
+    </div>
+    <h1 class="display reveal in">
+      Cinquecento<br/>etichette.<br/><em>Ottanta</em> della valle.
+    </h1>
+    <p class="lede reveal in" style="max-width: 58ch;">
+      La cantina di Peter parte da casa e arriva fino alla Borgogna. Il cuore sono le ottanta etichette della Valtellina — il Nebbiolo di montagna nelle sue cinque sottozone — poi le bollicine, l'Italia dei grandi rossi e una piccola Francia di vignaiolo. Qui il racconto di come è nata, e di come la scegliamo.
+    </p>
+    <div class="hero-stats reveal in">
+      <div class="hs"><div class="v"><span data-count="500">500</span><span class="u">etichette</span></div><div class="l">In carta</div></div>
+      <div class="hs"><div class="v"><span data-count="80">80</span><span class="u">valle</span></div><div class="l">Valtellinesi</div></div>
+      <div class="hs"><div class="v"><span data-count="5">5</span><span class="u">cru</span></div><div class="l">Sottozone DOCG</div></div>
+      <div class="hs"><div class="v"><span data-count="30">30</span><span class="u">al calice</span></div><div class="l">Sempre alla mescita</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Sassella</span><span class="sep">·</span>
+    <span>Grumello</span><span class="sep">·</span>
+    <span>Inferno</span><span class="sep">·</span>
+    <span>Valgella</span><span class="sep">·</span>
+    <span>Maroggia</span><span class="sep">·</span>
+    <span>Sforzato di Valtellina</span><span class="sep">·</span>
+    <span>Nebbiolo Chiavennasca</span><span class="sep">·</span>
+    <span>Sassella</span><span class="sep">·</span>
+    <span>Grumello</span><span class="sep">·</span>
+    <span>Inferno</span><span class="sep">·</span>
+    <span>Valgella</span><span class="sep">·</span>
+    <span>Maroggia</span><span class="sep">·</span>
+    <span>Sforzato di Valtellina</span><span class="sep">·</span>
+    <span>Nebbiolo Chiavennasca</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- COME È NATA / FILOSOFIA -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME È NATA · 01</span>
+        <h2 class="h2" style="margin-top: 20px;">Ottanta bottiglie,<br/>poi cinquecento.</h2>
+      </div>
+      <p class="lede">Nel 2015 la cantina di Peter era una parete sola. Oggi è una mappa che parte dalla costiera retica e arriva fino alla Mosella. Non è cresciuta per accumulo, ma per incontri.</p>
+    </div>
+
+    <div class="cantina-intro reveal">
+      <div>
+        <p class="lead-q">«Una cantina non si compra. <em>Si cammina</em> — vigna per vigna, finché non trovi il vino che racconta chi l'ha fatto.»</p>
+        <div class="quote-block" style="margin-top: 28px; padding: 20px 0 4px 26px; border-left: 1px solid var(--border-gold);">
+          <cite style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-muted); font-style: normal;">— Pietro "Peter" Silvestri, oste &amp; sommelier AIS</cite>
+        </div>
+      </div>
+      <div class="body">
+        <p>Peter ha aperto in Via Stelvio con la moglie Arianna e una manciata di etichette: i Sassella e gli Inferno delle cantine che già conosceva per nome, qualche bolla per l'aperitivo, due rossi importanti per le sere grandi. Le prime <strong>ottanta bottiglie</strong> stavano in un'unica scaffalatura dietro al bancone.</p>
+        <p>Undici anni dopo la carta conta <strong>cinquecento etichette</strong>. La differenza non l'hanno fatta i cataloghi dei distributori, ma le <strong>tre vendemmie all'anno</strong> che Peter passa in giro per la valle: la stretta di mano in cantina, il calice bevuto dove il vino nasce, la cassetta caricata in macchina di persona. Ogni vino della carta è stato bevuto prima di entrare in cantina.</p>
+        <p>Il rapporto con i vignaioli valtellinesi è il filo che tiene insieme tutto. Molti dei produttori in carta — i nomi storici come <strong>ARPEPE, Nino Negri, Rainoldi, Mamete Prevostini</strong>, accanto ai piccoli come <strong>Dirupi, Sandro Fay</strong> — Peter li chiama per nome. Quando un'annata è difficile, lo sa prima di aprirla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LE 5 ZONE — I CRU -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>LE CINQUE SOTTOZONE · 02</span>
+        <h2 class="h2" style="margin-top: 20px;">Cinque cru,<br/>un solo vitigno.</h2>
+      </div>
+      <p class="lede">La Valtellina del vino è una costiera esposta a sud sul versante retico, dove il Nebbiolo — qui chiamato <strong style="color:var(--fg);font-weight:500;">Chiavennasca</strong> — cresce su terrazzamenti di pietra a secco. Cinque sottozone DOCG, da est verso ovest, ognuna con un carattere diverso. È la base della nostra carta valtellinese.</p>
+    </div>
+
+    <div class="cru-map reveal">
+
+      <div class="cru">
+        <div class="cru-idx">CRU · 01</div>
+        <div class="cru-name">Maroggia</div>
+        <div class="cru-ha">La più piccola</div>
+        <div class="cru-desc">La sottozona più orientale e più piccola, riconosciuta solo nel 2002. Suoli sabbiosi e ben drenati: vini eleganti, dal frutto nitido e dai tannini fini. Una rarità anche in carta.</div>
+        <div class="cru-note">Berbenno · esposizione sud</div>
+      </div>
+
+      <div class="cru">
+        <div class="cru-idx">CRU · 02</div>
+        <div class="cru-name">Sassella</div>
+        <div class="cru-ha">Il più nobile</div>
+        <div class="cru-desc">Il cuore storico, sui terrazzamenti scoscesi attorno al santuario. Suoli minerali e poveri: dà i Nebbiolo più longevi e austeri, di grande finezza. È il cru dei grandi affinamenti.</div>
+        <div class="cru-note">Sondrio · roccia &amp; sole</div>
+      </div>
+
+      <div class="cru">
+        <div class="cru-idx">CRU · 03</div>
+        <div class="cru-name">Grumello</div>
+        <div class="cru-ha">L'equilibrato</div>
+        <div class="cru-desc">Attorno al castello di Grumello, alle porte di Sondrio. Vini equilibrati e armonici, di media struttura, con frutto rosso e una balsamicità tipica. Il più immediato da bere giovane.</div>
+        <div class="cru-note">Montagna in Valtellina</div>
+      </div>
+
+      <div class="cru">
+        <div class="cru-idx">CRU · 04</div>
+        <div class="cru-name">Inferno</div>
+        <div class="cru-ha">Il più caldo</div>
+        <div class="cru-desc">Il nome dice tutto: la conca più calda e ripida della valle, dove la pietra trattiene il sole. Vini potenti, caldi, di grande concentrazione. Pochi ettari, rese minime, fatica estrema.</div>
+        <div class="cru-note">Poggiridenti · calore</div>
+      </div>
+
+      <div class="cru">
+        <div class="cru-idx">CRU · 05</div>
+        <div class="cru-name">Valgella</div>
+        <div class="cru-ha">Il più esteso</div>
+        <div class="cru-desc">La sottozona più ampia, a est verso Teglio. Suoli più freschi e quote leggermente superiori: vini fragranti, snelli e profumati, dal sorso scorrevole. Spesso il più gastronomico.</div>
+        <div class="cru-note">Chiuro · Teglio · freschezza</div>
+      </div>
+
+    </div>
+
+    <!-- nastro orientamento valle -->
+    <div class="valle-strip reveal">
+      <div class="vs-seg"><span class="vs-name">Maroggia</span><span class="vs-tag">Berbenno</span></div>
+      <div class="vs-seg"><span class="vs-name">Sassella</span><span class="vs-tag">Sondrio</span></div>
+      <div class="vs-seg"><span class="vs-name">Grumello</span><span class="vs-tag">Montagna</span></div>
+      <div class="vs-seg"><span class="vs-name">Inferno</span><span class="vs-tag">Poggiridenti</span></div>
+      <div class="vs-seg"><span class="vs-name">Valgella</span><span class="vs-tag">Chiuro · Teglio</span></div>
+    </div>
+    <div class="valle-axis reveal">
+      <span>← Ovest · verso il lago</span>
+      <span>Versante retico · esposizione sud</span>
+      <span>Est · verso Tirano →</span>
+    </div>
+
+    <div class="reveal" style="margin-top: 40px;">
+      <a href="magazine.html" class="btn-link">Approfondisci le sottozone sul Magazine<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- LO SFORZATO -->
+<section>
+  <div class="wrap">
+    <div class="split reveal">
+      <div class="media">
+        <div class="scene scene-barrel" role="img" aria-label="Botte di affinamento dello Sforzato di Valtellina">
+          <div class="barrel"><div class="stave"></div></div>
+          <div class="grain"></div><div class="vign"></div>
+          <span class="scene-cap">Sforzato · 100 giorni di appassimento</span>
+        </div>
+      </div>
+      <div class="content">
+        <span class="eyebrow"><span class="dot"></span>IL GRANDE ROSSO · 03</span>
+        <h2 class="h2">Sforzato.<br/>Il Nebbiolo<br/>che riposa.</h2>
+        <p class="lede mt-4">Lo <strong style="color:var(--fg);font-weight:500;">Sforzato di Valtellina</strong> — Sfursat in dialetto — è il grande rosso da uve appassite della valle. È stato il <strong style="color:var(--fg);font-weight:500;">primo vino secco d'Italia a ottenere la DOCG</strong>: non un passito dolce, ma un rosso da meditazione, potente e caldo, dove la concentrazione nasce dall'attesa, non dallo zucchero.</p>
+
+        <div class="sforzato" style="display:block; margin-top: 28px;">
+          <div class="sf-steps">
+            <div class="sf-step">
+              <div class="sf-n">01</div>
+              <div><h4>Vendemmia &amp; scelta</h4><p>Si raccolgono solo i grappoli più sani e spargoli delle migliori sottozone, già pensando all'appassimento.</p></div>
+            </div>
+            <div class="sf-step">
+              <div class="sf-n">02</div>
+              <div><h4>Appassimento · ~100 giorni</h4><p>Le uve riposano nei <em>fruttai</em> ventilati fino a inizio inverno, perdendo fino al 40% del peso in acqua e concentrando zuccheri e aromi.</p></div>
+            </div>
+            <div class="sf-step">
+              <div class="sf-n">03</div>
+              <div><h4>Vinificazione &amp; legno</h4><p>Pigiatura a dicembre, fermentazione lenta, poi lungo affinamento in legno. Ne esce un rosso da 14-16% vol., di grande struttura.</p></div>
+            </div>
+            <div class="sf-step">
+              <div class="sf-n">04</div>
+              <div><h4>Al calice, da Peter</h4><p>In carta i grandi nomi — il "5 Stelle" di Nino Negri, gli Sforzato di Rainoldi e Mamete Prevostini. Lo serviamo con i formaggi stagionati e il brasato.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <a href="omakase.html" class="btn-link mt-6">Gli Sforzato in carta<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME SELEZIONIAMO -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME SELEZIONIAMO · 04</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre criteri,<br/>mai negoziabili.</h2>
+      </div>
+      <p class="lede">«Il vino è uno strumento — sono la cena, le persone, la sera, a decidere se è un buon vino.» Detto questo, prima che un'etichetta entri in carta, deve passare tre filtri. Sempre nello stesso ordine.</p>
+    </div>
+
+    <div class="criteri reveal">
+
+      <div class="criterio">
+        <div class="cr-ico"><svg viewBox="0 0 48 48"><path d="M24 4l4 8 9 1-6.5 6.5L32 38l-8-4-8 4 1.5-18.5L11 13l9-1z"/></svg></div>
+        <h3>Il territorio prima del nome</h3>
+        <p>Cerchiamo vini che sappiano di dove nascono: il Nebbiolo di montagna, il calcare di un cru, l'altitudine di un vigneto. Un'etichetta famosa che potrebbe venire da ovunque non ci interessa. Ottanta posti in carta parlano valtellinese.</p>
+      </div>
+
+      <div class="criterio">
+        <div class="cr-ico"><svg viewBox="0 0 48 48"><path d="M14 42V18l10-8 10 8v24"/><path d="M8 42h32M20 42v-8h8v8"/><path d="M19 22h3M26 22h3"/></svg></div>
+        <h3>Piccoli produttori, persone vere</h3>
+        <p>Preferiamo le cantine a misura d'uomo, dove chi fa il vino lo firma e risponde al telefono. Accanto ai grandi storici della valle teniamo i vignaioli giovani — Dirupi, Sandro Fay — che stanno riscrivendo la Valtellina terrazzo per terrazzo.</p>
+      </div>
+
+      <div class="criterio">
+        <div class="cr-ico"><svg viewBox="0 0 48 48"><path d="M24 6c-6 8-10 14-10 21a10 10 0 0 0 20 0c0-7-4-13-10-21z"/><path d="M24 38c-3 0-5-2-5-5"/></svg></div>
+        <h3>Lavoro pulito in vigna</h3>
+        <p>Diamo precedenza a chi lavora in <strong>biologico</strong> o con un'agricoltura rispettosa, con basse rese e poca chimica. Non è un bollino da esibire: è il modo più sicuro per avere, nel calice, un vino che racconta l'annata invece di nasconderla.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- I NUMERI DELLA CANTINA -->
+<section style="padding-top: 0;">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom: 40px;">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>LA CANTINA IN NUMERI · 05</span>
+        <h2 class="h2" style="margin-top: 20px;">Cinquecento,<br/>in dettaglio.</h2>
+      </div>
+      <p class="lede">La carta in cifre. Trenta etichette sono sempre disponibili al calice, e cambiano ogni due settimane; ogni vino al calice è anche in bottiglia, con il 15% di sconto da asporto.</p>
+    </div>
+
+    <div class="cantina-numbers reveal">
+      <div class="cn"><div class="n"><span data-count="500">500</span><span class="u">tot</span></div><div class="l">Etichette in carta</div></div>
+      <div class="cn"><div class="n"><span data-count="80">80</span><span class="u">valle</span></div><div class="l">Valtellinesi</div></div>
+      <div class="cn"><div class="n"><span data-count="140">140</span><span class="u">bolle</span></div><div class="l">Bollicine</div></div>
+      <div class="cn"><div class="n"><span data-count="180">180</span><span class="u">IT</span></div><div class="l">Resto d'Italia</div></div>
+      <div class="cn"><div class="n"><span data-count="100">100</span><span class="u">FR</span></div><div class="l">Francia &amp; estero</div></div>
+      <div class="cn"><div class="n"><span data-count="12">12</span><span class="u">flight</span></div><div class="l">Verticali storiche</div></div>
+    </div>
+
+    <div class="proof-row reveal" style="margin-top: 40px; justify-content: center;">
+      <div class="proof-pill"><span class="g-star">★</span> <strong>30 vini</strong> al calice, sempre</div>
+      <div class="proof-pill"><strong>−15%</strong> sulla bottiglia da asporto</div>
+      <div class="proof-pill"><strong>12 verticali</strong> per le degustazioni guidate</div>
+    </div>
+  </div>
+</section>
+
+<!-- LA CARTA PER AREA — BARRE CSS -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="cellar-breakdown reveal">
+      <div class="cb-aside">
+        <span class="eyebrow"><span class="dot"></span>LA CARTA PER AREA · 06</span>
+        <h2 class="h2" style="margin-top: 20px;">Da dove<br/>vengono.</h2>
+        <p class="lede">La Valtellina è il cuore, ma non è tutto. Attorno alle ottanta etichette di casa si stringe l'Italia dei grandi rossi, una fascia ampia di bollicine e una piccola selezione del mondo. Ecco come si distribuiscono le cinquecento.</p>
+        <div class="cb-legend">
+          <div class="li"><span class="sw f-valle"></span>Valtellina — Nebbiolo di montagna &amp; Sforzato</div>
+          <div class="li"><span class="sw f-italia"></span>Resto d'Italia — Piemonte, Toscana, Alto Adige…</div>
+          <div class="li"><span class="sw f-bolle"></span>Bollicine — Trento DOC, Franciacorta, Champagne</div>
+          <div class="li"><span class="sw f-mondo"></span>Francia &amp; mondo — Borgogna, Rodano, oltre</div>
+        </div>
+      </div>
+
+      <div class="cb-bars">
+        <div class="cb-row">
+          <div class="cb-label"><span class="cb-name">Valtellina</span><span class="cb-sub">Sassella · Inferno · Sforzato</span></div>
+          <div class="cb-track"><div class="cb-fill f-valle" style="--w: 100%;"></div></div>
+          <div class="cb-val">80<span class="pct">16%</span></div>
+        </div>
+        <div class="cb-row">
+          <div class="cb-label"><span class="cb-name">Resto d'Italia</span><span class="cb-sub">Grandi rossi &amp; bianchi</span></div>
+          <div class="cb-track"><div class="cb-fill f-italia" style="--w: 100%;"></div></div>
+          <div class="cb-val">180<span class="pct">36%</span></div>
+        </div>
+        <div class="cb-row">
+          <div class="cb-label"><span class="cb-name">Bollicine</span><span class="cb-sub">Metodo classico &amp; Champagne</span></div>
+          <div class="cb-track"><div class="cb-fill f-bolle" style="--w: 78%;"></div></div>
+          <div class="cb-val">140<span class="pct">28%</span></div>
+        </div>
+        <div class="cb-row">
+          <div class="cb-label"><span class="cb-name">Francia &amp; mondo</span><span class="cb-sub">Borgogna, Rodano, oltre</span></div>
+          <div class="cb-track"><div class="cb-fill f-mondo" style="--w: 56%;"></div></div>
+          <div class="cb-val">100<span class="pct">20%</span></div>
+        </div>
+        <div class="cb-row">
+          <div class="cb-label"><span class="cb-name">Dolci &amp; da meditazione</span><span class="cb-sub">Passiti, Sforzato, fortificati</span></div>
+          <div class="cb-track"><div class="cb-fill f-italia" style="--w: 24%;"></div></div>
+          <div class="cb-val">~40<span class="pct">trasv.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSERVAZIONE & SERVIZIO -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>CONSERVAZIONE &amp; SERVIZIO · 07</span>
+        <h2 class="h2" style="margin-top: 20px;">Custodite<br/>come si deve.</h2>
+      </div>
+      <p class="lede">Un grande vino si rovina in fretta se conservato male. Per questo la cantina vera — quella delle bottiglie d'attesa — vive lontano dalla sala, a temperatura e umidità costanti. In sala arriva solo ciò che è pronto per il calice.</p>
+    </div>
+
+    <div class="serve-grid reveal">
+      <div class="serve-card">
+        <div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M10 3v9.5a3.5 3.5 0 1 0 4 0V3z"/><path d="M10 7h4"/><path d="M12 16v3"/></svg></div>
+        <h3>Temperatura costante</h3>
+        <p>La cantina di affinamento resta tra i <strong>12 e i 14 °C</strong> tutto l'anno, al riparo dagli sbalzi. È la condizione che permette ai Nebbiolo di Valtellina di evolvere lentamente, anche per dieci o vent'anni.</p>
+      </div>
+      <div class="serve-card">
+        <div class="sc-ico"><svg viewBox="0 0 24 24"><path d="M12 3c-3.5 4.5-6 8-6 11a6 6 0 0 0 12 0c0-3-2.5-6.5-6-11z"/><path d="M12 19c-1.7 0-3-1.3-3-3"/></svg></div>
+        <h3>Umidità &amp; buio</h3>
+        <p>Bottiglie <strong>coricate</strong>, umidità intorno al 70% per tenere il tappo elastico, luce assente. Niente vibrazioni e niente odori forti: il vino in attesa non incontra mai la cucina.</p>
+      </div>
+      <div class="serve-card">
+        <div class="sc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Servito al punto giusto</h3>
+        <p>Ogni vino arriva al tavolo alla sua temperatura, decantato quando serve e nel calice giusto. <strong>Un rosso troppo caldo o una bolla tiepida</strong> sono il modo più semplice per tradire una bottiglia importante.</p>
+      </div>
+    </div>
+
+    <div class="temps reveal">
+      <div class="temp-row is-head"><span>Tipologia</span><span>Servizio</span><span>La nota di Peter</span></div>
+      <div class="temp-row"><div class="t-type">Rossi di Valtellina &amp; grandi rossi</div><div class="t-deg">16–18 °C</div><div class="t-note">Mai "ambiente" d'estate: una mezz'ora in cantina prima del servizio.</div></div>
+      <div class="temp-row"><div class="t-type">Sforzato &amp; rossi da meditazione</div><div class="t-deg">18 °C</div><div class="t-note">Aperti in anticipo o decantati: hanno bisogno d'aria per distendersi.</div></div>
+      <div class="temp-row"><div class="t-type">Bianchi strutturati</div><div class="t-deg">10–12 °C</div><div class="t-note">Non ghiacciati, o si chiudono e perdono il profumo.</div></div>
+      <div class="temp-row"><div class="t-type">Bollicine &amp; Champagne</div><div class="t-deg">6–8 °C</div><div class="t-note">Flûte freddo e versata lenta per non disperdere il perlage.</div></div>
+      <div class="temp-row"><div class="t-type">Dolci &amp; passiti</div><div class="t-deg">8–10 °C</div><div class="t-note">Freschi ma non gelidi, per tenere insieme dolcezza e acidità.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DALLA CANTINA AL CALICE -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>DALLA CANTINA AL CALICE · 08</span>
+        <h2 class="h2" style="margin-top: 20px;">Tre modi<br/>di portarla via.</h2>
+      </div>
+      <p class="lede">La stessa cantina si vive in tre modi: stappata al banco, comprata in bottiglia da portare a casa, o spedita dove vuoi. Quello che bevi al calice è sempre disponibile anche da asporto.</p>
+    </div>
+
+    <div class="vie reveal">
+      <div class="via">
+        <span class="via-n">Via 01</span>
+        <div class="via-ico"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 8a3 3 0 0 1-6 0z"/><path d="M12 14v5"/><path d="M8 21h8"/></svg></div>
+        <h3>Al calice, in sala</h3>
+        <p><strong>Trenta etichette</strong> sempre alla mescita, che ruotano ogni due settimane: dalle bolle dell'aperitivo ai grandi rossi della valle. Il modo migliore per assaggiare prima di scegliere la bottiglia.</p>
+        <a href="omakase.html" class="btn-link via-link">La carta vini in sala<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="via">
+        <span class="via-n">Via 02</span>
+        <div class="via-ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
+        <h3>In bottiglia, da asporto</h3>
+        <p>Tutta la cantina è anche <strong>enoteca</strong>: porti a casa qualunque etichetta in carta con il <strong>15% di sconto</strong> rispetto al prezzo in sala. Il consiglio di abbinamento è incluso.</p>
+        <a href="enoteca.html" class="btn-link via-link">Sfoglia l'enoteca online<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="via">
+        <span class="via-n">Via 03</span>
+        <div class="via-ico"><svg viewBox="0 0 24 24"><path d="M3 6h11v9H3z"/><path d="M14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></div>
+        <h3>Spedita a casa tua</h3>
+        <p>Spediamo in tutta Italia in <strong>imballo protettivo</strong>, con i Valtellina e i grandi rossi assicurati nel viaggio. Ordini la valle dovunque tu sia, la ricevi in pochi giorni.</p>
+        <a href="spedizioni.html" class="btn-link via-link">Spedizioni &amp; tempi di consegna<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>VIVI LA CANTINA</span>
+  <h2 class="h1">Dalla parete<br/>di bottiglie<br/><em>al calice</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Sfoglia le cinquecento etichette, oppure lasciati guidare da Peter in una degustazione verticale. La cantina è anche bottiglia da asporto.</p>
+  <div class="actions">
+    <a href="omakase.html" class="btn btn-primary">Sfoglia la carta vini<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="degustazioni.html" class="btn btn-ghost">Le degustazioni guidate</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Orari</h5>
+      <ul>
+        <li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li>
+        <li><p>Sabato<br/>07:00 → 23:00</p></li>
+        <li><p>Mercoledì<br/>Riposo</p></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- disclaimer 18+ / consumo responsabile -->
+  <div class="age-note">
+    <span class="badge">18+</span>
+    <p>La vendita e la somministrazione di alcolici sono vietate ai minori di 18 anni. Bevi con moderazione — il buon vino si gusta responsabilmente.</p>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+<script src="assets/js/schema.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+  }
+  if (window.injectSchema) {
+    injectSchema({
+      page: 'cantina',
+      breadcrumb: [
+        { name: 'Home', url: 'index.html' },
+        { name: 'Carta vini', url: 'omakase.html' },
+        { name: 'La cantina', url: 'la-cantina.html' }
+      ]
+    });
+  }
+</script>
+</body>
+</html>

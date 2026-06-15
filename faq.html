@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Domande frequenti (FAQ) — Ordini, vini, Wine Club e prenotazioni · Peter Food Wine & Bar Sondrio</title>
+  <meta name="description" content="Tutte le risposte su Peter Food Wine & Bar di Sondrio: ordini e spedizioni del vino, enoteca e carta vini, Wine Club, degustazioni guidate, wine bar e prenotazioni, pagamenti e vendita 18+. Cerca la tua domanda nelle FAQ." />
+  <meta name="keywords" content="FAQ enoteca, domande spedizione vino, wine club domande, prenotazione wine bar Sondrio, pagamenti enoteca online, vendita vino 18+, degustazioni domande" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Domande frequenti — Peter Food Wine & Bar" />
+  <meta property="og:description" content="Oltre 50 risposte su ordini, spedizioni, vini, Wine Club, degustazioni, prenotazioni e pagamenti. Con ricerca rapida." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ====== FAQ — page layer ====== */
+    .faq-search-wrap { max-width: 720px; margin: 0 auto 44px; position: relative; }
+    .faq-search {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--bg-2); border: 1px solid var(--border-strong); border-radius: 100px;
+      padding: 6px 8px 6px 22px; transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+    }
+    .faq-search:focus-within { border-color: var(--accent-2); background: var(--bg-3); }
+    .faq-search svg { width: 18px; height: 18px; stroke: var(--fg-muted); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+    .faq-search input { flex: 1; background: none; border: none; outline: none; font-size: 15.5px; color: var(--fg); padding: 12px 0; }
+    .faq-search input::placeholder { color: var(--fg-dim); }
+    .faq-search .fs-clear {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      display: none; align-items: center; justify-content: center;
+      color: var(--fg-muted); background: rgba(255,255,255,0.05); font-size: 18px; line-height: 1;
+      transition: all 0.3s var(--ease);
+    }
+    .faq-search .fs-clear:hover { color: var(--fg); background: rgba(255,255,255,0.1); }
+    .faq-search.has-value .fs-clear { display: inline-flex; }
+    .faq-search-meta { text-align: center; margin-top: 16px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); }
+    .faq-search-meta strong { color: var(--accent-2); }
+
+    .faq-noresult { display: none; text-align: center; padding: 60px 0; }
+    .faq-noresult.show { display: block; }
+    .faq-noresult p { color: var(--fg-muted); margin-bottom: 24px; font-size: 16px; }
+
+    /* highlight match */
+    mark.faq-hit { background: rgba(203,162,79,0.28); color: var(--fg); border-radius: 2px; padding: 0 2px; }
+
+    /* group label inside list */
+    .faq-group-label {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent-2); padding: 34px 0 6px; display: flex; align-items: center; gap: 12px;
+    }
+    .faq-group-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .faq-group-label:first-child { padding-top: 0; }
+    .faq-group-label.hide { display: none; }
+
+    /* contatti finali */
+    .faq-help { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .faq-help .fh {
+      padding: 34px 28px; background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 12px; align-items: flex-start;
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .faq-help .fh:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .faq-help .fh .fh-ico { width: 34px; height: 34px; color: var(--accent-2); }
+    .faq-help .fh .fh-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .faq-help .fh h4 { font-size: 17px; font-weight: 400; letter-spacing: 0; }
+    .faq-help .fh p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.5; }
+    .faq-help .fh a { color: var(--fg); font-weight: 400; border-bottom: 1px solid var(--border-strong); padding-bottom: 3px; transition: all 0.3s var(--ease); margin-top: 4px; }
+    .faq-help .fh a:hover { color: var(--accent-2); border-color: var(--accent-2); }
+    @media (max-width: 880px) { .faq-help { grid-template-columns: 1fr; } }
+
+    /* ---- polish: search field glow + active chip ---- */
+    .faq-search { box-shadow: inset 0 1px 0 rgba(245,235,208,0.04), 0 8px 28px rgba(0,0,0,0.35); }
+    .faq-search:focus-within { box-shadow: inset 0 1px 0 rgba(245,235,208,0.06), 0 12px 38px rgba(160,25,22,0.18), 0 0 0 3px rgba(203,162,79,0.10); }
+    .faq-search svg { transition: stroke 0.3s var(--ease); }
+    .faq-search:focus-within svg { stroke: var(--accent-2); }
+
+    /* chip categorie: stato attivo "dorato" più deciso, coerente col brand */
+    .faq-cats button { position: relative; }
+    .faq-cats button.active {
+      color: var(--bg); border-color: var(--accent-2);
+      background: linear-gradient(180deg, var(--accent-2-bright) 0%, var(--accent-2) 100%);
+      box-shadow: 0 6px 18px rgba(203,162,79,0.22);
+    }
+    .faq-cats button.active:hover { background: linear-gradient(180deg, var(--accent-2-bright) 0%, var(--accent-2) 100%); color: var(--bg); }
+
+    /* intro: micro-occhiello sopra la lista, puramente decorativo */
+    .faq-intro-note {
+      text-align: center; max-width: 60ch; margin: -12px auto 40px;
+      font-size: 15px; line-height: 1.6; color: var(--fg-muted); font-weight: 300;
+    }
+    .faq-intro-note strong { color: var(--fg); font-weight: 500; }
+
+    /* domanda: numero più presente al passaggio */
+    .faq-item:hover .faq-q .question .num { color: var(--accent-2-bright); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- PAGE HEAD -->
+<header class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>FAQ</span></div>
+      <h1 class="h1">Domande<br/><em>frequenti</em>.</h1>
+    </div>
+    <div class="meta">
+      <span>50+ risposte</span>
+      <span>6 categorie</span>
+      <span>Cerca in tempo reale</span>
+    </div>
+  </div>
+</header>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="wrap">
+
+    <!-- SEARCH -->
+    <div class="faq-search-wrap reveal in">
+      <div class="faq-search" id="faq-search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="faq-search" placeholder="Cerca una domanda… (es. spedizione, celiachia, Wine Club)" autocomplete="off" aria-label="Cerca nelle FAQ" />
+        <button class="fs-clear" id="faq-clear" aria-label="Cancella ricerca">&times;</button>
+      </div>
+      <div class="faq-search-meta" id="faq-meta"></div>
+    </div>
+
+    <!-- CATEGORIE -->
+    <div class="faq-cats reveal in">
+      <button class="active" data-cat="all">Tutte</button>
+      <button data-cat="ordini">Ordini &amp; Spedizioni</button>
+      <button data-cat="enoteca">Enoteca &amp; Vini</button>
+      <button data-cat="wineclub">Wine Club</button>
+      <button data-cat="degustazioni">Degustazioni</button>
+      <button data-cat="prenotazioni">Wine Bar &amp; Prenotazioni</button>
+      <button data-cat="pagamenti">Pagamenti &amp; 18+</button>
+    </div>
+
+    <!-- INTRO NOTE (decorativa, fuori da #faq-list per non essere indicizzata) -->
+    <p class="faq-intro-note">Dietro a ogni risposta ci sono <strong>Peter e Arianna</strong>, non un call center. Non trovi quello che cerchi? Scrivici: rispondiamo in giornata.</p>
+
+    <!-- LISTA -->
+    <div class="faq-list reveal in" id="faq-list">
+
+      <!-- ORDINI & SPEDIZIONI -->
+      <div class="faq-group-label" data-group="ordini">Ordini &amp; Spedizioni</div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">01</span>Quanto costa la spedizione e quando è gratuita?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>La spedizione è <strong>gratuita per ordini sopra € 80</strong> in Italia continentale; sotto la soglia è di € 9. In provincia di Sondrio è gratis sopra € 50, e nelle isole sopra € 120. Il costo esatto lo vedi nel carrello prima di pagare.</p>
+          <p>Trovi tutti i dettagli nella pagina <a href="spedizioni.html" style="color: var(--accent-2);">Spedizioni &amp; resi</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">02</span>In quanto tempo arriva il mio ordine?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Spediamo entro 24–48 ore dall'ordine. La consegna è di <strong>24h in Valtellina</strong>, <strong>24–48h in Italia continentale</strong> e <strong>48–72h per isole</strong> e zone disagiate. Tutti i tempi sono lavorativi.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">03</span>Posso seguire la spedizione con un tracking?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. Appena il pacco parte ricevi via email (e SMS, se lo lasci) il <strong>codice di tracciamento</strong> del corriere, con cui segui la consegna in tempo reale.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">04</span>Come imballate il vino per la spedizione?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Con <strong>polistirolo sagomato</strong> o cartone alveolare a doppia onda, pensato apposta per le bottiglie, e spedizione <strong>assicurata</strong> sul valore pieno. Prepariamo le casse il giorno stesso della partenza.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">05</span>Una bottiglia è arrivata rotta o difettosa. Cosa faccio?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Ce la sostituiamo o ti rimborsiamo. Per i <strong>danni da trasporto</strong> mandaci una foto entro 48h dalla consegna; per un <strong>vino difettoso</strong> (tappo, ossidazione) scrivici e valutiamo insieme. Se il pacco è ammaccato, firma <strong>con riserva</strong> al corriere.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">06</span>Posso ritirare l'ordine in negozio?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Certo, e il <strong>ritiro in sede è sempre gratuito</strong>. Scegli "Ritiro in negozio" nel carrello: ti avvisiamo quando l'ordine è pronto in Via Stelvio 51 a Sondrio.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">07</span>Spedite all'estero?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Per ora spediamo solo in <strong>Italia</strong> (isole incluse). Per spedizioni in Svizzera o nel resto d'Europa scrivici su WhatsApp: valutiamo caso per caso, soprattutto per regali aziendali e ordini importanti.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">08</span>Posso spedire come regalo a un altro indirizzo?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. In fase di checkout puoi indicare un <strong>indirizzo di consegna diverso</strong> da quello di fatturazione e aggiungere un biglietto. Per i regali aziendali gestiamo anche consegne multi-indirizzo: vedi la pagina <a href="aziende.html" style="color: var(--accent-2);">Aziende</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">09</span>Posso modificare o annullare un ordine già fatto?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, se non è ancora partito. Scrivici subito su <strong>WhatsApp al 339 447 8342</strong>: finché il pacco non è affidato al corriere possiamo <strong>aggiungere bottiglie, cambiare indirizzo o annullare</strong> e rimborsarti. Una volta spedito, si gestisce come un reso.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">10</span>Posso restituire una bottiglia se ho cambiato idea?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. Hai <strong>14 giorni</strong> dalla consegna per il diritto di recesso su bottiglie integre e non refrigerate. Le spese di reso sono a tuo carico; appena ricevuta la bottiglia in buono stato ti rimborsiamo. Per i dettagli vedi <a href="spedizioni.html" style="color: var(--accent-2);">Spedizioni &amp; resi</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="ordini">
+        <div class="faq-q"><div class="question"><span class="num">11</span>Quanti giorni avete per spedire dopo l'ordine?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Lavoriamo gli ordini in <strong>1–2 giorni lavorativi</strong>. Gli ordini del weekend partono il lunedì. In caso di scorta esaurita su un'etichetta ti avvisiamo prima di spedire e ti proponiamo un'alternativa o il rimborso parziale.</p>
+        </div>
+      </div>
+
+      <!-- ENOTECA & VINI -->
+      <div class="faq-group-label" data-group="enoteca">Enoteca &amp; Vini</div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">12</span>Quante etichette avete e come è composta la cantina?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Circa <strong>500 etichette</strong>: 80 della Valtellina (Sassella, Inferno, Grumello, Sforzato, Rosso di Valtellina), 180 dal resto d'Italia, 140 bollicine e 100 internazionali. Online trovi una selezione delle migliori nell'<a href="enoteca.html" style="color: var(--accent-2);">enoteca</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">13</span>Come funziona lo sconto cartone?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Acquistando <strong>6 bottiglie della stessa etichetta</strong> (un cartone) hai automaticamente il <strong>−15%</strong> sul prezzo di listino. Lo sconto si applica da solo nel carrello, lo vedi evidenziato sulla riga del prodotto.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">14</span>I vini valtellinesi sono dei produttori storici?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. Lavoriamo con le cantine simbolo della valle — <strong>Nino Negri, Rainoldi, ARPEPE, Conti Sertoli Salis</strong> e altri vignaioli — oltre a piccole realtà che Peter segue di persona. Ogni vino in carta lo abbiamo bevuto.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">15</span>Posso avere un consiglio su quale vino scegliere?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Volentieri. Scrivi a Peter su <strong>WhatsApp al 339 447 8342</strong> dicendo occasione, gusti e budget: ti consigliamo l'etichetta giusta, come faremmo al bancone. È il bello di comprare da un sommelier e non da un sito qualsiasi.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">16</span>Cosa significano i badge "Valtellina", "★ Peter" e "Ultimi"?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p><strong>Valtellina</strong>: vino della valle. <strong>★ Peter</strong>: la scelta personale del sommelier. <strong>Ultimi</strong>: restano poche bottiglie in cantina. <strong>Magnum</strong>: formato da 1,5 litri.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">17</span>Vendete anche magnum e formati speciali?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, alcune etichette sono disponibili in <strong>magnum (1,5 L)</strong>, perfette per regali e grandi tavolate. Le trovi contrassegnate nell'enoteca; per formati ancora più grandi chiedici via WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">18</span>Posso salvare i vini che mi interessano?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì: tocca il <strong>cuore</strong> su ogni scheda per aggiungere il vino ai preferiti. Li ritrovi nella tua <a href="account.html" style="color: var(--accent-2);">area cliente</a>, nella sezione "La mia Cantina".</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">19</span>Posso comprare vino da asporto o berlo al calice da voi?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì a entrambe. Tutte le bottiglie dell'enoteca sono in <strong>vendita da asporto</strong> al prezzo di scaffale; e al wine bar ti apriamo molte etichette anche <strong>alla mescita, al calice</strong>. È il modo migliore per assaggiare prima di portarti a casa il cartone.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">20</span>Avete vini biologici, biodinamici o naturali?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, una bella selezione. In carta trovi <strong>vini biologici, biodinamici e a basso intervento</strong>, segnalati nelle schede. Se cerchi qualcosa senza solfiti aggiunti o di un vignaiolo specifico, chiedi a Peter: sa esattamente cosa c'è in cantina.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="enoteca">
+        <div class="faq-q"><div class="question"><span class="num">21</span>Come conservo il vino a casa una volta arrivato?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Al <strong>buio, in piedi i giorni dell'arrivo</strong> e poi coricato se ha il tappo in sughero, lontano da fonti di calore e sbalzi. La temperatura ideale è <strong>12–16 °C</strong>. Per i grandi rossi della valle, qualche anno di riposo li ripaga: te lo segnaliamo sulla scheda.</p>
+        </div>
+      </div>
+
+      <!-- WINE CLUB -->
+      <div class="faq-group-label" data-group="wineclub">Wine Club</div>
+
+      <div class="faq-item" data-cat="wineclub">
+        <div class="faq-q"><div class="question"><span class="num">22</span>Cos'è il Wine Club di Peter?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>È l'abbonamento che ti porta a casa, ogni mese o ogni due, una <strong>selezione di bottiglie scelte da Peter</strong>, con le schede di degustazione e gli abbinamenti. Scopri i piani nella pagina <a href="wine-club.html" style="color: var(--accent-2);">Wine Club</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="wineclub">
+        <div class="faq-q"><div class="question"><span class="num">23</span>Posso scegliere io i vini o li seleziona Peter?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Dipende dal piano: c'è la <strong>box a sorpresa</strong> curata da Peter (il modo più bello per scoprire la valle) e quella <strong>personalizzabile</strong>, dove indichi gusti e preferenze. In entrambe c'è sempre la mano del sommelier.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="wineclub">
+        <div class="faq-q"><div class="question"><span class="num">24</span>Posso sospendere o disdire l'abbonamento?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, quando vuoi. Puoi <strong>mettere in pausa, saltare una consegna o disdire</strong> senza penali dalla tua area cliente o scrivendoci. Nessun vincolo di permanenza.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="wineclub">
+        <div class="faq-q"><div class="question"><span class="num">25</span>Gli iscritti al Wine Club hanno vantaggi?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì: <strong>prezzi riservati</strong> sull'enoteca, accesso prioritario alle degustazioni, anteprime sulle annate in arrivo e una bottiglia di benvenuto. I dettagli sono nella pagina dedicata.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="wineclub">
+        <div class="faq-q"><div class="question"><span class="num">26</span>Il Wine Club si può regalare?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, puoi regalare un abbonamento di <strong>3, 6 o 12 mesi</strong>. È un'idea molto apprezzata; in alternativa c'è la <a href="gift-card.html" style="color: var(--accent-2);">Gift Card</a> da spendere come si preferisce.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="wineclub">
+        <div class="faq-q"><div class="question"><span class="num">27</span>Quando e come viene addebitato l'abbonamento?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>L'addebito è <strong>ricorrente sullo stesso metodo di pagamento</strong>, qualche giorno prima di ogni spedizione. Ricevi sempre un'email di promemoria: hai tutto il tempo per saltare la consegna o cambiare i vini. La <strong>spedizione del club è gratuita</strong>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="wineclub">
+        <div class="faq-q"><div class="question"><span class="num">28</span>Posso cambiare indirizzo o frequenza delle consegne?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, quando vuoi. Dalla tua <a href="account.html" style="color: var(--accent-2);">area cliente</a> modifichi <strong>indirizzo, frequenza (mensile o bimestrale) e numero di bottiglie</strong>. Le modifiche valgono dalla spedizione successiva.</p>
+        </div>
+      </div>
+
+      <!-- DEGUSTAZIONI -->
+      <div class="faq-group-label" data-group="degustazioni">Degustazioni</div>
+
+      <div class="faq-item" data-cat="degustazioni">
+        <div class="faq-q"><div class="question"><span class="num">29</span>Che tipi di degustazione organizzate?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Diversi format guidati da Peter, sommelier AIS: aperitivo in cantina, <strong>verticale di Sfursat</strong>, "Valtellina in 6 calici", bollicine d'Europa alla cieca e la cena con il vignaiolo. Tutti i dettagli e il calendario sono nella pagina <a href="degustazioni.html" style="color: var(--accent-2);">Degustazioni</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="degustazioni">
+        <div class="faq-q"><div class="question"><span class="num">30</span>Quanto costa una degustazione e come prenoto?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Si parte da <strong>25 € a persona</strong>, in base al format. Prenoti dal sito scegliendo data e numero di persone, oppure su WhatsApp. I posti sono limitati perché ogni serata è guidata.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="degustazioni">
+        <div class="faq-q"><div class="question"><span class="num">31</span>Si possono organizzare degustazioni private o aziendali?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, in sede, nella nostra cantina o da un produttore della valle, da 8 a 40 persone. È perfetta per team building e clienti: vedi la pagina <a href="aziende.html" style="color: var(--accent-2);">Aziende</a> o scrivici per un preventivo.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="degustazioni">
+        <div class="faq-q"><div class="question"><span class="num">32</span>Le degustazioni includono qualcosa da mangiare?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì: a seconda del format accompagniamo i calici con <strong>taglieri di salumi e formaggi della valle</strong>, sciatt o piatti caldi. Lo indichiamo nella scheda di ogni degustazione.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="degustazioni">
+        <div class="faq-q"><div class="question"><span class="num">33</span>Posso regalare una degustazione?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Certo: è uno dei regali che ci chiedono di più. Acquisti la serata per due o più persone, oppure scegli una <a href="gift-card.html" style="color: var(--accent-2);">Gift Card</a> da spendere sulla degustazione preferita. Prepariamo anche un biglietto da consegnare.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="degustazioni">
+        <div class="faq-q"><div class="question"><span class="num">34</span>Cosa succede se prenoto e poi non posso venire?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Avvisaci almeno <strong>48 ore prima</strong> e spostiamo la prenotazione a un'altra data o ti rimborsiamo. Oltre quel termine, vista la preparazione e i posti limitati, tratteniamo la quota — ma troviamo sempre una soluzione ragionevole.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="degustazioni">
+        <div class="faq-q"><div class="question"><span class="num">35</span>Le degustazioni sono adatte ai neofiti del vino?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Assolutamente sì. Peter guida la serata con parole semplici, senza snobismi: vai via sapendo <strong>riconoscere un Nebbiolo di montagna</strong> e abbinarlo a tavola. Sono perfette anche come prima esperienza o per un regalo.</p>
+        </div>
+      </div>
+
+      <!-- WINE BAR & PRENOTAZIONI -->
+      <div class="faq-group-label" data-group="prenotazioni">Wine Bar &amp; Prenotazioni</div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">36</span>Quali sono gli orari del locale?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Siamo aperti <strong>dalle 7:00 alle 21:00</strong> da lunedì a domenica, il <strong>sabato fino alle 23:00</strong>. Riposo il <strong>mercoledì</strong>. La cucina è attiva dalle 12 alle 14:30 e dalle 18 alle 23.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">37</span>Come prenoto un tavolo?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Dal <a href="reservations.html" style="color: var(--accent-2);">form di prenotazione</a>, via <strong>WhatsApp al 339 447 8342</strong> o di persona. Il sabato sera consigliamo di prenotare con qualche giorno d'anticipo, soprattutto in inverno.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">38</span>Accettate gruppi ed eventi privati?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, fino a <strong>30 persone</strong> con menu concordato. Per compleanni, rinfreschi e brindisi aziendali organizziamo formule su misura: vedi <a href="private-events.html" style="color: var(--accent-2);">Eventi privati</a>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">39</span>Avete opzioni vegetariane o per celiaci?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. Per i <strong>vegetariani</strong> c'è la piadina caprese, il tagliere di soli formaggi e gli sciatt. Per la <strong>celiachia</strong> avvisaci in prenotazione: prepariamo tartare e taglieri su tagliere dedicato e abbiamo pane senza glutine.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">40</span>Dove si parcheggia e siete accessibili?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Parcheggio gratuito davanti al locale in Via Stelvio e a Piazzale Bertacchi (250 m). La stazione è a 8 minuti a piedi. <strong>Ingresso a raso</strong> e bagno accessibile; due gradini per la zona cantina.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">41</span>I bambini sono benvenuti?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, sempre. C'è un <strong>menu bambino</strong> e un piccolo angolo con libri e fogli per disegnare. Il dehors estivo è comodo anche con i passeggini.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">42</span>Posso portare il cane?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì, i <strong>cani educati sono i benvenuti</strong> in sala e nel dehors. Teniamo a disposizione una ciotola d'acqua. Per locale pieno o serate evento ti chiediamo solo un po' di buon senso reciproco.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">43</span>Devo per forza prenotare o posso venire all'improvviso?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Per un calice o un aperitivo <strong>entri liberamente</strong>, senza prenotare. Per cena, soprattutto il sabato sera e nel weekend invernale, è meglio prenotare: i tavoli sono pochi e curati. Per gruppi sopra le 6 persone chiediamo sempre la prenotazione.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="prenotazioni">
+        <div class="faq-q"><div class="question"><span class="num">44</span>C'è il coperto? Le mance sono dovute?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Mettiamo un piccolo coperto a persona, indicato in carta, che include pane e servizio. La <strong>mancia è del tutto facoltativa</strong>: se ti sei trovato bene fa piacere, ma non è mai prevista in conto.</p>
+        </div>
+      </div>
+
+      <!-- PAGAMENTI & 18+ -->
+      <div class="faq-group-label" data-group="pagamenti">Pagamenti &amp; 18+</div>
+
+      <div class="faq-item" data-cat="pagamenti">
+        <div class="faq-q"><div class="question"><span class="num">45</span>Quali metodi di pagamento accettate online?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Carte di credito e debito (Visa, Mastercard), <strong>PayPal</strong>, Apple Pay e Google Pay. Per le aziende è possibile il <strong>bonifico con fattura</strong>. I pagamenti sono protetti e crittografati.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pagamenti">
+        <div class="faq-q"><div class="question"><span class="num">46</span>Posso usare un codice sconto?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì: inserisci il codice nel <a href="carrello.html" style="color: var(--accent-2);">carrello</a>, nell'apposito campo. Lo sconto si applica subito al totale. I codici attivi li trovi nelle nostre newsletter e sui canali social.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pagamenti">
+        <div class="faq-q"><div class="question"><span class="num">47</span>Ricevo la fattura per il mio ordine?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. Per i privati emettiamo regolare documento di vendita; per le <strong>aziende con P.IVA</strong> emettiamo <strong>fattura elettronica</strong>. Inserisci i dati di fatturazione al checkout.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pagamenti">
+        <div class="faq-q"><div class="question"><span class="num">48</span>Devo essere maggiorenne per acquistare vino?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. La vendita di alcolici è riservata ai <strong>maggiorenni di almeno 18 anni</strong>. Al primo accesso allo shop ti chiediamo di confermare l'età e il corriere può richiedere un documento alla consegna. Vendere alcolici ai minori è vietato dalla legge.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pagamenti">
+        <div class="faq-q"><div class="question"><span class="num">49</span>I miei dati e i pagamenti sono al sicuro?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. I pagamenti passano da circuiti certificati e crittografati; non conserviamo i dati delle carte. I tuoi dati personali vengono usati solo per gestire ordine, spedizione e fatturazione.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pagamenti">
+        <div class="faq-q"><div class="question"><span class="num">50</span>Come pago in negozio? Accettate i contanti?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>In sede accettiamo <strong>contanti, bancomat e carte</strong> (Visa, Mastercard), oltre ad Apple Pay e Google Pay. Per il ritiro degli ordini online puoi saldare alla cassa se preferisci non pagare prima.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pagamenti">
+        <div class="faq-q"><div class="question"><span class="num">51</span>Come funziona la Gift Card e quando scade?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>La <a href="gift-card.html" style="color: var(--accent-2);">Gift Card</a> è digitale: scegli l'importo, la ricevi via email e la spendi online o in negozio su vini, cucina e degustazioni. Vale <strong>24 mesi</strong>, è cumulabile e si può usare in più volte fino a esaurimento.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="pagamenti">
+        <div class="faq-q"><div class="question"><span class="num">52</span>Devo confermare di essere maggiorenne a ogni ordine?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Te lo chiediamo al <strong>primo accesso allo shop</strong> e quando completi un ordine, perché vendiamo alcolici. Alla consegna il corriere può chiedere un documento: la merce viene riconsegnata solo a una persona di <strong>almeno 18 anni</strong>.</p>
+        </div>
+      </div>
+
+      <!-- NO RESULT -->
+      <div class="faq-noresult" id="faq-noresult">
+        <p>Nessuna domanda trovata per la tua ricerca.</p>
+        <a href="contact.html" class="btn btn-ghost">Scrivici direttamente<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA CONTATTI -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>NON HAI TROVATO LA RISPOSTA?</span>
+        <h2 class="h2" style="margin-top: 20px;">Parliamone.<br/>Rispondiamo<br/>davvero noi.</h2>
+      </div>
+      <p class="lede">Dietro Peter Food Wine &amp; Bar ci sono Peter e Arianna, non un call center. Scegli il canale che preferisci: ti rispondiamo in giornata.</p>
+    </div>
+
+    <div class="faq-help reveal">
+      <div class="fh">
+        <div class="fh-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1.2-4.8A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h4>WhatsApp</h4>
+        <p>Il modo più rapido. Peter risponde dalle 10 alle 22.</p>
+        <a href="https://wa.me/393394478342" target="_blank" rel="noopener">+39 339 447 8342</a>
+      </div>
+      <div class="fh">
+        <div class="fh-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg></div>
+        <h4>Email</h4>
+        <p>Per richieste dettagliate, ordini e fatture aziendali.</p>
+        <a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a>
+      </div>
+      <div class="fh">
+        <div class="fh-ico"><svg viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1 3.7 2 2 0 0 1 3 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.3a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <h4>Telefono &amp; sede</h4>
+        <p>Via Stelvio 51, Sondrio. Aperti dalle 7, riposo il mercoledì.</p>
+        <a href="tel:+393394478342">+39 339 447 8342</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>ESPLORA LA CANTINA</span>
+  <h2 class="h1">Cinquecento<br/>etichette<br/><em>ti aspettano.</em></h2>
+  <p class="lede" style="margin: 0 auto;">Spedizione assicurata in tutta Italia, gratis sopra € 80. Sconto cartone −15% su 6 bottiglie.</p>
+  <div class="actions">
+    <a href="enoteca.html" class="btn btn-primary">Vai all'enoteca<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="spedizioni.html" class="btn btn-ghost">Spedizioni &amp; resi</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="account.html">Area cliente</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Assistenza</h5>
+      <ul>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contatti</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio · Bevi responsabilmente · Vietata la vendita ai minori di 18 anni</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script>
+/* ============================================================
+   FAQ — search live + filtro categorie (combinati)
+   Sovrascrive il filtro categorie generico di main.js per
+   tenerlo coerente con la ricerca testuale ed evidenziare i match.
+   ============================================================ */
+(function () {
+  'use strict';
+  const list = document.getElementById('faq-list');
+  if (!list) return;
+
+  const items = Array.from(list.querySelectorAll('.faq-item'));
+  const groups = Array.from(list.querySelectorAll('.faq-group-label'));
+  const cats = Array.from(document.querySelectorAll('.faq-cats button'));
+  const searchBox = document.getElementById('faq-search-box');
+  const input = document.getElementById('faq-search');
+  const clearBtn = document.getElementById('faq-clear');
+  const meta = document.getElementById('faq-meta');
+  const noResult = document.getElementById('faq-noresult');
+
+  let activeCat = 'all';
+
+  // testo originale di ogni domanda/risposta, per evidenziazione
+  items.forEach(it => {
+    const q = it.querySelector('.question');
+    const a = it.querySelector('.faq-a');
+    it._qText = q ? q.textContent.replace(/^\s*\d+\s*/, '') : '';
+    it._aHTML = a ? a.innerHTML : '';
+    it._haystack = ((q ? q.textContent : '') + ' ' + (a ? a.textContent : '')).toLowerCase();
+  });
+
+  function normalize(s) {
+    return (s || '').toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, ''); // accenti via per ricerca tollerante
+  }
+
+  function clearHighlights() {
+    items.forEach(it => {
+      const a = it.querySelector('.faq-a');
+      if (a && a.innerHTML !== it._aHTML) a.innerHTML = it._aHTML;
+    });
+  }
+
+  function highlight(it, q) {
+    if (!q) return;
+    const a = it.querySelector('.faq-a');
+    if (!a) return;
+    const rx = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    // evidenzia solo nei nodi di testo, non dentro i tag/attributi
+    const walk = (node) => {
+      node.childNodes.forEach(child => {
+        if (child.nodeType === 3) {
+          if (rx.test(child.nodeValue)) {
+            const span = document.createElement('span');
+            span.innerHTML = child.nodeValue.replace(rx, '<mark class="faq-hit">$1</mark>');
+            child.replaceWith(span);
+          }
+        } else if (child.nodeType === 1 && child.tagName !== 'MARK') {
+          walk(child);
+        }
+      });
+    };
+    walk(a);
+  }
+
+  function apply() {
+    const raw = input.value.trim();
+    const q = normalize(raw);
+    searchBox.classList.toggle('has-value', raw.length > 0);
+    clearHighlights();
+
+    let visible = 0;
+    items.forEach(it => {
+      const matchCat = (activeCat === 'all') || (it.dataset.cat === activeCat);
+      const matchText = !q || normalize(it._haystack).includes(q);
+      const show = matchCat && matchText;
+      it.style.display = show ? '' : 'none';
+      if (!show) it.classList.remove('open');
+      if (show) {
+        visible++;
+        if (q && raw.length >= 2) highlight(it, raw);
+      }
+    });
+
+    // mostra/nascondi le etichette di gruppo in base agli item visibili del gruppo
+    groups.forEach(g => {
+      const cat = g.dataset.group;
+      const anyVisible = items.some(it => it.dataset.cat === cat && it.style.display !== 'none');
+      g.classList.toggle('hide', !anyVisible || (activeCat !== 'all' && activeCat !== cat));
+    });
+
+    noResult.classList.toggle('show', visible === 0);
+
+    // meta
+    if (q) {
+      meta.innerHTML = visible + (visible === 1 ? ' risposta trovata per ' : ' risposte trovate per ') + '<strong>“' + raw + '”</strong>';
+    } else if (activeCat !== 'all') {
+      meta.innerHTML = visible + (visible === 1 ? ' domanda' : ' domande') + ' in questa categoria';
+    } else {
+      meta.innerHTML = items.length + ' domande in totale · digita per cercare';
+    }
+  }
+
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; apply(); } });
+  clearBtn.addEventListener('click', () => { input.value = ''; input.focus(); apply(); });
+
+  cats.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      // capture + stopImmediatePropagation: blocca il filtro generico di main.js
+      // (che ignora ricerca testuale ed etichette di gruppo) e tiene tutto coerente qui.
+      e.stopImmediatePropagation();
+      cats.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      apply();
+    }, true);
+  });
+
+  apply();
+})();
+</script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

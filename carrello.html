@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrello · Enoteca Peter Food Wine & Bar — Sondrio</title>
+  <meta name="description" content="Il tuo carrello dell'enoteca di Peter: rivedi le bottiglie, applica lo sconto cartone e completa l'ordine con spedizione assicurata in tutta Italia." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ====== CARRELLO — sezioni accessorie (prefisso cart-x-, nessun hook shop.js) ====== */
+
+    /* striscia rassicurazioni sotto la testata */
+    .cart-x-reassure {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      margin-top: clamp(28px, 4vw, 44px);
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+      background: var(--bg-2);
+    }
+    .cart-x-rea {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 22px 22px;
+      border-right: 1px solid var(--border);
+      transition: background 0.4s var(--ease);
+    }
+    .cart-x-rea:last-child { border-right: none; }
+    .cart-x-rea:hover { background: var(--bg-3); }
+    .cart-x-rea .ico { width: 30px; height: 30px; flex-shrink: 0; color: var(--accent-2); }
+    .cart-x-rea .ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .cart-x-rea h4 { font-size: 14px; font-weight: 500; color: var(--fg); margin-bottom: 4px; letter-spacing: 0; }
+    .cart-x-rea p { font-size: 12.5px; color: var(--fg-muted); line-height: 1.5; }
+    @media (max-width: 980px) { .cart-x-reassure { grid-template-columns: repeat(2, 1fr); }
+      .cart-x-rea:nth-child(2n) { border-right: none; }
+      .cart-x-rea:nth-child(5) { grid-column: 1 / -1; border-right: none; border-top: 1px solid var(--border); } }
+    @media (max-width: 540px) { .cart-x-reassure { grid-template-columns: 1fr; }
+      .cart-x-rea { border-right: none; border-top: 1px solid var(--border); }
+      .cart-x-rea:first-child { border-top: none; }
+      .cart-x-rea:nth-child(5) { border-top: 1px solid var(--border); } }
+
+    /* sezione accessoria generica */
+    .cart-x-section { padding: clamp(56px, 7vw, 96px) 0; }
+    .cart-x-section.alt { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    /* 3 passi dell'ordine */
+    .cart-x-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 880px) { .cart-x-steps { grid-template-columns: 1fr; } }
+    .cart-x-step { position: relative; padding: 30px 28px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 12px; transition: border-color 0.3s var(--ease), transform 0.3s var(--ease); }
+    .cart-x-section.alt .cart-x-step { background: var(--bg-3); }
+    .cart-x-step:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+    .cart-x-step .n { font-family: var(--font-mono); font-size: 13px; color: var(--accent-2); border: 1px solid var(--border-gold); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 18px; }
+    .cart-x-step h3 { font-size: 19px; font-weight: 500; margin-bottom: 9px; letter-spacing: 0; }
+    .cart-x-step p { color: var(--fg-muted); font-size: 14px; line-height: 1.65; }
+    .cart-x-step .ic { position: absolute; top: 26px; right: 26px; width: 22px; height: 22px; color: var(--fg-dim); }
+    .cart-x-step .ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+    /* cross-sell / wine club teaser */
+    .cart-x-crossell {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(28px, 4vw, 56px); align-items: center;
+      background: linear-gradient(120deg, rgba(160,25,22,0.16), rgba(203,162,79,0.07));
+      border: 1px solid var(--border-gold); border-radius: 16px;
+      padding: clamp(30px, 4vw, 52px);
+    }
+    @media (max-width: 880px) { .cart-x-crossell { grid-template-columns: 1fr; gap: 28px; } }
+    .cart-x-crossell h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 300; letter-spacing: 0; margin: 14px 0 14px; }
+    .cart-x-crossell h2 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .cart-x-crossell p { color: var(--fg-muted); font-size: 15.5px; line-height: 1.7; max-width: 46ch; }
+    .cart-x-cs-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .cart-x-cs-perks { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .cart-x-cs-perks li { display: flex; gap: 13px; align-items: flex-start; font-size: 14.5px; color: var(--fg); line-height: 1.45; }
+    .cart-x-cs-perks li .ck { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(203,162,79,0.14); border: 1px solid var(--border-gold); display: grid; place-items: center; margin-top: 1px; }
+    .cart-x-cs-perks li .ck svg { width: 12px; height: 12px; fill: none; stroke: var(--accent-2); stroke-width: 2; }
+    .cart-x-cs-perks li span small { display: block; color: var(--fg-muted); font-size: 12.5px; margin-top: 2px; font-weight: 400; }
+
+    /* nota 18+ */
+    .cart-x-age {
+      display: flex; gap: 16px; align-items: center;
+      margin-top: clamp(40px, 5vw, 64px);
+      padding: 22px 26px;
+      background: rgba(160,25,22,0.07); border: 1px solid var(--border-gold); border-radius: var(--radius);
+    }
+    .cart-x-age .ico { width: 38px; height: 38px; flex-shrink: 0; color: var(--accent-2); }
+    .cart-x-age .ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .cart-x-age p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.6; }
+    .cart-x-age p strong { color: var(--fg); font-weight: 500; }
+    @media (max-width: 540px) { .cart-x-age { flex-direction: column; align-items: flex-start; gap: 12px; } }
+
+    /* CTA conclusiva */
+    .cart-x-cta { text-align: center; max-width: 720px; margin: 0 auto; }
+    .cart-x-cta .eyebrow { display: inline-block; margin-bottom: 22px; }
+    .cart-x-cta h2 { font-size: clamp(30px, 4.5vw, 56px); font-weight: 300; letter-spacing: 0; max-width: 16ch; margin: 0 auto 18px; }
+    .cart-x-cta h2 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .cart-x-cta .lede { margin: 0 auto 30px; }
+    .cart-x-cta-actions { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body>
+
+<!-- FREE SHIPPING BAR -->
+<div class="ship-bar">
+  Spedizione assicurata <strong>gratis sopra € 80</strong>
+  <span class="sb-sep sb-extra">·</span><span class="sb-extra">Cartone da 6 bottiglie <strong>−15%</strong></span>
+  <span class="sb-sep sb-extra">·</span><span class="sb-extra">Codice <strong>PETER10</strong> per il primo ordine</span>
+</div>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- PAGE HEAD -->
+<header class="page-head" style="padding-bottom: clamp(40px,5vw,70px);">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><a href="enoteca.html">Enoteca</a><span class="sep">/</span><span>Carrello</span></div>
+      <h1 class="h1">Il tuo <em>carrello</em></h1>
+    </div>
+    <div class="meta">
+      <span>SPEDIZIONE ASSICURATA</span>
+      <span>IMBALLO ANTI-ROTTURA</span>
+      <span>PAGAMENTO SICURO</span>
+    </div>
+  </div>
+</header>
+
+<!-- REASSURANCE STRIP (accessoria — nessun hook shop.js) -->
+<section style="padding: clamp(28px,4vw,44px) 0 0;">
+  <div class="wrap">
+    <div class="cart-x-reassure reveal" aria-label="Garanzie sull'ordine">
+      <div class="cart-x-rea">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div><h4>Spedizione assicurata</h4><p>Consegna in 48–72 h con corriere tracciato in tutta Italia.</p></div>
+      </div>
+      <div class="cart-x-rea">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3.3 7 12 12l8.7-5M12 12v9"/><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div><h4>Gratis sopra € 80</h4><p>Sotto soglia € 9 di spedizione. Il cartone da 6 sblocca il −15%.</p></div>
+      </div>
+      <div class="cart-x-rea">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><h4>Imballo antiurto</h4><p>Scatole certificate con alveoli sagomati: ogni bottiglia viaggia protetta.</p></div>
+      </div>
+      <div class="cart-x-rea">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.4 2.6L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <div><h4>Reso bottiglia difettosa</h4><p>Arriva una bottiglia rotta o non conforme? La sostituiamo o rimborsiamo.</p></div>
+      </div>
+      <div class="cart-x-rea">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div><h4>Pagamenti sicuri</h4><p>Transazione cifrata SSL. Carta, PayPal, bonifico o contrassegno.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<section style="padding-top: clamp(48px,6vw,80px);">
+  <div class="wrap">
+
+    <div class="cart-freeship" id="cart-freeship"></div>
+
+    <div class="cart-layout">
+      <!-- LINES -->
+      <div class="cart-lines-wrap">
+        <div id="cart-lines"><!-- popolato da shop.js --></div>
+        <a href="enoteca.html" class="btn-link mt-6">Continua lo shopping<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- SUMMARY -->
+      <aside class="cart-summary" id="cart-summary">
+        <h3>Riepilogo ordine</h3>
+
+        <div class="sum-row"><span>Subtotale</span><strong id="sum-subtotal">€ 0,00</strong></div>
+        <div class="sum-row discount" id="sum-cartone-row" style="display:none;">
+          <span class="sr-label">Sconto cartone<span class="sr-sub">−15% · 6 bottiglie stessa etichetta</span></span>
+          <strong id="sum-cartone">− € 0,00</strong>
+        </div>
+        <div class="sum-row discount" id="sum-coupon-row" style="display:none;">
+          <span class="sr-label">Codice sconto<span class="sr-sub" id="sum-coupon-label">—</span></span>
+          <strong id="sum-coupon">− € 0,00</strong>
+        </div>
+        <div class="sum-row"><span>Spedizione</span><strong id="sum-shipping">—</strong></div>
+
+        <div class="sum-total">
+          <span class="st-label">Totale</span>
+          <span class="st-value" id="sum-total">€ 0,00</span>
+        </div>
+        <div class="sum-vat">IVA inclusa · spedizione calcolata al checkout</div>
+
+        <!-- COUPON -->
+        <div class="coupon-box">
+          <label class="cb-title">Hai un codice sconto?</label>
+          <div class="coupon-row">
+            <input type="text" id="coupon-input" placeholder="Es. PETER10" autocomplete="off" />
+            <button id="coupon-apply" type="button">Applica</button>
+          </div>
+          <div class="coupon-applied" id="coupon-applied">
+            <span class="ca-left"><span class="toast-dot"></span> Codice <span class="ca-code">—</span> applicato</span>
+            <button id="coupon-remove" type="button" aria-label="Rimuovi codice">&times;</button>
+          </div>
+          <p class="coupon-hint">Prova <code>PETER10</code> (−10%) o <code>SPEDIZIONE</code> (spedizione gratis).</p>
+        </div>
+
+        <a href="#checkout-section" class="btn btn-accent checkout-go">Vai al checkout<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+
+        <div class="summary-trust">
+          <div class="st-item"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Pagamento sicuro e cifrato</div>
+          <div class="st-item"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/></svg> Spedizione assicurata anti-rottura</div>
+          <div class="st-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg> Consegna in 48–72 ore</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="checkout-section" id="checkout-section" style="display:none; background: var(--bg-2); border-top: 1px solid var(--border);">
+  <div class="wrap">
+    <div class="checkout-wrap">
+      <div class="section-head reveal" style="margin-bottom: 40px;">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>CHECKOUT</span>
+          <h2 class="h2" style="margin-top: 18px;">Dove spediamo<br/>le tue bottiglie?</h2>
+        </div>
+        <p class="lede">Compila i dati per la spedizione. È un checkout dimostrativo: nessun pagamento verrà realmente elaborato.</p>
+      </div>
+
+      <!-- TRUST BADGES -->
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <div class="tb-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div class="tb-text"><strong>Pagamento sicuro</strong><span>Transazione cifrata SSL</span></div>
+        </div>
+        <div class="trust-badge">
+          <div class="tb-ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div class="tb-text"><strong>Spedizione assicurata</strong><span>Risarcita in caso di rottura</span></div>
+        </div>
+        <div class="trust-badge">
+          <div class="tb-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><text x="12" y="16" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="currentColor" stroke="none">18+</text></svg></div>
+          <div class="tb-text"><strong>Solo maggiorenni</strong><span>Vendita vietata ai minori</span></div>
+        </div>
+      </div>
+
+      <form id="checkout-form" class="form-card">
+        <h3 class="form-title h3">Dati di spedizione</h3>
+        <p class="form-sub">I campi contrassegnati con * sono obbligatori.</p>
+
+        <div class="form-row">
+          <div class="field"><label for="nome">Nome *</label><input type="text" id="nome" name="nome" required /></div>
+          <div class="field"><label for="cognome">Cognome *</label><input type="text" id="cognome" name="cognome" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" required /></div>
+          <div class="field"><label for="tel">Telefono *</label><input type="tel" id="tel" name="tel" required /></div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label for="indirizzo">Indirizzo (via e numero civico) *</label><input type="text" id="indirizzo" name="indirizzo" required /></div>
+        </div>
+        <div class="form-row triple">
+          <div class="field"><label for="cap">CAP *</label><input type="text" id="cap" name="cap" required /></div>
+          <div class="field"><label for="citta">Città *</label><input type="text" id="citta" name="citta" required /></div>
+          <div class="field">
+            <label for="provincia">Provincia *</label>
+            <input type="text" id="provincia" name="provincia" maxlength="2" placeholder="SO" required />
+          </div>
+        </div>
+        <div class="form-row single">
+          <div class="field"><label for="note">Note per la consegna</label><textarea id="note" name="note" placeholder="Citofono, orari preferiti, regalo con biglietto…"></textarea></div>
+        </div>
+
+        <h3 class="h3" style="margin: 32px 0 18px;">Metodo di pagamento</h3>
+        <div class="chip-group" role="group" aria-label="Metodo di pagamento">
+          <span class="chip selected">Carta di credito</span>
+          <span class="chip">PayPal</span>
+          <span class="chip">Bonifico</span>
+          <span class="chip">Contrassegno (+ € 4)</span>
+        </div>
+
+        <!-- AGE CONFIRMATION 18+ -->
+        <label class="age-confirm" for="confirm-age">
+          <input type="checkbox" id="confirm-age" name="confirm-age" />
+          <span>Dichiaro di avere <strong>almeno 18 anni</strong> e accetto che la vendita di alcolici ai minori è vietata dalla legge. Confermo i termini di vendita e la privacy policy.</span>
+        </label>
+
+        <div class="form-submit">
+          <button type="submit" class="btn btn-accent">
+            Conferma ordine
+            <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <small>Premendo "Conferma ordine" invii una richiesta dimostrativa. Peter ti contatterà per finalizzare pagamento e spedizione.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA L'ORDINE · 3 PASSI (accessoria) -->
+<section class="cart-x-section alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME FUNZIONA L'ORDINE · 01</span>
+        <h2 class="h2" style="margin-top: 18px;">Dal carrello<br/>alla tua cantina.</h2>
+      </div>
+      <p class="lede">Tre passaggi semplici. Pensa tu a scegliere le etichette: della spedizione assicurata si occupa Peter.</p>
+    </div>
+
+    <div class="cart-x-steps reveal">
+      <div class="cart-x-step">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <div class="n">1</div>
+        <h3>Componi la cassa</h3>
+        <p>Aggiungi le bottiglie e arriva a sei della stessa etichetta per attivare lo sconto cartone del −15%. Applica il codice <code style="font-family:var(--font-mono);color:var(--accent-2)">PETER10</code> se è il tuo primo ordine.</p>
+      </div>
+      <div class="cart-x-step">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="n">2</div>
+        <h3>Inserisci i dati</h3>
+        <p>Compila la spedizione e scegli come pagare: carta, PayPal, bonifico o contrassegno. La transazione è cifrata e i tuoi dati restano protetti.</p>
+      </div>
+      <div class="cart-x-step">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3.3 7 12 12l8.7-5M12 12v9"/><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div class="n">3</div>
+        <h3>Ricevi a casa</h3>
+        <p>Prepariamo la cassa con imballo antiurto e partiamo entro 48 ore. Ricevi la mail di conferma con il tracking del corriere. Consegna in 48–72 h.</p>
+      </div>
+    </div>
+
+    <!-- NOTA 18+ -->
+    <div class="cart-x-age reveal">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><text x="12" y="16" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="currentColor" stroke="none">18+</text></svg></div>
+      <p><strong>Vendita riservata ai maggiorenni.</strong> La vendita e la spedizione di alcolici ai minori di 18 anni sono vietate dalla legge: al checkout ti chiederemo di confermare la tua età. Bevi responsabilmente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CROSS-SELL · WINE CLUB (accessoria) -->
+<section class="cart-x-section">
+  <div class="wrap">
+    <div class="cart-x-crossell reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>TI POTREBBE PIACERE · 02</span>
+        <h2>Lascia scegliere<br/>il <em>sommelier</em>.</h2>
+        <p>Con il <strong>Wine Club</strong> di Peter ricevi ogni mese una selezione di etichette della Valtellina e non solo, scelte a mano e spedite a casa. Spesa fissa, sorpresa garantita, prezzi riservati ai soci.</p>
+        <div class="cart-x-cs-actions">
+          <a href="wine-club.html" class="btn btn-accent">Scopri il Wine Club<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="enoteca.html" class="btn btn-ghost">Continua a esplorare</a>
+        </div>
+      </div>
+      <ul class="cart-x-cs-perks">
+        <li>
+          <span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>Selezione mensile firmata Peter<small>Etichette scelte a mano, mai le solite del supermercato.</small></span>
+        </li>
+        <li>
+          <span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>Prezzi riservati ai soci<small>Sconto dedicato e spedizione agevolata su ogni cassa.</small></span>
+        </li>
+        <li>
+          <span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>Schede di degustazione incluse<small>Note di Peter su ogni vino e consigli di abbinamento.</small></span>
+        </li>
+        <li>
+          <span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>Sospendi quando vuoi<small>Nessun vincolo: metti in pausa o disdici in un click.</small></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA CONCLUSIVA (accessoria) -->
+<section class="cta-banner">
+  <div class="cart-x-cta">
+    <span class="eyebrow"><span class="dot"></span>HAI BISOGNO DI UN CONSIGLIO?</span>
+    <h2 class="h1">Non sai quale<br/>bottiglia <em>scegliere</em>?</h2>
+    <p class="lede">Raccontaci un'occasione o un piatto e Peter ti suggerisce l'etichetta giusta. Oppure sfoglia la cantina e lasciati ispirare.</p>
+    <div class="cart-x-cta-actions">
+      <a href="trova-vino.html" class="btn btn-primary">Trova il tuo vino<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="enoteca.html" class="btn btn-ghost">Vai all'enoteca</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Spedizione vini in tutta Italia.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Spedizioni</h5>
+      <ul>
+        <li><p>Gratis sopra € 80</p></li>
+        <li><p>Altrimenti € 9 assicurata</p></li>
+        <li><p>Consegna in 48–72 h</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio · Vendita vietata ai minori di 18 anni</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+  // smooth scroll al checkout dal pulsante riepilogo
+  document.querySelectorAll('a[href="#checkout-section"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var sec = document.getElementById('checkout-section');
+      if (sec && sec.style.display !== 'none') {
+        e.preventDefault();
+        window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

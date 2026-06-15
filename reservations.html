@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prenotazioni · Peter Food Wine & Bar — Sondrio</title>
+  <meta name="description" content="Prenota un tavolo da Peter Food Wine & Bar in Via Stelvio 51, Sondrio. Aperti tutti i giorni tranne il mercoledì. Cucina, aperitivi, taglieri e cantina." />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ============================================================
+       PAGINA PRENOTAZIONI · layer specifico
+       (variabili e classi ereditate da styles.css)
+       ============================================================ */
+
+    /* ---- hero: fila di prova sociale ---- */
+    .res-proof { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+    /* ---- striscia "promesse" sotto il marquee ---- */
+    .res-pledge {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--bg-2);
+    }
+    .res-pledge .pl {
+      padding: 26px 28px; border-right: 1px solid var(--border);
+      display: flex; align-items: center; gap: 16px;
+    }
+    .res-pledge .pl:last-child { border-right: none; }
+    .res-pledge .pl .ico {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px;
+      background: var(--bg-4); display: grid; place-items: center;
+    }
+    .res-pledge .pl .ico svg { width: 20px; height: 20px; stroke: var(--accent-2); fill: none; stroke-width: 1.5; }
+    .res-pledge .pl .tx h4 { font-size: 14.5px; font-weight: 500; letter-spacing: 0; margin-bottom: 3px; }
+    .res-pledge .pl .tx p { font-size: 12.5px; color: var(--fg-muted); line-height: 1.45; }
+    @media (max-width: 880px) {
+      .res-pledge { grid-template-columns: 1fr 1fr; }
+      .res-pledge .pl:nth-child(2) { border-right: none; }
+      .res-pledge .pl:nth-child(1), .res-pledge .pl:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 520px) {
+      .res-pledge { grid-template-columns: 1fr; }
+      .res-pledge .pl { border-right: none; border-bottom: 1px solid var(--border); }
+      .res-pledge .pl:last-child { border-bottom: none; }
+    }
+
+    /* ---- aside: rende l'aside appiccicoso accanto al modulo ---- */
+    @media (min-width: 881px) {
+      .reservation-aside { position: sticky; top: 104px; align-self: start; }
+    }
+
+    /* ---- card "come funziona la prenotazione" ---- */
+    .res-flow {
+      margin-top: 18px; padding: 22px 0 4px;
+      border-top: 1px solid var(--border);
+    }
+    .res-flow h4 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 18px; }
+    .res-flow ol { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .res-flow li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; }
+    .res-flow li .n {
+      width: 26px; height: 26px; border-radius: 50%; margin-top: 1px;
+      border: 1px solid var(--border-gold); color: var(--accent-2);
+      font-family: var(--font-mono); font-size: 12px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .res-flow li .c { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; }
+    .res-flow li .c strong { color: var(--fg); font-weight: 500; }
+
+    /* ---- pulsante WhatsApp nel modulo ---- */
+    .res-or { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-dim); }
+    .res-or::before, .res-or::after { content: ""; width: 30px; height: 1px; background: var(--border); }
+
+    /* ---- assicurazioni rapide sotto al modulo ---- */
+    .res-assure { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; }
+    .res-assure span { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--fg-muted); }
+    .res-assure span svg { width: 15px; height: 15px; stroke: var(--accent-2); fill: none; stroke-width: 1.6; flex-shrink: 0; }
+
+    /* ---- banda fiducia con numeri ---- */
+    .res-trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .res-trust .t {
+      padding: 38px 28px 32px; background: var(--bg-3); border: 1px solid var(--border);
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .res-trust .t:hover { border-color: var(--border-gold); background: var(--bg-4); }
+    .res-trust .t .v { font-size: clamp(38px, 5vw, 56px); font-weight: 200; letter-spacing: 0; line-height: 1; color: var(--fg); }
+    .res-trust .t .v .u { font-size: 18px; color: var(--accent-2); font-family: var(--font-mono); margin-left: 4px; }
+    .res-trust .t .l { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-top: 16px; line-height: 1.5; }
+    @media (max-width: 880px) { .res-trust { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 460px) { .res-trust { grid-template-columns: 1fr; } }
+
+    /* ---- "cosa ti aspetta" timeline serata ---- */
+    .res-expect { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .res-expect .e {
+      position: relative; padding: 34px 26px 30px; min-height: 220px;
+      background: var(--bg-2); border: 1px solid var(--border); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: background 0.5s var(--ease), border-color 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .res-expect .e:hover { background: var(--bg-3); border-color: var(--border-gold); transform: translateY(-4px); }
+    .res-expect .e::before {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease);
+    }
+    .res-expect .e:hover::before { transform: scaleX(1); }
+    .res-expect .e .step { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); margin-bottom: auto; }
+    .res-expect .e .eico { width: 40px; height: 40px; margin: 20px 0 16px; color: var(--accent-2); }
+    .res-expect .e .eico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .res-expect .e h4 { font-size: 21px; font-weight: 300; letter-spacing: 0; margin-bottom: 8px; }
+    .res-expect .e p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; }
+    @media (max-width: 880px) { .res-expect { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 460px) { .res-expect { grid-template-columns: 1fr; } .res-expect .e { min-height: 0; } }
+
+    /* ---- mappa / trovaci mini ---- */
+    .res-find { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    @media (max-width: 880px) { .res-find { grid-template-columns: 1fr; } }
+    .res-find .map-frame { position: relative; aspect-ratio: 16/11; overflow: hidden; border: 1px solid var(--border-gold); background: var(--bg-2); }
+    .res-find .map-frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.9) saturate(1.04); transition: transform 0.8s var(--ease), filter 0.45s var(--ease); }
+    .res-find .map-frame:hover img { transform: scale(1.04); filter: brightness(1.03) saturate(1.07); }
+    .res-find .map-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,6,6,0.08), rgba(10,6,6,0.5)); pointer-events: none; }
+    .res-find .find-list { display: flex; flex-direction: column; }
+    .res-find .find-list .row { padding: 22px 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: start; }
+    .res-find .find-list .row:last-child { border-bottom: 1px solid var(--border); }
+    .res-find .find-list .row .ico { width: 38px; height: 38px; border-radius: 10px; background: var(--bg-3); display: grid; place-items: center; }
+    .res-find .find-list .row .ico svg { width: 19px; height: 19px; stroke: var(--accent-2); fill: none; stroke-width: 1.5; }
+    .res-find .find-list .row h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .res-find .find-list .row p, .res-find .find-list .row a { font-size: 14px; color: var(--fg-muted); line-height: 1.55; }
+    .res-find .find-list .row a:hover { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="hero hero-photo" style="min-height: 78svh;">
+  <div class="hero-photo-bg" aria-hidden="true">
+    <img src="assets/img/vi.webp" alt="Sala interna di Peter Food Wine &amp; Bar con tavoli e parete vini" />
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Prenotazioni</span></div>
+      <span class="eyebrow"><span class="dot"></span>PRENOTA · VIA STELVIO 51 · RISPOSTA WHATSAPP IN UN'ORA</span>
+    </div>
+    <h1 class="display reveal in">Prenota un<br/>tavolo da <em>Peter</em>.</h1>
+    <p class="lede reveal in" style="max-width: 56ch;">
+      Otto tavoli e un bancone con sei sgabelli: meglio avvisare, soprattutto il sabato sera. Compila il modulo o scrivi su WhatsApp — Arianna risponde entro un'ora, dalle 10 alle 22. Nessuna caparra fino a 6 persone.
+    </p>
+    <div class="hero-actions reveal in" style="margin-top: 28px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="#prenota" class="btn btn-primary">Vai al modulo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a href="https://wa.me/393394478342" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp · 339 447 8342</a>
+    </div>
+
+    <!-- prova sociale -->
+    <div class="res-proof reveal in">
+      <div class="hero-social" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <div class="social-rating">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <div class="num"><strong>4,4 / 5</strong> · 528 recensioni Google</div>
+        </div>
+        <div class="social-divider"></div>
+        <div class="social-badge">
+          <div class="top"><span class="star-mark">★</span>Tripadvisor · Travellers' Choice</div>
+          <div class="sub">Tra i preferiti a Sondrio</div>
+        </div>
+        <div class="social-divider"></div>
+        <div class="social-badge">
+          <div class="top">Conferma in giornata</div>
+          <div class="sub">Un solo messaggio, niente attese</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>Prenota</span><span class="bar"></span></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Colazione dalle 07:00</span><span class="sep">·</span>
+    <span>Pranzo 12:00 → 14:30</span><span class="sep">·</span>
+    <span>Aperitivo dalle 17:00</span><span class="sep">·</span>
+    <span>Cena 19:00 → 22:00</span><span class="sep">·</span>
+    <span>Riposo il mercoledì</span><span class="sep">·</span>
+    <span>Colazione dalle 07:00</span><span class="sep">·</span>
+    <span>Pranzo 12:00 → 14:30</span><span class="sep">·</span>
+    <span>Aperitivo dalle 17:00</span><span class="sep">·</span>
+    <span>Cena 19:00 → 22:00</span><span class="sep">·</span>
+    <span>Riposo il mercoledì</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- PLEDGE STRIP -->
+<div class="res-pledge">
+  <div class="pl">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+    <div class="tx"><h4>Risposta in un'ora</h4><p>Arianna scrive su WhatsApp, dalle 10 alle 22.</p></div>
+  </div>
+  <div class="pl">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <div class="tx"><h4>Nessuna caparra</h4><p>Tavoli fino a 6 persone, senza anticipo.</p></div>
+  </div>
+  <div class="pl">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z"/><path d="M12 7v5l3 2"/></svg></div>
+    <div class="tx"><h4>Disdetta libera</h4><p>Cambi programma? Avvisaci, senza penali.</p></div>
+  </div>
+  <div class="pl">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3h18v4H3zM5 7v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7M9 11h6"/></svg></div>
+    <div class="tx"><h4>Allergie gestite</h4><p>Glutine, lattosio, veg & vegano. Basta dirlo.</p></div>
+  </div>
+</div>
+
+<section id="prenota" style="padding-top: clamp(56px,7vw,96px);">
+  <div class="wrap">
+    <div class="reservation-layout">
+
+      <!-- FORM -->
+      <div class="form-card reveal">
+        <h2 class="h3 form-title">Dicci quando vorresti venire.</h2>
+        <p class="form-sub">Una risposta di Arianna arriverà in casella entro un'ora (10:00 — 22:00). Le prenotazioni sono confermate solo dopo il nostro messaggio.</p>
+
+        <form>
+          <div class="form-row">
+            <div class="field">
+              <label for="firstname">Nome</label>
+              <input id="firstname" type="text" required placeholder="Samuele" />
+            </div>
+            <div class="field">
+              <label for="lastname">Cognome</label>
+              <input id="lastname" type="text" required placeholder="Rossi" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" required placeholder="tua@email.it" />
+            </div>
+            <div class="field">
+              <label for="phone">Cellulare</label>
+              <input id="phone" type="tel" required placeholder="+39 ••• ••• ••••" />
+            </div>
+          </div>
+
+          <div class="form-row triple">
+            <div class="field">
+              <label for="date">Data</label>
+              <input id="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="time">Orario</label>
+              <select id="time" required>
+                <option value="07-11">07:00 — 11:30 · colazione</option>
+                <option value="12-14">12:00 — 14:30 · pranzo</option>
+                <option value="17-19">17:00 — 19:00 · aperitivo</option>
+                <option value="19-21" selected>19:00 — 21:30 · cena</option>
+                <option value="21-23">21:30 — 23:00 · dopocena (solo sabato)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guests">Ospiti</label>
+              <select id="guests" required>
+                <option>1 persona</option>
+                <option selected>2 persone</option>
+                <option>3 persone</option>
+                <option>4 persone</option>
+                <option>5 persone</option>
+                <option>6 persone</option>
+                <option>7 — 12 persone · gruppo</option>
+                <option>13+ · vedi eventi privati</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label>Scegli una formula</label>
+              <div class="chip-group">
+                <span class="chip">Aperitivo cena · € 18</span>
+                <span class="chip selected">Cena alla carta</span>
+                <span class="chip">Verticale Valtellina · € 22</span>
+                <span class="chip">Aperitivo & Cantina · € 32</span>
+                <span class="chip">Cena Sforzato · € 65 (sab)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label>Occasione (opzionale)</label>
+              <div class="chip-group">
+                <span class="chip">Compleanno</span>
+                <span class="chip">Anniversario</span>
+                <span class="chip">Lavoro</span>
+                <span class="chip">Celebrazione</span>
+                <span class="chip selected">Solo cena</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label for="allergies">Allergie & intolleranze</label>
+              <input id="allergies" type="text" placeholder="es. glutine, lattosio, vegano, frutti di mare…" />
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="field">
+              <label for="notes">Qualcos'altro che dobbiamo sapere?</label>
+              <textarea id="notes" placeholder="Richieste speciali, abbinamento vini, preferenze sul tavolo. Opzionale."></textarea>
+            </div>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">
+              Richiedi prenotazione
+              <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <small>Nessuna caparra richiesta per i tavoli fino a 6 persone. Per gruppi sopra le 10 persone chiediamo una conferma di € 15/persona, rimborsabile fino a 48h prima.</small>
+          </div>
+
+          <!-- assicurazioni rapide -->
+          <div class="res-assure">
+            <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Conferma via WhatsApp, in giornata</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg>I tuoi dati restano tra noi</span>
+            <span><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z"/><path d="M12 7v5l3 2"/></svg>Disdetta libera, senza penali</span>
+          </div>
+
+          <!-- alternativa WhatsApp per chi va di fretta -->
+          <div style="margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: space-between;">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span class="res-or">oppure</span>
+              <span style="font-size: 14px; color: var(--fg-muted);">Preferisci scrivere? Per stasera o per un last-minute, WhatsApp è la via più veloce.</span>
+            </div>
+            <a href="https://wa.me/393394478342" target="_blank" rel="noopener" class="btn btn-ghost">Scrivi su WhatsApp<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </form>
+      </div>
+
+      <!-- ASIDE -->
+      <aside class="reservation-aside">
+        <div class="aside-block">
+          <h4>Indirizzo</h4>
+          <p>Via Stelvio, 51<br/>23100 Sondrio (SO)</p>
+        </div>
+        <div class="aside-block">
+          <h4>Telefono & WhatsApp</h4>
+          <p><a href="tel:+393394478342" style="border-bottom: 1px solid var(--border-strong); padding-bottom: 2px;">+39 339 447 8342</a></p>
+          <p style="font-size: 13px; color: var(--fg-muted); margin-top: 8px;">Per prenotazioni in giornata, scrivici su WhatsApp dalle 10:00.</p>
+        </div>
+        <div class="aside-block">
+          <h4>Servizio</h4>
+          <div class="hours-row"><span>Lunedì — Martedì</span><strong>07:00 → 21:00</strong></div>
+          <div class="hours-row"><span>Mercoledì</span><strong>Chiuso</strong></div>
+          <div class="hours-row"><span>Giovedì — Venerdì</span><strong>07:00 → 21:00</strong></div>
+          <div class="hours-row"><span>Sabato</span><strong>07:00 → 23:00</strong></div>
+          <div class="hours-row"><span>Domenica</span><strong>08:00 → 20:00</strong></div>
+        </div>
+
+        <!-- come funziona la prenotazione -->
+        <div class="aside-block">
+          <h4>Come funziona</h4>
+          <div class="res-flow" style="border-top:none; padding-top:0;">
+            <ol>
+              <li><span class="n">1</span><span class="c"><strong>Compili il modulo</strong> con data, orario e numero di ospiti. Bastano due minuti.</span></li>
+              <li><span class="n">2</span><span class="c"><strong>Arianna ti risponde</strong> su WhatsApp o via email, entro un'ora dalle 10 alle 22.</span></li>
+              <li><span class="n">3</span><span class="c"><strong>Il tavolo è tuo.</strong> La prenotazione vale solo dopo la nostra conferma.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="aside-block">
+          <h4>Bambini & accessibilità</h4>
+          <p style="font-size: 14px; color: var(--fg-muted); line-height: 1.55;">
+            I bambini sono sempre i benvenuti. Menu bambino a € 8. Ingresso a raso, bagno accessibile, dehors estivo perfetto per i passeggini.
+          </p>
+        </div>
+        <div class="aside-block">
+          <h4>Prenotazioni di gruppo</h4>
+          <p style="font-size: 14px; color: var(--fg-muted); line-height: 1.55;">
+            Per gruppi sopra le 12 persone, eventi e privatizzazioni del locale vai alla <a href="private-events.html" style="color: var(--accent-2);">pagina eventi privati</a>.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / NUMERI -->
+<section style="background: var(--bg-2); padding-top: clamp(64px,8vw,120px); padding-bottom: clamp(64px,8vw,120px);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>PERCHÉ FIDARSI</span>
+        <h2 class="h2" style="margin-top: 20px;">Una prenotazione<br/>che sembra attesa.</h2>
+      </div>
+      <p class="lede">Non un numero in lista, ma un ospite. Dal primo messaggio fino all'ultimo calice, ci occupiamo noi di tutto — orari, allergie, abbinamenti, il tavolo giusto per la tua occasione.</p>
+    </div>
+    <div class="res-trust reveal">
+      <div class="t">
+        <div class="v" data-count="4,4">4,4</div>
+        <div class="l">Stelle su Google<br/>528 recensioni</div>
+      </div>
+      <div class="t">
+        <div class="v" data-count="1" data-suffix="h">1h</div>
+        <div class="l">Tempo medio<br/>di risposta</div>
+      </div>
+      <div class="t">
+        <div class="v" data-count="85" data-suffix="">85</div>
+        <div class="l">Coperti tra sala<br/>e dehors estivo</div>
+      </div>
+      <div class="t">
+        <div class="v" data-count="30" data-suffix="">30</div>
+        <div class="l">Vini al calice<br/>sempre in carta</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSA TI ASPETTA -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>LA TUA SERATA, PASSO PASSO</span>
+        <h2 class="h2" style="margin-top: 20px;">Cosa ti aspetta<br/>quando arrivi.</h2>
+      </div>
+      <p class="lede">Nessuna sorpresa: dall'accoglienza al saluto finale, sai già come andrà. E se hai un'esigenza particolare, scrivila nel modulo — la troveremo pronta al tavolo.</p>
+    </div>
+    <div class="res-expect reveal">
+      <div class="e">
+        <span class="step">01 · Arrivo</span>
+        <div class="eico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/><path d="M9 9v.01M9 13v.01M9 17v.01"/></svg></div>
+        <h4>Ti accogliamo</h4>
+        <p>Trovi il tavolo pronto col tuo nome. Niente attese: la sala è piccola, ti seguiamo da subito.</p>
+      </div>
+      <div class="e">
+        <span class="step">02 · In carta</span>
+        <div class="eico"><svg viewBox="0 0 24 24"><path d="M5 22V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v18l-7-3z"/></svg></div>
+        <h4>Cucina & cantina</h4>
+        <p>Taglieri, piatti del giorno e 30 vini al calice. Sfoglia la <a href="menu.html" style="color:var(--accent-2);">carta della cucina</a> prima di venire.</p>
+      </div>
+      <div class="e">
+        <span class="step">03 · Il calice giusto</span>
+        <div class="eico"><svg viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M5 3h14l-1 6a6 6 0 0 1-12 0z"/></svg></div>
+        <h4>Peter ti guida</h4>
+        <p>Dillo al tavolo o scrivi «abbinamento vini»: Peter costruisce il percorso sui piatti che scegli.</p>
+      </div>
+      <div class="e">
+        <span class="step">04 · A casa</span>
+        <div class="eico"><svg viewBox="0 0 24 24"><path d="M6 2h12l-1 7a5 5 0 0 1-10 0z"/><path d="M9 22h6M12 14v8"/><path d="M18 5h2a2 2 0 0 1 0 4h-1"/></svg></div>
+        <h4>La bottiglia che ami</h4>
+        <p>Ti è piaciuto un vino? Te lo porti a casa: la carta è anche <a href="enoteca.html" style="color:var(--accent-2);">enoteca</a>, −15% da asporto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="testimonial reveal">
+      <blockquote>
+        Arianna risponde a tutti i messaggi WhatsApp entro un'ora. Ogni prenotazione sembra attesa, non concessa.
+      </blockquote>
+      <cite>Recensione cliente · Google <span class="src">· 4,4 / 5 · 528 voti</span></cite>
+    </div>
+  </div>
+</section>
+
+<!-- CROSS-SELL: degustazioni / enoteca -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>NON SOLO UN TAVOLO</span>
+        <h2 class="h2" style="margin-top: 20px;">Trasforma la cena<br/>in qualcosa di più.</h2>
+      </div>
+      <p class="lede">In fase di prenotazione puoi scegliere una delle formule degustazione di Peter. E se una bottiglia ti conquista, te la porti a casa: la stessa carta è anche enoteca, con il 15% di sconto da asporto.</p>
+    </div>
+    <div class="wine-regions reveal">
+      <a href="degustazioni.html" class="wine-region feat" style="text-decoration:none;">
+        <div class="wr-name">Degustazioni guidate</div>
+        <div class="wr-count" style="font-size:clamp(26px,3vw,38px);">Verticale &amp; Sforzato</div>
+        <div class="wr-sub">Tre formule dal pomeriggio alla cena: Peter versa e racconta calice per calice. Da € 22.</div>
+      </a>
+      <a href="omakase.html" class="wine-region" style="text-decoration:none;">
+        <div class="wr-name">Carta vini in sala</div>
+        <div class="wr-count" style="font-size:clamp(26px,3vw,38px);">30 al calice</div>
+        <div class="wr-sub">Cambiano ogni due settimane. Sassella, Sforzato, bollicine e grandi rossi al bicchiere.</div>
+      </a>
+      <a href="enoteca.html" class="wine-region" style="text-decoration:none;">
+        <div class="wr-name">Enoteca online</div>
+        <div class="wr-count" style="font-size:clamp(26px,3vw,38px);">−15% asporto</div>
+        <div class="wr-sub">La bottiglia che hai bevuto qui, spedita a casa in tutta Italia. Gratis sopra € 80.</div>
+      </a>
+      <a href="private-events.html" class="wine-region" style="text-decoration:none;">
+        <div class="wr-name">Gruppi &amp; eventi</div>
+        <div class="wr-count" style="font-size:clamp(26px,3vw,38px);">Da 12 a 80</div>
+        <div class="wr-sub">Compleanni, cene aziendali e privatizzazioni. Menu su misura e cantina dedicata.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TROVACI -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME ARRIVARE</span>
+        <h2 class="h2" style="margin-top: 20px;">Ci trovi<br/>in Via Stelvio 51.</h2>
+      </div>
+      <p class="lede">Nel cuore di Sondrio, a pochi passi dal centro. Parcheggio in zona e fermata dei bus a due minuti. In estate, il dehors all'angolo è il posto migliore per l'aperitivo.</p>
+    </div>
+    <div class="res-find reveal">
+      <a href="https://www.google.com/maps/search/?api=1&query=Peter+Food+Wine+%26+Bar+Via+Stelvio+51+Sondrio" target="_blank" rel="noopener" class="map-frame" aria-label="Apri Peter Food Wine & Bar su Google Maps">
+        <img src="assets/img/hero image.png" alt="Facciata di Peter Food Wine &amp; Bar in Via Stelvio 51, Sondrio" loading="lazy" />
+        <div class="pin"></div>
+      </a>
+      <div class="find-list">
+        <div class="row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Indirizzo</h4><p>Via Stelvio 51, 23100 Sondrio (SO).<br/><a href="https://www.google.com/maps/search/?api=1&query=Peter+Food+Wine+%26+Bar+Via+Stelvio+51+Sondrio" target="_blank" rel="noopener" style="border-bottom:1px solid var(--border-strong); padding-bottom:1px;">Apri in Google Maps</a></p></div>
+        </div>
+        <div class="row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><h4>Telefono & WhatsApp</h4><p><a href="tel:+393394478342" style="border-bottom:1px solid var(--border-strong); padding-bottom:1px;">+39 339 447 8342</a><br/>Risposta dalle 10:00 alle 22:00.</p></div>
+        </div>
+        <div class="row">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div><h4>Orari</h4><p>Lun → Ven e Dom 07:00 → 21:00 · Sabato fino alle 23:00 · <strong style="color:var(--fg);">Riposo il mercoledì</strong>.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" style="background: var(--bg);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>DOMANDE CHE CI ARRIVANO SPESSO</span>
+        <h2 class="h2" style="margin-top: 20px;">Utile<br/>sapere.</h2>
+      </div>
+      <p class="lede">Le domande più frequenti su prenotazioni, gruppi, allergie e orari. Tocca una domanda per leggere la risposta.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 01</span>Si può venire senza prenotare?</div><div class="faq-icon"></div></div>
+        <div class="faq-a"><p>Per colazione e aperitivo al bancone, sempre. Per la cena del sabato sera meglio scrivere. Negli altri giorni infrasettimanali quasi sempre c'è posto fino alle 21:30.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 02</span>Quanto in anticipo devo prenotare?</div><div class="faq-icon"></div></div>
+        <div class="faq-a"><p>Per il sabato sera meglio <strong>3–4 giorni</strong> in anticipo, soprattutto da ottobre a marzo. Per la <strong>Cena Sforzato</strong> (8 coperti) due settimane prima. Per il resto, anche un'ora prima va benissimo.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 03</span>Accettate gruppi?</div><div class="faq-icon"></div></div>
+        <div class="faq-a"><p>Sì, fino a 30 persone con menu concordato in anticipo. Per oltre i 12 chiediamo una telefonata: organizziamo una formula su misura. Per privatizzazioni vai alla <a href="private-events.html" style="color:var(--accent-2);">pagina eventi privati</a>.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 04</span>Gestite allergie e intolleranze?</div><div class="faq-icon"></div></div>
+        <div class="faq-a"><p>Sì, avvisaci anche solo due ore prima. <strong>Glutine, lattosio, vegetariano e vegano</strong> gestiti. Per la celiachia certificata abbiamo pane confezionato e tagliere dedicato.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 05</span>Come confermate la prenotazione?</div><div class="faq-icon"></div></div>
+        <div class="faq-a"><p>Dopo il modulo ti scriviamo su <strong>WhatsApp o via email</strong> entro un'ora (dalle 10 alle 22). La prenotazione è valida solo dopo la nostra conferma. Disdire è libero e senza penali: basta avvisarci.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 06</span>C'è un dress code?</div><div class="faq-icon"></div></div>
+        <div class="faq-a"><p>Nessun dress code. Una sola richiesta: niente profumi troppo intensi al bancone — il vino chiede silenzio nel naso.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">FAQ · 07</span>Posso abbinare i vini alla cena?</div><div class="faq-icon"></div></div>
+        <div class="faq-a"><p>È il nostro mestiere. Indica «abbinamento vini» nelle note o chiedilo al tavolo: Peter costruisce il percorso al calice sui piatti che scegli. Trovi qualche idea nella <a href="menu.html#abbinamenti" style="color:var(--accent-2);">pagina cucina</a>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINALE -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>TI ASPETTIAMO</span>
+  <h2 class="h1">Il tavolo è pronto.<br/>Manca <em>solo tu</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Compila il modulo o scrivici su WhatsApp: Arianna conferma entro un'ora. Nessuna caparra fino a sei persone, disdetta libera.</p>
+  <div class="actions">
+    <a href="#prenota" class="btn btn-primary">Prenota un tavolo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="https://wa.me/393394478342" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp · 339 447 8342</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /><p>Enoteca, cucina e aperitivo. Via Stelvio 51, 23100 Sondrio (SO).</p></div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>Trovaci</h5><ul><li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li><li><a href="tel:+393394478342">+39 339 447 8342</a></li><li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li></ul></div>
+    <div class="footer-col"><h5>Orari</h5><ul><li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li><li><p>Sabato<br/>07:00 → 23:00</p></li><li><p>Mercoledì<br/>Riposo</p></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine & Bar · Sondrio</span>
+    <div class="socials"><a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a></div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

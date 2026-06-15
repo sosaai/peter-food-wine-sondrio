@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galleria · Peter Food Wine & Bar — Sondrio</title>
+  <meta name="description" content="La galleria di Peter Food Wine & Bar: la sala, il bancone, la cantina, i taglieri e i piatti caldi. Foto del locale in Via Stelvio 51, Sondrio." />
+  <meta name="theme-color" content="#0a0606" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ===== GALLERIA — mosaico foto reali + lightbox ===== */
+    .gal-section { padding-top: clamp(56px, 7vw, 96px); }
+    .gal-section + .gal-section { padding-top: 0; }
+    .gal-group-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 28px; flex-wrap: wrap;
+      margin-bottom: clamp(28px, 3.5vw, 44px);
+      padding-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    .gal-group-head .gh-left { max-width: 64ch; }
+    .gal-group-head .gh-num {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--accent-2);
+    }
+    .gal-group-head h2 { margin-top: 12px; }
+    .gal-group-head h2 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .gal-group-head .gh-note {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--fg-muted); white-space: nowrap;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .gal-group-head .gh-note::before { content: ""; width: 22px; height: 1px; background: var(--border-gold); }
+
+    /* mosaico: 12 colonne, righe automatiche; ogni foto cliccabile per il lightbox */
+    .mosaic { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 72px; grid-auto-flow: dense; gap: 6px; }
+    .ph {
+      position: relative; overflow: hidden; background: var(--bg-2);
+      cursor: zoom-in; border: 1px solid var(--border);
+    }
+    .ph img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1.1s var(--ease), filter 0.6s var(--ease);
+      filter: brightness(0.9) saturate(1.02);
+    }
+    .ph:hover img { transform: scale(1.05); filter: brightness(1.04) saturate(1.06); }
+    .ph .cap {
+      position: absolute; inset: 0; padding: 18px;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+      opacity: 0; transition: opacity 0.4s var(--ease);
+      background: linear-gradient(180deg, transparent 38%, rgba(10,6,6,0.34) 62%, rgba(10,6,6,0.9) 100%);
+    }
+    .ph:hover .cap, .ph:focus-visible .cap { opacity: 1; }
+    .ph:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+    .ph .cap .t { font-size: 14px; font-weight: 400; color: var(--fg); letter-spacing: 0; line-height: 1.25; }
+    .ph .cap .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); }
+    .ph .zoom {
+      position: absolute; top: 14px; right: 14px;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(10,6,6,0.55); border: 1px solid var(--border-strong);
+      opacity: 0; transform: scale(0.85); transition: all 0.35s var(--ease);
+      backdrop-filter: blur(6px);
+    }
+    .ph:hover .zoom { opacity: 1; transform: scale(1); }
+    .ph .zoom svg { width: 13px; height: 13px; stroke: var(--fg); fill: none; stroke-width: 1.6; }
+
+    /* span helpers per il mosaico */
+    .s-wide  { grid-column: span 8; grid-row: span 5; }
+    .s-tall  { grid-column: span 4; grid-row: span 7; }
+    .s-big   { grid-column: span 6; grid-row: span 6; }
+    .s-med   { grid-column: span 4; grid-row: span 5; }
+    .s-med-w { grid-column: span 6; grid-row: span 4; }
+    .s-sq    { grid-column: span 4; grid-row: span 4; }
+    .s-sm    { grid-column: span 3; grid-row: span 4; }
+    @media (max-width: 880px) {
+      .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+      .s-wide, .s-tall, .s-big, .s-med, .s-med-w, .s-sq, .s-sm { grid-column: span 1; grid-row: span 1; }
+      .s-wide, .s-big { grid-column: span 2; }
+    }
+
+    /* Instagram cross-link */
+    .ig-band { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ig-card {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+    .ig-card .ig-copy .eyebrow { display: inline-block; margin-bottom: 20px; }
+    .ig-card .ig-copy h2 { margin-bottom: 18px; }
+    .ig-card .ig-copy h2 em { font-family: var(--font-jp); font-style: normal; color: var(--accent-2); }
+    .ig-card .ig-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .ig-card .ig-actions .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ig-grid .ph { aspect-ratio: 1/1; }
+    .ig-grid .ph .ig-tag {
+      position: absolute; bottom: 10px; left: 10px;
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--fg); background: rgba(10,6,6,0.5); padding: 3px 8px; border-radius: 100px;
+      border: 1px solid var(--border-strong); opacity: 0; transition: opacity 0.35s var(--ease);
+    }
+    .ig-grid .ph:hover .ig-tag { opacity: 1; }
+    @media (max-width: 768px) { .ig-card { grid-template-columns: 1fr; } }
+
+    /* ===== LIGHTBOX ===== */
+    .lb {
+      position: fixed; inset: 0; z-index: 2000;
+      display: none; align-items: center; justify-content: center;
+      padding: clamp(20px, 5vw, 64px);
+      background: rgba(6, 3, 3, 0.94);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      opacity: 0; transition: opacity 0.35s var(--ease);
+    }
+    .lb.open { display: flex; opacity: 1; }
+    .lb-stage { position: relative; max-width: min(1180px, 96vw); max-height: 88vh; display: flex; flex-direction: column; gap: 16px; }
+    .lb-frame {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      max-height: 80vh; overflow: hidden;
+      border: 1px solid var(--border-gold); background: var(--bg);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+    }
+    .lb-frame img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; object-fit: contain; }
+    .lb-cap {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      padding: 0 4px;
+    }
+    .lb-cap .lc-t { font-size: 16px; font-weight: 300; color: var(--fg); letter-spacing: 0; }
+    .lb-cap .lc-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-2); }
+    .lb-cap .lc-count { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--fg-muted); }
+    .lb-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 52px; height: 52px; border-radius: 50%;
+      display: grid; place-items: center; z-index: 5;
+      background: rgba(15, 9, 9, 0.7); border: 1px solid var(--border-strong);
+      color: var(--fg); transition: all 0.3s var(--ease);
+      backdrop-filter: blur(8px);
+    }
+    .lb-btn:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-50%) scale(1.06); }
+    .lb-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .lb-prev { left: clamp(8px, 2vw, -26px); }
+    .lb-next { right: clamp(8px, 2vw, -26px); }
+    .lb-close {
+      position: absolute; top: clamp(14px, 3vw, 28px); right: clamp(14px, 3vw, 28px); z-index: 10;
+      width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(15, 9, 9, 0.7); border: 1px solid var(--border-strong);
+      color: var(--fg); transition: all 0.3s var(--ease); backdrop-filter: blur(8px);
+    }
+    .lb-close:hover { background: var(--accent); border-color: var(--accent); transform: rotate(90deg); }
+    .lb-close svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    @media (max-width: 640px) {
+      .lb-prev { left: 6px; } .lb-next { right: 6px; }
+      .lb-btn { width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- HERO -->
+<header class="hero hero-photo" style="min-height: 78svh;">
+  <div class="hero-photo-bg" aria-hidden="true">
+    <img src="assets/img/hero image.png" alt="La facciata serale di Peter Food Wine &amp; Bar a Sondrio" />
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Galleria</span></div>
+      <span class="eyebrow"><span class="dot"></span>GALLERIA · VIA STELVIO 51, SONDRIO</span>
+    </div>
+    <h1 class="display reveal in">Una sala,<br/>in <em>frammenti</em>.</h1>
+    <p class="lede reveal in" style="max-width: 56ch;">
+      La vetrina sull'angolo di Via Stelvio, il bancone in legno e ottone, i taglieri, la parete delle bottiglie. Qualche scorcio del locale e della squadra — il resto si vede meglio dal vivo, con un calice in mano.
+    </p>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>La vetrina</span><span class="sep">·</span>
+    <span>Il bancone in ottone</span><span class="sep">·</span>
+    <span>I taglieri Slow Food</span><span class="sep">·</span>
+    <span>La parete delle bottiglie</span><span class="sep">·</span>
+    <span>L'aperitivo</span><span class="sep">·</span>
+    <span>La squadra</span><span class="sep">·</span>
+    <span>La vetrina</span><span class="sep">·</span>
+    <span>Il bancone in ottone</span><span class="sep">·</span>
+    <span>I taglieri Slow Food</span><span class="sep">·</span>
+    <span>La parete delle bottiglie</span><span class="sep">·</span>
+    <span>L'aperitivo</span><span class="sep">·</span>
+    <span>La squadra</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- ====== LA FACCIATA ====== -->
+<section class="gal-section">
+  <div class="wrap">
+    <div class="gal-group-head reveal">
+      <div class="gh-left">
+        <span class="gh-num">L'angolo di Via Stelvio · 01</span>
+        <h2 class="h2">La <em>facciata</em>.</h2>
+        <p class="lede" style="margin-top:14px;">La vetrina sull'angolo, la tenda bordeaux, il dehors d'estate. Da fuori si capisce subito che dentro c'è qualcosa di buono.</p>
+      </div>
+      <span class="gh-note">4 scorci</span>
+    </div>
+
+    <div class="mosaic reveal">
+      <button class="ph s-wide" data-full="assets/img/hero image.png" data-cap="La facciata serale sull'angolo di Via Stelvio 51" data-k="La facciata · Sondrio" aria-label="Apri foto: facciata serale">
+        <img src="assets/img/hero image.png" alt="Facciata serale di Peter Food Wine &amp; Bar con insegna illuminata e dehors" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">La facciata</span><span class="t">L'angolo riconoscibile, alla sera</span></span>
+      </button>
+      <button class="ph s-med" data-full="assets/img/w.webp" data-cap="Installazione di bottiglie davanti al locale" data-k="Esterno" aria-label="Apri foto: installazione di bottiglie">
+        <img src="assets/img/w.webp" alt="Installazione con bottiglie davanti a Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Fuori</span><span class="t">Il vino si vede gia dalla strada</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/ta_2c_d3_e1_d7_caption.jpg" data-cap="Un brindisi all'aperto davanti al locale" data-k="Dehors" aria-label="Apri foto: brindisi all'aperto">
+        <img src="assets/img/ta_2c_d3_e1_d7_caption.jpg" alt="Gruppo di ospiti che brinda all'aperto davanti a Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Dehors</span><span class="t">Calici e tavoli sull'angolo</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/sl_4413074.jpg" data-cap="Aperitivo servito al tavolo" data-k="Aperitivo estivo" aria-label="Apri foto: aperitivo al tavolo">
+        <img src="assets/img/sl_4413074.jpg" alt="Aperitivo con drink e assaggi servito al tavolo" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Al tavolo</span><span class="t">Un aperitivo semplice, ben servito</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SALA & BANCONE ====== -->
+<section class="gal-section">
+  <div class="wrap">
+    <div class="gal-group-head reveal">
+      <div class="gh-left">
+        <span class="gh-num">Bancone, sala, luce calda · 02</span>
+        <h2 class="h2">La sala &amp; il <em>bancone</em>.</h2>
+        <p class="lede" style="margin-top:14px;">Il locale va mostrato prima del piatto: banco, scaffali, tavoli e luce calda danno fiducia a chi deve prenotare.</p>
+      </div>
+      <span class="gh-note">8 scorci</span>
+    </div>
+
+    <div class="mosaic reveal">
+      <button class="ph s-wide" data-full="assets/img/inter.webp" data-cap="Bancone e sala di Peter Food Wine & Bar" data-k="La sala" aria-label="Apri foto: sala e bancone">
+        <img src="assets/img/inter.webp" alt="Bancone, esposizione prodotti e sala interna di Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">La sala</span><span class="t">Il banco come primo punto di accoglienza</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/interno.webp" data-cap="Il bancone lungo con la parete vini sul fondo" data-k="Banco" aria-label="Apri foto: bancone lungo">
+        <img src="assets/img/interno.webp" alt="Bancone interno con legno, luci calde e scaffali di vino" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Banco</span><span class="t">La linea calda del servizio</span></span>
+      </button>
+      <button class="ph s-big" data-full="assets/img/unterno.jpg" data-cap="La sala apparecchiata davanti alla parete vini" data-k="Sala" aria-label="Apri foto: sala apparecchiata">
+        <img src="assets/img/unterno.jpg" alt="Sala con tavoli apparecchiati e grande parete vini" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Sala</span><span class="t">Tavoli raccolti, bottiglie a vista</span></span>
+      </button>
+      <button class="ph s-sq" data-full="assets/img/vi.webp" data-cap="Tavoli e scaffale bottiglie nella sala" data-k="Tavoli" aria-label="Apri foto: tavoli interni">
+        <img src="assets/img/vi.webp" alt="Tavoli interni davanti agli scaffali di vino" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Tavoli</span><span class="t">Posti vicini alla cantina</span></span>
+      </button>
+      <button class="ph s-sq" data-full="assets/img/sl_4413133.jpg" data-cap="Panoramica del negozio e del banco gastronomia" data-k="Panoramica" aria-label="Apri foto: panoramica interna">
+        <img src="assets/img/sl_4413133.jpg" alt="Panoramica interna del banco e degli scaffali" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Panoramica</span><span class="t">Banco, scaffali e passaggio</span></span>
+      </button>
+      <button class="ph s-med" data-full="assets/img/sl_4412988.jpg" data-cap="Banco gastronomia e insegna interna" data-k="Banco" aria-label="Apri foto: banco gastronomia">
+        <img src="assets/img/sl_4412988.jpg" alt="Banco gastronomia con insegna Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Banco</span><span class="t">La parte gastronomia del locale</span></span>
+      </button>
+      <button class="ph s-tall" data-full="assets/img/sl_4413095.jpg" data-cap="Dettaglio verticale del banco interno" data-k="Dettaglio" aria-label="Apri foto: dettaglio banco interno">
+        <img src="assets/img/sl_4413095.jpg" alt="Dettaglio verticale del banco interno con scaffali" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Dettaglio</span><span class="t">Verticale utile per mobile e stories</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/sl_4413174.jpg" data-cap="La sala durante il servizio" data-k="Servizio" aria-label="Apri foto: sala durante il servizio">
+        <img src="assets/img/sl_4413174.jpg" alt="Sala di Peter Food Wine &amp; Bar durante il servizio con ospiti ai tavoli" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Servizio</span><span class="t">Il locale vivo, non solo vuoto</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CANTINA & PRODOTTI ====== -->
+<section class="gal-section">
+  <div class="wrap">
+    <div class="gal-group-head reveal">
+      <div class="gh-left">
+        <span class="gh-num">Cinquecento etichette · 03</span>
+        <h2 class="h2">Cantina &amp; <em>prodotti</em>.</h2>
+        <p class="lede" style="margin-top:14px;">Questa sezione sostiene l'enoteca: bottiglie, scaffali, prodotti confezionati e dettagli che fanno capire scelta e competenza.</p>
+      </div>
+      <span class="gh-note">8 scorci</span>
+    </div>
+
+    <div class="mosaic reveal">
+      <button class="ph s-big" data-full="assets/img/noonf.webp" data-cap="La grande parete dei vini" data-k="Cantina" aria-label="Apri foto: grande parete vini">
+        <img src="assets/img/noonf.webp" alt="Grande parete con bottiglie selezionate nella cantina di Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Cantina</span><span class="t">La parete che racconta la carta</span></span>
+      </button>
+      <button class="ph s-big" data-full="assets/img/vini.webp" data-cap="Scaffale vini con etichette selezionate" data-k="Vini" aria-label="Apri foto: scaffale vini">
+        <img src="assets/img/vini.webp" alt="Scaffale di vini con etichette selezionate da Peter" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Vini</span><span class="t">Etichette a vista, facili da scegliere</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/ppe.webp" data-cap="Selezione di bottiglie in casse di legno" data-k="Enoteca" aria-label="Apri foto: casse vino">
+        <img src="assets/img/ppe.webp" alt="Bottiglie in cassette di legno nell'enoteca di Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Enoteca</span><span class="t">Bottiglie pronte per il tavolo o l'asporto</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/winrr.webp" data-cap="Bottiglie e tappi nella selezione del locale" data-k="Dettaglio vino" aria-label="Apri foto: bottiglie e tappi">
+        <img src="assets/img/winrr.webp" alt="Bottiglie e tappi nella selezione di Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Dettaglio</span><span class="t">La parte tattile della cantina</span></span>
+      </button>
+      <button class="ph s-sq" data-full="assets/img/sl_4413029.jpg" data-cap="Bottiglie esposte tra tappi e prodotti" data-k="Bottiglie" aria-label="Apri foto: bottiglie esposte">
+        <img src="assets/img/sl_4413029.jpg" alt="Bottiglie esposte tra tappi e prodotti gastronomici" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Bottiglie</span><span class="t">Vino e prodotti sul banco</span></span>
+      </button>
+      <button class="ph s-sq" data-full="assets/img/foodù.webp" data-cap="Dettaglio di prodotti dolci al banco" data-k="Prodotti" aria-label="Apri foto: prodotti al banco">
+        <img src="assets/img/foodù.webp" alt="Dettaglio di prodotti dolci e vasetti al banco" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Prodotti</span><span class="t">Piccoli dettagli da banco</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/sl_4413050.jpg" data-cap="Scaffali con prodotti gastronomici" data-k="Dispensa" aria-label="Apri foto: scaffali prodotti">
+        <img src="assets/img/sl_4413050.jpg" alt="Scaffali con prodotti gastronomici selezionati" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Dispensa</span><span class="t">Pasta, snack e specialita da portare via</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/sl_4413152.jpg" data-cap="Confezioni regalo e prodotti da scaffale" data-k="Regali" aria-label="Apri foto: confezioni regalo">
+        <img src="assets/img/sl_4413152.jpg" alt="Confezioni regalo e prodotti sugli scaffali del locale" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Regali</span><span class="t">Prodotti pronti anche per l'asporto</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== APERITIVO & CUCINA ====== -->
+<section class="gal-section">
+  <div class="wrap">
+    <div class="gal-group-head reveal">
+      <div class="gh-left">
+        <span class="gh-num">Calici, taglieri, cucina veloce · 04</span>
+        <h2 class="h2">Aperitivo &amp; <em>cucina</em>.</h2>
+        <p class="lede" style="margin-top:14px;">Qui stanno le foto appetitose: taglieri, calici, piatti caldi e servizio. Sono immagini da prenotazione immediata.</p>
+      </div>
+      <span class="gh-note">10 scorci</span>
+    </div>
+
+    <div class="mosaic reveal">
+      <button class="ph s-tall" data-full="assets/img/ape.webp" data-cap="Tagliere verticale con salumi e formaggi" data-k="Tagliere" aria-label="Apri foto: tagliere verticale">
+        <img src="assets/img/ape.webp" alt="Tagliere verticale con salumi e formaggi servito da Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Tagliere</span><span class="t">La foto verticale per mobile</span></span>
+      </button>
+      <button class="ph s-wide" data-full="assets/img/apee.webp" data-cap="Tagliere e calici al tavolo" data-k="Aperitivo" aria-label="Apri foto: tagliere e calici">
+        <img src="assets/img/apee.webp" alt="Tagliere con salumi, formaggi e calici al tavolo" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Aperitivo</span><span class="t">Calice, tagliere e legno del tavolo</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/apeee.webp" data-cap="Spritz al tavolo" data-k="Spritz" aria-label="Apri foto: spritz al tavolo">
+        <img src="assets/img/apeee.webp" alt="Spritz al tavolo con aperitivo" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Spritz</span><span class="t">Il colore forte dell'aperitivo</span></span>
+      </button>
+      <button class="ph s-big" data-full="assets/img/aper.webp" data-cap="Piatto caldo con verdure, carne e patate" data-k="Cucina" aria-label="Apri foto: piatto caldo">
+        <img src="assets/img/aper.webp" alt="Piatto caldo con verdure, carne e patate servito a tavola" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Cucina</span><span class="t">Sostanza da pranzo e cena</span></span>
+      </button>
+      <button class="ph s-med" data-full="assets/img/bo.webp" data-cap="Due drink scuri al tavolo" data-k="Cocktail" aria-label="Apri foto: due cocktail">
+        <img src="assets/img/bo.webp" alt="Due drink scuri serviti al tavolo con il locale sullo sfondo" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Cocktail</span><span class="t">Un'alternativa al calice</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/peter ape.webp" data-cap="Peter con un tagliere pronto per il servizio" data-k="Servizio" aria-label="Apri foto: Peter con tagliere">
+        <img src="assets/img/peter ape.webp" alt="Peter con un tagliere pronto per il servizio" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Servizio</span><span class="t">La foto che unisce persona e prodotto</span></span>
+      </button>
+      <button class="ph s-tall" data-full="assets/img/peter.webp" data-cap="Peter con il tagliere in sala" data-k="Peter" aria-label="Apri foto: Peter con tagliere in sala">
+        <img src="assets/img/peter.webp" alt="Peter con un tagliere in sala" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Peter</span><span class="t">Verticale diretto e personale</span></span>
+      </button>
+      <button class="ph s-med" data-full="assets/img/sl_4413006.jpg" data-cap="Tagliere servito su botte davanti alle bottiglie" data-k="Tagliere" aria-label="Apri foto: tagliere su botte">
+        <img src="assets/img/sl_4413006.jpg" alt="Tagliere servito su una botte davanti alla parete vini" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Tagliere</span><span class="t">Il classico davanti alle bottiglie</span></span>
+      </button>
+      <button class="ph s-tall" data-full="assets/img/ta_22_1e_cf_a8_peter-food-wine-bar.jpg" data-cap="Menu, calice e mise en place al tavolo" data-k="Tavola" aria-label="Apri foto: menu e calice">
+        <img src="assets/img/ta_22_1e_cf_a8_peter-food-wine-bar.jpg" alt="Menu, calice e mise en place al tavolo" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Tavola</span><span class="t">Il dettaglio che prepara la cena</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/ta_29_e3_19_e7_caption.jpg" data-cap="Caffe servito all'aperto" data-k="Tavolo fuori" aria-label="Apri foto: caffe all'aperto">
+        <img src="assets/img/ta_29_e3_19_e7_caption.jpg" alt="Caffe servito su un tavolo all'aperto" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Tavolo fuori</span><span class="t">Una pausa anche al mattino</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CAFFE & DOLCI ====== -->
+<section class="gal-section">
+  <div class="wrap">
+    <div class="gal-group-head reveal">
+      <div class="gh-left">
+        <span class="gh-num">Dal mattino al dolce · 05</span>
+        <h2 class="h2">Caffe &amp; <em>dolci</em>.</h2>
+        <p class="lede" style="margin-top:14px;">Il wine bar apre presto: queste immagini servono a non far sembrare il locale solo serale.</p>
+      </div>
+      <span class="gh-note">3 scorci</span>
+    </div>
+
+    <div class="mosaic reveal">
+      <button class="ph s-tall" data-full="assets/img/caffe.webp" data-cap="Caffe e dolce serviti al tavolo" data-k="Caffe" aria-label="Apri foto: caffe e dolce">
+        <img src="assets/img/caffe.webp" alt="Caffe e dolce serviti al tavolo dentro Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Caffe</span><span class="t">La pausa del mattino al bancone</span></span>
+      </button>
+      <button class="ph s-wide" data-full="assets/img/peter panettoni.jpg" data-cap="Peter tra le confezioni di panettone" data-k="Dolci" aria-label="Apri foto: Peter e panettoni">
+        <img src="assets/img/peter panettoni.jpg" alt="Peter tra le confezioni di panettone e dolci da banco" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Dolci</span><span class="t">Prodotti da regalo e da colazione</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/sl_4413114.jpg" data-cap="Coppa gelato e dolce" data-k="Dessert" aria-label="Apri foto: dessert">
+        <img src="assets/img/sl_4413114.jpg" alt="Coppa gelato e dolce servito come dessert" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Dessert</span><span class="t">La chiusura dolce del pasto</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PERSONE ====== -->
+<section class="gal-section">
+  <div class="wrap">
+    <div class="gal-group-head reveal">
+      <div class="gh-left">
+        <span class="gh-num">Peter, Arianna, ospiti · 06</span>
+        <h2 class="h2">Le <em>persone</em>.</h2>
+        <p class="lede" style="margin-top:14px;">Le foto con volti danno fiducia: Peter e Arianna non devono stare solo nel testo, devono comparire nel racconto visivo.</p>
+      </div>
+      <span class="gh-note">4 scorci</span>
+    </div>
+
+    <div class="mosaic reveal">
+      <button class="ph s-tall" data-full="assets/img/peter e arianna.webp" data-cap="Peter e Arianna davanti alla parete vini" data-k="Peter &amp; Arianna" aria-label="Apri foto: Peter e Arianna">
+        <img src="assets/img/peter e arianna.webp" alt="Peter e Arianna davanti alla parete vini" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Peter &amp; Arianna</span><span class="t">Volti reali, accoglienza vera</span></span>
+      </button>
+      <button class="ph s-wide" data-full="assets/img/official_personale.jpg" data-cap="Peter e la squadra di Peter Food Wine & Bar" data-k="Team" aria-label="Apri foto: team Peter Food Wine Bar">
+        <img src="assets/img/official_personale.webp" alt="Peter e la squadra di Peter Food Wine &amp; Bar con tagliere e calici" loading="lazy" style="object-position: center 28%;" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Team</span><span class="t">La squadra al bancone</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/sl_4413006.jpg" data-cap="Servizio del tagliere davanti alla cantina" data-k="Servizio" aria-label="Apri foto: servizio tagliere">
+        <img src="assets/img/sl_4413006.jpg" alt="Servizio del tagliere davanti alla cantina" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Servizio</span><span class="t">Tagliere e persone nello stesso frame</span></span>
+      </button>
+      <button class="ph s-med-w" data-full="assets/img/ta_2c_d3_e1_d7_caption.jpg" data-cap="Ospiti che brindano davanti al locale" data-k="Ospiti" aria-label="Apri foto: ospiti davanti al locale">
+        <img src="assets/img/ta_2c_d3_e1_d7_caption.jpg" alt="Ospiti che brindano davanti a Peter Food Wine &amp; Bar" loading="lazy" />
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        <span class="cap"><span class="k">Ospiti</span><span class="t">Il locale vissuto, non solo fotografato</span></span>
+      </button>
+    </div>
+
+    <div class="facts reveal" style="margin-top: clamp(40px,5vw,72px);">
+      <div class="fact"><div class="num"><span data-count="500">500</span><span class="unit">etich.</span></div><div class="label">In cantina</div></div>
+      <div class="fact"><div class="num"><span data-count="80">80</span><span class="unit">valle</span></div><div class="label">Valtellinesi</div></div>
+      <div class="fact"><div class="num"><span data-count="8">8</span><span class="unit">tavoli</span></div><div class="label">Una sala piccola</div></div>
+      <div class="fact"><div class="num"><span data-count="4,4">4,4</span><span class="unit">★</span></div><div class="label">Google · 528 voti</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== INSTAGRAM ====== -->
+<section class="ig-band">
+  <div class="wrap">
+    <div class="ig-card">
+      <div class="ig-copy reveal">
+        <span class="eyebrow"><span class="dot"></span>@PETERFOODWINEBAR</span>
+        <h2 class="h2">Il resto è su <em>Instagram</em>.</h2>
+        <p class="lede">I taglieri del giorno, le bottiglie appena arrivate, le sere d'aperitivo. Le pubblichiamo lì, quasi ogni giorno — seguici e vieni a trovarci.</p>
+        <div class="ig-actions">
+          <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+            Seguici su Instagram
+          </a>
+          <a href="reservations.html" class="btn btn-ghost">Prenota un tavolo</a>
+        </div>
+      </div>
+      <div class="ig-grid reveal">
+        <button class="ph" data-full="assets/img/ape.webp" data-cap="Tagliere di salumi e formaggi valtellinesi" data-k="@peterfoodwinebar" aria-label="Apri foto Instagram: tagliere">
+          <img src="assets/img/ape.webp" alt="Tagliere di salumi e formaggi pubblicato su Instagram da Peter Food Wine &amp; Bar" loading="lazy" />
+          <span class="ig-tag">#tagliere</span>
+        </button>
+        <button class="ph" data-full="assets/img/apeee.webp" data-cap="Spritz e aperitivo" data-k="@peterfoodwinebar" aria-label="Apri foto Instagram: aperitivo">
+          <img src="assets/img/apeee.webp" alt="Spritz e aperitivo pubblicati su Instagram da Peter Food Wine &amp; Bar" loading="lazy" />
+          <span class="ig-tag">#aperitivo</span>
+        </button>
+        <button class="ph" data-full="assets/img/noonf.webp" data-cap="La parete delle bottiglie" data-k="@peterfoodwinebar" aria-label="Apri foto Instagram: la cantina">
+          <img src="assets/img/noonf.webp" alt="La parete delle bottiglie pubblicata su Instagram da Peter Food Wine &amp; Bar" loading="lazy" />
+          <span class="ig-tag">#cantina</span>
+        </button>
+        <button class="ph" data-full="assets/img/caffe.webp" data-cap="Caffe e dolce" data-k="@peterfoodwinebar" aria-label="Apri foto Instagram: caffe">
+          <img src="assets/img/caffe.webp" alt="Caffe e dolce pubblicati su Instagram da Peter Food Wine &amp; Bar" loading="lazy" />
+          <span class="ig-tag">#caffe</span>
+        </button>
+        <button class="ph" data-full="assets/img/hero image.png" data-cap="L'angolo di Via Stelvio" data-k="@peterfoodwinebar" aria-label="Apri foto Instagram: la facciata">
+          <img src="assets/img/hero image.png" alt="La facciata pubblicata su Instagram da Peter Food Wine &amp; Bar" loading="lazy" />
+          <span class="ig-tag">#viastelvio</span>
+        </button>
+        <button class="ph" data-full="assets/img/peter e arianna.webp" data-cap="Peter e Arianna" data-k="@peterfoodwinebar" aria-label="Apri foto Instagram: Peter e Arianna">
+          <img src="assets/img/peter e arianna.webp" alt="Peter e Arianna pubblicati su Instagram da Peter Food Wine &amp; Bar" loading="lazy" />
+          <span class="ig-tag">#peter</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="testimonial reveal">
+      <blockquote>
+        Le foto sono un ricordo inadeguato di un locale come questo — il vapore della cioccolata, la curvatura del legno del bancone, il calice contro la luce. Ma sono il massimo che possiamo offrire da uno schermo.
+      </blockquote>
+      <cite>Arianna Silvestri <span class="src">· sala & immagine</span></cite>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>VEDILA DI PERSONA</span>
+  <h2 class="h1">Una sala si vede<br/>meglio <em>dentro</em>.</h2>
+  <p class="lede" style="margin: 0 auto;">Aperti da lunedì a domenica, riposo il mercoledì. Via Stelvio 51, Sondrio.</p>
+  <div class="actions">
+    <a href="reservations.html" class="btn btn-primary">Prenota un tavolo<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="omakase.html" class="btn btn-ghost">Vai alla carta vini</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /><p>Enoteca, cucina e aperitivo. Via Stelvio 51, 23100 Sondrio (SO).</p></div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="magazine.html">Magazine</a></li>
+        <li><a href="come-funziona.html">Come si gestisce</a></li>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>Trovaci</h5><ul><li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li><li><a href="tel:+393394478342">+39 339 447 8342</a></li><li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li></ul></div>
+    <div class="footer-col"><h5>Orari</h5><ul><li><p>Lun → Ven · Dom<br/>07:00 → 21:00</p></li><li><p>Sabato<br/>07:00 → 23:00</p></li><li><p>Mercoledì<br/>Riposo</p></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine & Bar · Sondrio</span>
+    <div class="socials"><a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a></div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Chiudi">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="lb-stage">
+    <div class="lb-frame">
+      <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto precedente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <img id="lbImg" src="assets/img/hero image.png" alt="Anteprima galleria Peter Food Wine & Bar" />
+      <button class="lb-btn lb-next" id="lbNext" aria-label="Foto successiva">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="lb-cap">
+      <div><span class="lc-k" id="lbK"></span> &nbsp; <span class="lc-t" id="lbT"></span></div>
+      <span class="lc-count" id="lbCount"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox vanilla, null-guarded -->
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbT = document.getElementById('lbT');
+  var lbK = document.getElementById('lbK');
+  var lbCount = document.getElementById('lbCount');
+  var btnClose = document.getElementById('lbClose');
+  var btnPrev = document.getElementById('lbPrev');
+  var btnNext = document.getElementById('lbNext');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.ph[data-full]'));
+  if (!lb || !lbImg || !items.length) return;
+
+  var idx = 0;
+
+  function render() {
+    var el = items[idx];
+    if (!el) return;
+    var full = el.getAttribute('data-full') || (el.querySelector('img') && el.querySelector('img').getAttribute('src')) || '';
+    var cap = el.getAttribute('data-cap') || '';
+    var k = el.getAttribute('data-k') || '';
+    lbImg.setAttribute('src', full);
+    lbImg.setAttribute('alt', cap);
+    if (lbT) lbT.textContent = cap;
+    if (lbK) lbK.textContent = k;
+    if (lbCount) lbCount.textContent = (idx + 1) + ' / ' + items.length;
+  }
+
+  function open(i) {
+    idx = (i + items.length) % items.length;
+    render();
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (btnClose) { try { btnClose.focus(); } catch (e) {} }
+  }
+  function close() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  function next() { idx = (idx + 1) % items.length; render(); }
+  function prev() { idx = (idx - 1 + items.length) % items.length; render(); }
+
+  items.forEach(function (el, i) {
+    el.addEventListener('click', function () { open(i); });
+  });
+  if (btnClose) btnClose.addEventListener('click', close);
+  if (btnNext) btnNext.addEventListener('click', function (e) { e.stopPropagation(); next(); });
+  if (btnPrev) btnPrev.addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+
+  // click sullo sfondo per chiudere (non sull'immagine o sui controlli)
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || (e.target.classList && e.target.classList.contains('lb-stage'))) close();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') next();
+    else if (e.key === 'ArrowLeft') prev();
+  });
+})();
+</script>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

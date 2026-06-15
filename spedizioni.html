@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spedizioni, resi e conservazione del vino — Peter Food Wine & Bar · Sondrio</title>
+  <meta name="description" content="Come spediamo il vino: zone e tempi di consegna in Valtellina, Italia e isole, costi (gratis sopra € 80), imballo antiurto assicurato, tracking 24–72h. Politica resi per bottiglie difettose o danneggiate, conservazione in cantina e normativa 18+ sulla vendita di alcolici online." />
+  <meta name="keywords" content="spedizione vino Italia, costi spedizione vino, resi vino difettoso, imballo vino assicurato, conservazione vino, vendita alcolici online 18+, consegna vino Valtellina" />
+  <meta name="theme-color" content="#0a0606" />
+  <meta property="og:title" content="Spedizioni, resi e conservazione — Peter Food Wine & Bar" />
+  <meta property="og:description" content="Spedizione assicurata in tutta Italia, gratis sopra € 80. Tempi 24–72h con tracking, imballo antiurto, politica resi chiara e vendita riservata ai maggiorenni." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/shop.css" />
+  <style>
+    /* ====== SPEDIZIONI — page layer ====== */
+
+    /* hero ambient art (cassa di legno + sigillo, in CSS) */
+    .ship-head { position: relative; isolation: isolate; }
+    .ship-head::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background:
+        radial-gradient(120% 90% at 82% 12%, rgba(160, 25, 22, 0.26) 0%, transparent 56%),
+        radial-gradient(90% 70% at 8% 92%, rgba(203, 162, 79, 0.10) 0%, transparent 60%);
+    }
+    .ship-head .head-art {
+      position: absolute; top: 50%; right: clamp(-40px, -2vw, -10px); transform: translateY(-50%);
+      width: clamp(220px, 26vw, 360px); aspect-ratio: 1/1; z-index: -1; pointer-events: none;
+      opacity: 0.5;
+      -webkit-mask-image: radial-gradient(circle at center, #000 55%, transparent 78%);
+              mask-image: radial-gradient(circle at center, #000 55%, transparent 78%);
+    }
+    .ship-head .head-art svg { width: 100%; height: 100%; fill: none; stroke: var(--accent-2); stroke-width: 0.7; opacity: 0.9; }
+    @media (max-width: 768px) { .ship-head .head-art { display: none; } }
+
+    .ship-intro { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+    @media (max-width: 880px) { .ship-intro { grid-template-columns: 1fr; } }
+    .ship-intro .ledep { font-size: clamp(17px, 1.4vw, 20px); color: var(--fg-muted); line-height: 1.6; font-weight: 300; }
+    .ship-intro .ledep + .ledep { margin-top: 18px; }
+    .ship-quick { display: grid; gap: 4px; }
+    .ship-quick .sq {
+      display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: center;
+      padding: 22px 24px; background: var(--bg-2); border: 1px solid var(--border);
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .ship-quick .sq:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .ship-quick .sq .sq-ico { width: 38px; height: 38px; color: var(--accent-2); }
+    .ship-quick .sq .sq-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .ship-quick .sq .sq-t { font-size: 16px; font-weight: 400; color: var(--fg); }
+    .ship-quick .sq .sq-s { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--fg-muted); margin-top: 3px; }
+
+    /* zone consegna */
+    .zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .zone {
+      position: relative; padding: clamp(28px, 2.8vw, 40px); background: var(--bg-3); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .zone:hover { border-color: var(--border-gold); background: var(--bg-4); }
+    .zone.feat { background: linear-gradient(165deg, rgba(160,25,22,0.16), var(--bg-3) 60%); border-color: var(--border-gold); }
+    .zone .z-name { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); }
+    .zone .z-time { font-size: clamp(34px, 4vw, 46px); font-weight: 200; letter-spacing: 0; line-height: 1; color: var(--fg); }
+    .zone .z-time .u { font-size: 15px; color: var(--accent-2); font-family: var(--font-mono); margin-left: 6px; }
+    .zone .z-areas { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; }
+    .zone .z-cost { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14px; color: var(--fg); }
+    .zone .z-cost strong { color: var(--accent-2); font-weight: 500; }
+    @media (max-width: 880px) { .zones { grid-template-columns: 1fr; } }
+
+    /* tabella riassuntiva */
+    .ship-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+    table.ship-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    table.ship-table th, table.ship-table td { text-align: left; padding: 18px 22px; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+    table.ship-table thead th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-2); background: var(--bg-3); font-weight: 500; }
+    table.ship-table tbody tr { transition: background 0.3s var(--ease); }
+    table.ship-table tbody tr:hover { background: var(--bg-2); }
+    table.ship-table tbody tr:last-child td { border-bottom: none; }
+    table.ship-table td:first-child { color: var(--fg); font-weight: 400; }
+    table.ship-table td { color: var(--fg-muted); }
+    table.ship-table td strong { color: var(--fg); font-weight: 500; }
+    table.ship-table .free { color: var(--accent-2); font-weight: 500; }
+
+    /* come imballiamo — passi numerati */
+    .pack-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    @media (max-width: 980px) { .pack-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .pack-steps { grid-template-columns: 1fr; } }
+    .pack-step {
+      position: relative; padding: clamp(28px, 2.6vw, 38px); background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 16px;
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .pack-step:hover { border-color: var(--border-gold); background: var(--bg-3); }
+    .pack-step::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 36px; height: 2px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%); opacity: 0.6;
+    }
+    .pack-step .ps-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
+    .pack-step .ps-ico { width: 40px; height: 40px; color: var(--accent-2); }
+    .pack-step .ps-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; }
+    .pack-step h3 { font-size: 19px; font-weight: 400; letter-spacing: 0; color: var(--fg); }
+    .pack-step p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+
+    /* ritiro in negozio */
+    .pickup { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--bg-3); border: 1px solid var(--border-gold); border-radius: var(--radius); overflow: hidden; }
+    @media (max-width: 880px) { .pickup { grid-template-columns: 1fr; } }
+    .pickup .pk-body { padding: clamp(34px, 4vw, 60px); display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+    .pickup .pk-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-2); display: inline-flex; align-items: center; gap: 10px; }
+    .pickup .pk-tag::before { content: ""; width: 18px; height: 1px; background: var(--accent-2); }
+    .pickup h3 { font-size: clamp(26px, 3vw, 38px); font-weight: 300; letter-spacing: 0; line-height: 1.1; }
+    .pickup p { font-size: 15px; color: var(--fg-muted); line-height: 1.65; max-width: 46ch; }
+    .pickup p strong { color: var(--fg); font-weight: 500; }
+    .pickup .pk-meta { display: flex; gap: 36px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--border); margin-top: 6px; }
+    .pickup .pk-meta > div { display: flex; flex-direction: column; gap: 5px; }
+    .pickup .pk-meta label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); }
+    .pickup .pk-meta span { font-size: 15px; color: var(--fg); font-weight: 400; }
+    .pickup .pk-meta span.free { color: var(--accent-2); font-weight: 500; }
+    .pickup .pk-map {
+      position: relative; min-height: 280px; overflow: hidden;
+      background:
+        radial-gradient(120% 100% at 30% 20%, rgba(160,25,22,0.18), transparent 60%),
+        linear-gradient(165deg, #1c1010, #120a0a);
+      border-left: 1px solid var(--border);
+    }
+    @media (max-width: 880px) { .pickup .pk-map { border-left: none; border-top: 1px solid var(--border); min-height: 220px; } }
+    .pickup .pk-map .grid-lines { position: absolute; inset: 0; opacity: 0.35;
+      background-image: repeating-linear-gradient(0deg, rgba(245,235,208,0.05) 0 1px, transparent 1px 38px), repeating-linear-gradient(90deg, rgba(245,235,208,0.05) 0 1px, transparent 1px 38px);
+    }
+    .pickup .pk-map .road { position: absolute; left: -10%; right: -10%; top: 58%; height: 2px; background: rgba(203,162,79,0.3); transform: rotate(-7deg); }
+    .pickup .pk-map .road.v { left: 38%; top: -10%; bottom: -10%; width: 2px; height: auto; right: auto; transform: rotate(8deg); }
+    .pickup .pk-map .pin {
+      position: absolute; top: 48%; left: 44%; transform: translate(-50%, -100%);
+      width: 14px; height: 14px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(160,25,22,0.28), 0 0 0 16px rgba(160,25,22,0.12);
+      animation: pulse 2.4s var(--ease) infinite;
+    }
+    .pickup .pk-map .pin-label {
+      position: absolute; top: 48%; left: 44%; transform: translate(14px, -130%);
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg);
+      background: rgba(10,6,6,0.72); border: 1px solid var(--border-strong); padding: 5px 9px; border-radius: 4px; white-space: nowrap;
+    }
+
+    /* tracking timeline */
+    .track-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+    .track-line::before { content: ""; position: absolute; top: 19px; left: 8%; right: 8%; height: 1px; background: var(--border); }
+    @media (max-width: 760px) { .track-line { grid-template-columns: 1fr; } .track-line::before { left: 19px; right: auto; top: 8%; bottom: 8%; width: 1px; height: auto; } }
+    .track-step { position: relative; padding: 0 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+    @media (max-width: 760px) { .track-step { flex-direction: row; align-items: flex-start; text-align: left; padding: 18px 0 18px 0; gap: 22px; } }
+    .track-step .tk-dot {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--bg-3); border: 1px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; z-index: 1;
+    }
+    .track-step .tk-dot svg { width: 19px; height: 19px; fill: none; stroke: var(--accent-2); stroke-width: 1.4; }
+    .track-step .tk-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
+    .track-step h4 { font-size: 16px; font-weight: 400; color: var(--fg); letter-spacing: 0; }
+    .track-step p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; max-width: 26ch; }
+    @media (max-width: 760px) { .track-step p { max-width: none; } }
+    .track-step .tk-text { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    @media (max-width: 760px) { .track-step .tk-text { align-items: flex-start; } }
+
+    /* blocchi policy (resi, conservazione, normativa) */
+    .policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    @media (max-width: 880px) { .policy-grid { grid-template-columns: 1fr; } }
+    .policy {
+      padding: clamp(30px, 3vw, 46px); background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 16px;
+      transition: border-color 0.4s var(--ease);
+    }
+    .policy:hover { border-color: var(--border-gold); }
+    .policy .p-ico { width: 46px; height: 46px; color: var(--accent-2); }
+    .policy .p-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; }
+    .policy h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 300; letter-spacing: 0; }
+    .policy p { font-size: 14.5px; color: var(--fg-muted); line-height: 1.65; }
+    .policy p strong { color: var(--fg); font-weight: 500; }
+    .policy ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .policy ul li { font-size: 14px; color: var(--fg-muted); display: flex; align-items: flex-start; gap: 11px; line-height: 1.55; }
+    .policy ul li::before { content: ""; flex-shrink: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-2); margin-top: 8px; }
+
+    /* conservazione a casa — fascia consigli */
+    .home-tips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    @media (max-width: 980px) { .home-tips { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .home-tips { grid-template-columns: 1fr; } }
+    .home-tip { padding: clamp(26px, 2.4vw, 34px); background: var(--bg-3); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; transition: background 0.4s var(--ease), border-color 0.4s var(--ease); }
+    .home-tip:hover { background: var(--bg-4); border-color: var(--border-gold); }
+    .home-tip .ht-ico { width: 34px; height: 34px; color: var(--accent-2); }
+    .home-tip .ht-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; }
+    .home-tip .ht-val { font-size: clamp(22px, 2.4vw, 30px); font-weight: 200; letter-spacing: 0; color: var(--fg); line-height: 1; }
+    .home-tip .ht-val .u { font-family: var(--font-mono); font-size: 13px; color: var(--accent-2); margin-left: 4px; }
+    .home-tip h4 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); }
+    .home-tip p { font-size: 13.5px; color: var(--fg-muted); line-height: 1.55; }
+
+    /* normativa 18+ banner */
+    .age-banner {
+      display: grid; grid-template-columns: 72px 1fr; gap: 26px; align-items: center;
+      padding: clamp(28px, 3vw, 44px); border: 1px solid var(--border-gold); border-radius: var(--radius);
+      background: linear-gradient(165deg, rgba(160,25,22,0.14), var(--bg-2) 70%);
+    }
+    .age-banner .ab-seal {
+      width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--accent-2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-sans); font-weight: 300; font-size: 22px; color: var(--accent-2); letter-spacing: 0;
+    }
+    .age-banner h3 { font-size: clamp(20px, 2vw, 26px); font-weight: 300; letter-spacing: 0; margin-bottom: 8px; }
+    .age-banner p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; max-width: 80ch; }
+    @media (max-width: 600px) { .age-banner { grid-template-columns: 1fr; text-align: center; } .age-banner .ab-seal { margin: 0 auto; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-shell">
+  <nav class="nav">
+    <a href="index.html" class="brand" aria-label="Peter Food Wine & Bar"><img class="logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" /></a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Cucina</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Enoteca<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="enoteca.html" role="menuitem">Catalogo vini</a>
+          <a href="confronta.html" role="menuitem">Confronta vini</a>
+          <a href="trova-vino.html" role="menuitem">Trova il tuo vino</a>
+          <a href="vignaioli.html" role="menuitem">I Vignaioli</a>
+          <a href="magazine.html" role="menuitem">Magazine</a>
+          <a href="gift-card.html" role="menuitem">Gift Card</a>
+          <a href="aziende.html" role="menuitem">Aziende & B2B</a>
+        </div>
+      </div>
+      <a href="degustazioni.html">Degustazioni</a>
+      <a href="wine-club.html">Wine Club</a>
+      <div class="nav-drop">
+        <button class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Il Locale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="chef.html" role="menuitem">Peter, il sommelier</a>
+          <a href="omakase.html" role="menuitem">Carta Vini in sala</a>
+          <a href="la-cantina.html" role="menuitem">La Cantina</a>
+          <a href="gallery.html" role="menuitem">Galleria</a>
+          <a href="private-events.html" role="menuitem">Eventi privati</a>
+          <a href="spedizioni.html" role="menuitem">Spedizioni</a>
+          <a href="faq.html" role="menuitem">FAQ</a>
+          <a href="account.html" role="menuitem">Il mio account</a>
+        </div>
+      </div>
+      <a href="contact.html">Contatti</a>
+    </div>
+    <a href="carrello.html" class="cart-link" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+    <a href="reservations.html" class="cta-mini">Prenota</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+  </nav>
+</div>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Cucina</a>
+  <span class="mm-divider">Enoteca</span>
+  <a href="enoteca.html">Catalogo vini</a>
+  <a href="confronta.html">Confronta vini</a>
+  <a href="trova-vino.html">Trova il tuo vino</a>
+  <a href="vignaioli.html">I Vignaioli</a>
+  <a href="magazine.html">Magazine</a>
+  <a href="gift-card.html">Gift Card</a>
+  <a href="aziende.html">Aziende & B2B</a>
+  <a href="carrello.html">Carrello</a>
+  <span class="mm-divider">Il Locale</span>
+  <a href="chef.html">Peter, il sommelier</a>
+  <a href="omakase.html">Carta Vini in sala</a>
+  <a href="la-cantina.html">La Cantina</a>
+  <a href="gallery.html">Galleria</a>
+  <a href="private-events.html">Eventi privati</a>
+  <a href="spedizioni.html">Spedizioni</a>
+  <a href="faq.html">FAQ</a>
+  <a href="account.html">Il mio account</a>
+  <a href="degustazioni.html">Degustazioni</a>
+  <a href="wine-club.html">Wine Club</a>
+  <a href="contact.html">Contatti</a>
+  <a href="reservations.html">Prenota un tavolo</a>
+</div>
+
+<!-- PAGE HEAD -->
+<header class="page-head ship-head">
+  <div class="head-art" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <rect x="38" y="58" width="124" height="100" rx="4"/>
+      <path d="M38 84h124M70 58v100M130 58v100"/>
+      <path d="M38 70l124 0M52 58l18 26M148 58l-18 26"/>
+      <circle cx="100" cy="44" r="20"/>
+      <path d="M92 44l5 6 11-12"/>
+      <path d="M30 158h140"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Spedizioni &amp; resi</span></div>
+      <h1 class="h1">Spedizioni, resi<br/>e <em>conservazione</em>.</h1>
+    </div>
+    <div class="meta">
+      <span>Spedizione assicurata</span>
+      <span>Gratis sopra € 80</span>
+      <span>Consegna 24 – 72h</span>
+    </div>
+  </div>
+</header>
+
+<!-- INTRO + QUICK FACTS -->
+<section>
+  <div class="wrap">
+    <div class="ship-intro reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>COME SPEDIAMO · 01</span>
+        <p class="ledep" style="margin-top: 22px;">Ogni bottiglia che esce da Via Stelvio viaggia come la tratteremmo noi: imballo antiurto specifico per il vino, spedizione assicurata e corriere espresso con tracking. Spediamo in tutta Italia con la stessa cura con cui scegliamo le etichette.</p>
+        <p class="ledep">Il vino è fragile e teme il caldo: per questo prepariamo le casse il giorno stesso della spedizione e, nei mesi più caldi, possiamo posticipare la partenza per evitare i picchi di temperatura. Se hai dubbi, scrivici prima di ordinare.</p>
+      </div>
+      <div class="ship-quick">
+        <div class="sq"><div class="sq-ico"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="sq-t">Spedizione gratuita sopra € 80</div><div class="sq-s">€ 9 sotto soglia · Italia continentale</div></div></div>
+        <div class="sq"><div class="sq-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div><div class="sq-t">Consegna in 24 – 72 ore</div><div class="sq-s">Corriere espresso con tracking</div></div></div>
+        <div class="sq"><div class="sq-ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div><div><div class="sq-t">Imballo antiurto assicurato</div><div class="sq-s">Polistirolo sagomato + cartone rinforzato</div></div></div>
+        <div class="sq"><div class="sq-ico"><svg viewBox="0 0 24 24"><path d="M3 3h18v6H3zM6 9v12h12V9M9 13h6"/></svg></div><div><div class="sq-t">Reso facile per bottiglie difettose</div><div class="sq-s">Rimborso o sostituzione</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE E TEMPI -->
+<section style="background: var(--bg-2); padding-top: 0;">
+  <div class="wrap" style="padding-top: clamp(80px, 10vw, 160px);">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>ZONE E TEMPI · 02</span>
+        <h2 class="h2" style="margin-top: 20px;">Dove arriviamo,<br/>in quanto tempo.</h2>
+      </div>
+      <p class="lede">I tempi indicati sono lavorativi e decorrono dalla spedizione (entro 24–48h dall'ordine). In Valtellina e provincia di Sondrio consegniamo spesso noi, in giornata su accordo.</p>
+    </div>
+
+    <div class="zones reveal">
+      <div class="zone feat">
+        <div class="z-name">Sondrio &amp; Valtellina</div>
+        <div class="z-time">24<span class="u">ore</span></div>
+        <div class="z-areas">Sondrio città, media e alta Valtellina, Valchiavenna. Consegna a mano possibile in giornata, su accordo con Peter.</div>
+        <div class="z-cost"><strong>Gratis</strong> sopra € 50 · ritiro in sede sempre gratuito</div>
+      </div>
+      <div class="zone">
+        <div class="z-name">Italia continentale</div>
+        <div class="z-time">24–48<span class="u">ore</span></div>
+        <div class="z-areas">Tutte le regioni della penisola. Corriere espresso assicurato con tracking via email e SMS.</div>
+        <div class="z-cost"><strong>Gratis</strong> sopra € 80 · altrimenti € 9</div>
+      </div>
+      <div class="zone">
+        <div class="z-name">Isole &amp; zone disagiate</div>
+        <div class="z-time">48–72<span class="u">ore</span></div>
+        <div class="z-areas">Sicilia, Sardegna, isole minori e località remote. Tempi leggermente più lunghi per via del corriere.</div>
+        <div class="z-cost"><strong>Gratis</strong> sopra € 120 · altrimenti € 14</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABELLA RIASSUNTIVA -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>RIEPILOGO · 03</span>
+        <h2 class="h2" style="margin-top: 20px;">Costi e tempi,<br/>a colpo d'occhio.</h2>
+      </div>
+      <p class="lede">Tutto quello che ti serve sapere prima di ordinare, in una tabella. Il calcolo esatto della spedizione lo vedi comunque nel carrello prima di pagare.</p>
+    </div>
+
+    <div class="ship-table-wrap reveal">
+      <table class="ship-table">
+        <thead>
+          <tr>
+            <th>Destinazione</th>
+            <th>Tempi di consegna</th>
+            <th>Spedizione gratuita</th>
+            <th>Costo sotto soglia</th>
+            <th>Tracking</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ritiro in sede · Via Stelvio 51</td>
+            <td>Subito disponibile</td>
+            <td class="free">Sempre gratuito</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Sondrio &amp; Valtellina</td>
+            <td><strong>24h</strong> lavorative</td>
+            <td class="free">Sopra € 50</td>
+            <td>€ 7</td>
+            <td>Sì</td>
+          </tr>
+          <tr>
+            <td>Italia continentale</td>
+            <td><strong>24–48h</strong> lavorative</td>
+            <td class="free">Sopra € 80</td>
+            <td>€ 9</td>
+            <td>Sì</td>
+          </tr>
+          <tr>
+            <td>Sicilia &amp; Sardegna</td>
+            <td><strong>48–72h</strong> lavorative</td>
+            <td class="free">Sopra € 120</td>
+            <td>€ 14</td>
+            <td>Sì</td>
+          </tr>
+          <tr>
+            <td>Isole minori &amp; zone disagiate</td>
+            <td><strong>48–72h</strong> lavorative</td>
+            <td class="free">Sopra € 120</td>
+            <td>€ 16</td>
+            <td>Sì</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top: 18px; font-size: 13px; max-width: 80ch;">I cartoni misti da 6 bottiglie godono dello sconto cartone −15% sul prezzo di listino, applicato automaticamente nel carrello. Le soglie di spedizione gratuita si calcolano sull'importo dopo lo sconto.</p>
+  </div>
+</section>
+
+<!-- COME IMBALLIAMO -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>L'IMBALLAGGIO · 04</span>
+        <h2 class="h2" style="margin-top: 20px;">Preparata il giorno<br/>stesso, protetta<br/>fino a casa.</h2>
+      </div>
+      <p class="lede">Il vino è vivo e fragile: non lo lasciamo mai fermo in magazzino già imballato. Prepariamo la cassa solo quando il corriere è in arrivo, così la bottiglia resta in cantina fino all'ultimo momento.</p>
+    </div>
+
+    <div class="pack-steps reveal">
+      <div class="pack-step">
+        <div class="ps-num">Passo 01</div>
+        <div class="ps-ico"><svg viewBox="0 0 24 24"><path d="M9 2h6v5l-1 1v12a2 2 0 0 1-2 2h-0a2 2 0 0 1-2-2V8L9 7z"/><path d="M8 15h8"/></svg></div>
+        <h3>Selezione dalla cantina</h3>
+        <p>Le bottiglie restano a temperatura controllata fino alla preparazione: nessuna sosta in zone calde o esposte alla luce.</p>
+      </div>
+      <div class="pack-step">
+        <div class="ps-num">Passo 02</div>
+        <div class="ps-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></div>
+        <h3>Alveare antiurto</h3>
+        <p>Ogni bottiglia entra in un alloggiamento dedicato in <strong>polistirolo sagomato</strong> o cartone alveolare a doppia onda. Niente contatto tra vetro e vetro.</p>
+      </div>
+      <div class="pack-step">
+        <div class="ps-num">Passo 03</div>
+        <div class="ps-ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Spedizione assicurata</h3>
+        <p>L'invio è coperto da assicurazione sul <strong>valore pieno dell'ordine</strong>. Se qualcosa va storto in viaggio, il rischio è nostro, non tuo.</p>
+      </div>
+      <div class="pack-step">
+        <div class="ps-num">Passo 04</div>
+        <div class="ps-ico"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6"/><circle cx="12" cy="12" r="4"/><path d="M5 12H2M22 12h-3"/></svg></div>
+        <h3>Attenzione al caldo</h3>
+        <p>Da giugno ad agosto monitoriamo le temperature: se servono, posticipiamo la partenza o spediamo a inizio settimana per evitare il weekend in deposito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RITIRO IN NEGOZIO -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>RITIRO IN NEGOZIO · 05</span>
+        <h2 class="h2" style="margin-top: 20px;">Sei di Sondrio?<br/>Passa a ritirare.</h2>
+      </div>
+      <p class="lede">Ordina online e ritira in enoteca quando preferisci: nessun costo di spedizione, nessuna attesa del corriere. Le bottiglie ti aspettano già pronte al banco.</p>
+    </div>
+
+    <div class="pickup reveal">
+      <div class="pk-body">
+        <span class="pk-tag">Sempre gratuito</span>
+        <h3>Ritiro in enoteca,<br/>quando vuoi tu.</h3>
+        <p>Scegli <strong>"Ritiro in sede"</strong> alla cassa: ti avvisiamo appena l'ordine è pronto, di norma in giornata. Puoi anche farti consigliare un abbinamento al volo da Peter mentre sei qui.</p>
+        <div class="pk-meta">
+          <div>
+            <label>Indirizzo</label>
+            <span>Via Stelvio 51<br/>23100 Sondrio (SO)</span>
+          </div>
+          <div>
+            <label>Costo</label>
+            <span class="free">€ 0 · gratis</span>
+          </div>
+          <div>
+            <label>Pronto in</label>
+            <span>Giornata lavorativa</span>
+          </div>
+        </div>
+      </div>
+      <div class="pk-map" aria-hidden="true">
+        <div class="grid-lines"></div>
+        <div class="road"></div>
+        <div class="road v"></div>
+        <div class="pin"></div>
+        <div class="pin-label">Peter · Via Stelvio 51</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section style="background: var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>TRACKING · 06</span>
+        <h2 class="h2" style="margin-top: 20px;">Dall'ordine alla<br/>tua porta, passo<br/>per passo.</h2>
+      </div>
+      <p class="lede">Ti teniamo aggiornato a ogni fase: ricevi email e SMS con il numero di tracciamento, così sai sempre dov'è il tuo vino.</p>
+    </div>
+
+    <div class="track-line reveal">
+      <div class="track-step">
+        <div class="tk-dot"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg></div>
+        <div class="tk-text">
+          <span class="tk-num">01 · Ordine</span>
+          <h4>Conferma ricevuta</h4>
+          <p>Email di riepilogo subito dopo il pagamento, con il dettaglio delle bottiglie.</p>
+        </div>
+      </div>
+      <div class="track-step">
+        <div class="tk-dot"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="1"/><path d="M4 10h16M9 6V4h6v2"/></svg></div>
+        <div class="tk-text">
+          <span class="tk-num">02 · Preparazione</span>
+          <h4>Imballiamo in giornata</h4>
+          <p>Prepariamo la cassa antiurto il giorno stesso della spedizione, mai prima.</p>
+        </div>
+      </div>
+      <div class="track-step">
+        <div class="tk-dot"><svg viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 9h4l3 3v4h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <div class="tk-text">
+          <span class="tk-num">03 · In viaggio</span>
+          <h4>Numero di tracking</h4>
+          <p>Ricevi il link di tracciamento via email e SMS: segui il pacco in tempo reale.</p>
+        </div>
+      </div>
+      <div class="track-step">
+        <div class="tk-dot"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg></div>
+        <div class="tk-text">
+          <span class="tk-num">04 · Consegna</span>
+          <h4>A casa tua, 24–72h</h4>
+          <p>Controlla il pacco alla consegna. Se è danneggiato, firma con riserva e avvisaci.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESI + CONSERVAZIONE -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>RESI &amp; CONSERVAZIONE · 07</span>
+        <h2 class="h2" style="margin-top: 20px;">Se qualcosa<br/>non va, ci siamo.</h2>
+      </div>
+      <p class="lede">Capita raramente, ma se una bottiglia arriva danneggiata o difettosa la sostituiamo o ti rimborsiamo. E ti raccontiamo come conserviamo e spediamo il vino, perché arrivi come è partito.</p>
+    </div>
+
+    <div class="policy-grid reveal">
+      <div class="policy">
+        <div class="p-ico"><svg viewBox="0 0 48 48"><path d="M6 6h36v10H6zM10 16v26h28V16M18 24h12"/><path d="M30 4l-3 4M18 4l3 4"/></svg></div>
+        <h3>Resi e bottiglie difettose</h3>
+        <p>Controlla il pacco alla consegna. Se la confezione è visibilmente danneggiata, <strong>firma con riserva</strong> al corriere e scattaci una foto.</p>
+        <ul>
+          <li><strong>Bottiglia rotta o danneggiata in viaggio</strong>: sostituzione gratuita o rimborso, basta una foto entro 48h dalla consegna.</li>
+          <li><strong>Vino difettoso</strong> (tappo, ossidazione): scrivici, valutiamo insieme e in genere sostituiamo la bottiglia.</li>
+          <li><strong>Ripensamento</strong>: il vino è un alimento, per igiene non accettiamo resi di bottiglie integre già spedite, salvo accordi.</li>
+          <li>Rimborsi entro <strong>14 giorni</strong> sullo stesso metodo di pagamento.</li>
+        </ul>
+      </div>
+      <div class="policy">
+        <div class="p-ico"><svg viewBox="0 0 48 48"><path d="M16 6h16v8l-2 2v18a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V16l-2-2z"/><path d="M14 26h20M22 14h4"/></svg></div>
+        <h3>Come conserviamo e spediamo</h3>
+        <p>La nostra cantina di Via Stelvio mantiene le bottiglie a <strong>12–16 °C</strong>, al buio e in posizione corretta. Le prepariamo solo al momento della spedizione.</p>
+        <ul>
+          <li>Imballo in <strong>polistirolo sagomato</strong> o cartone alveolare a doppia onda.</li>
+          <li>Spedizione assicurata sul valore pieno dell'ordine.</li>
+          <li>Nei mesi caldi possiamo posticipare la partenza per proteggere il vino dal calore.</li>
+          <li>Consiglio: una volta ricevuta, lascia riposare la bottiglia <strong>qualche giorno</strong> prima di aprirla.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSERVAZIONE A CASA -->
+<section style="background: var(--bg-2); padding-top: 0;">
+  <div class="wrap" style="padding-top: clamp(80px, 10vw, 160px);">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>A CASA TUA · 08</span>
+        <h2 class="h2" style="margin-top: 20px;">Quattro regole<br/>per non sbagliare.</h2>
+      </div>
+      <p class="lede">Una volta arrivato, il vino vive bene con poche attenzioni. Niente cantina professionale: basta scegliere il posto giusto in casa.</p>
+    </div>
+
+    <div class="home-tips reveal">
+      <div class="home-tip">
+        <div class="ht-ico"><svg viewBox="0 0 24 24"><path d="M10 3h4v9a4 4 0 1 1-4 0z"/><path d="M9 12h6"/></svg></div>
+        <div class="ht-val">12–16<span class="u">°C</span></div>
+        <h4>Temperatura</h4>
+        <p>Fresco e costante. Evita gli sbalzi: meglio una cantina o un armadio lontano dai fornelli.</p>
+      </div>
+      <div class="home-tip">
+        <div class="ht-ico"><svg viewBox="0 0 24 24"><path d="M3 12h3M18 12h3M12 3v3M12 18v3"/><circle cx="12" cy="12" r="4"/><path d="M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <div class="ht-val">Buio</div>
+        <h4>Luce</h4>
+        <p>La luce diretta, soprattutto il sole, invecchia il vino. Tienilo al riparo, in penombra.</p>
+      </div>
+      <div class="home-tip">
+        <div class="ht-ico"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></div>
+        <div class="ht-val">Sdraiato</div>
+        <h4>Posizione</h4>
+        <p>Le bottiglie con tappo in sughero vanno coricate, così il tappo resta umido e sigilla bene.</p>
+      </div>
+      <div class="home-tip">
+        <div class="ht-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div class="ht-val">2–3<span class="u">gg</span></div>
+        <h4>Dopo il viaggio</h4>
+        <p>Lascia riposare la bottiglia un paio di giorni dopo la consegna prima di stapparla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="wrap-narrow">
+    <div class="section-head reveal" style="display:block; text-align:center;">
+      <span class="eyebrow" style="justify-content:center;"><span class="dot"></span>DOMANDE FREQUENTI · 09</span>
+      <h2 class="h2" style="margin-top: 20px;">Le domande che<br/>ci fate più spesso.</h2>
+      <p class="lede" style="margin: 16px auto 0;">Tutto sulla spedizione, in breve. Per ogni altro dubbio, scrivici: rispondiamo noi.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">01</span>Quanto costa la spedizione e quando è gratuita?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>In Italia continentale la spedizione è <strong>gratuita sopra € 80</strong>, altrimenti costa € 9. In provincia di Sondrio è gratis sopra € 50 (€ 7 sotto soglia), mentre per isole e zone disagiate è gratis sopra € 120. Il <strong>ritiro in sede è sempre gratuito</strong>. Il costo esatto lo vedi nel carrello prima di pagare.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">02</span>In quanto tempo arriva il mio ordine?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Spediamo entro <strong>24–48h dall'ordine</strong>. Da lì il corriere consegna in 24h in Valtellina, 24–48h in Italia continentale e 48–72h su isole e località remote. I tempi sono lavorativi e si riferiscono alle consegne standard.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">03</span>Posso seguire la spedizione con un tracking?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Sì. Appena il pacco parte ricevi via <strong>email e SMS</strong> il numero di tracciamento con il link per seguire la consegna in tempo reale. Per ogni spedizione tramite corriere il tracking è sempre incluso.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">04</span>Come imballate il vino per la spedizione?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Ogni bottiglia viaggia in un alloggiamento dedicato in <strong>polistirolo sagomato</strong> o cartone alveolare a doppia onda, senza contatto vetro-vetro. Prepariamo la cassa solo il giorno della spedizione e l'invio è <strong>assicurato sul valore pieno</strong> dell'ordine.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">05</span>Una bottiglia è arrivata rotta o difettosa. Cosa faccio?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Scattaci una <strong>foto entro 48h</strong> dalla consegna e scrivici: provvediamo alla sostituzione gratuita o al rimborso. Se la confezione arriva visibilmente danneggiata, <strong>firma con riserva</strong> al corriere. I rimborsi avvengono entro 14 giorni sullo stesso metodo di pagamento.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><div class="question"><span class="num">06</span>Posso ritirare l'ordine in negozio o spedirlo come regalo?</div><div class="faq-icon"></div></div>
+        <div class="faq-a">
+          <p>Certo. Scegli <strong>"Ritiro in sede"</strong> alla cassa per ritirare gratis in Via Stelvio 51, di norma in giornata. Puoi anche indicare un <strong>indirizzo di consegna diverso</strong> da quello di fatturazione, comodo per i regali: su richiesta inseriamo un biglietto e omettiamo il prezzo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NORMATIVA 18+ -->
+<section style="padding-top: 0;">
+  <div class="wrap-narrow">
+    <div class="age-banner reveal">
+      <div class="ab-seal">18+</div>
+      <div>
+        <h3>Vendita di alcolici · solo maggiorenni</h3>
+        <p>La vendita di vino e bevande alcoliche è riservata ai maggiorenni. Completando un ordine dichiari di avere <strong>almeno 18 anni</strong>; al primo accesso allo shop ti chiediamo di confermarlo. Il corriere può richiedere un documento alla consegna e rifiutare la merce a chi non è in grado di dimostrare la maggiore età. La vendita di alcolici ai minori di 18 anni è vietata dalla legge italiana. <strong>Bevi responsabilmente.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <span class="eyebrow"><span class="dot"></span>HAI ANCORA DUBBI?</span>
+  <h2 class="h1">Scrivici prima<br/>di ordinare,<br/><em>rispondiamo noi.</em></h2>
+  <p class="lede" style="margin: 0 auto;">Per consegne particolari, tempistiche o regali con data fissa, Peter ti risponde su WhatsApp dalle 10 alle 22.</p>
+  <div class="actions">
+    <a href="enoteca.html" class="btn btn-primary">Torna allo shop<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    <a href="faq.html" class="btn btn-ghost">Leggi le FAQ</a>
+    <a href="tel:+393394478342" class="btn btn-ghost">+39 339 447 8342</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img class="brand-logo" src="assets/img/logo-white.svg" alt="Peter Food Wine & Bar" />
+      <p>Enoteca con cucina, caffetteria e aperitivi. Via Stelvio 51, 23100 Sondrio (SO). Aperti da lunedì a domenica, riposo il mercoledì.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Naviga</h5>
+      <ul>
+        <li><a href="menu.html">Cucina</a></li>
+        <li><a href="omakase.html">Carta vini in sala</a></li>
+        <li><a href="chef.html">Peter</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="private-events.html">Eventi privati</a></li>
+        <li><a href="la-cantina.html">La Cantina</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Enoteca &amp; Shop</h5>
+      <ul>
+        <li><a href="enoteca.html">Enoteca online</a></li>
+        <li><a href="wine-club.html">Wine Club</a></li>
+        <li><a href="degustazioni.html">Degustazioni</a></li>
+        <li><a href="aziende.html">Aziende / B2B</a></li>
+        <li><a href="gift-card.html">Gift Card</a></li>
+        <li><a href="account.html">Area cliente</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Assistenza</h5>
+      <ul>
+        <li><a href="spedizioni.html">Spedizioni &amp; resi</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contatti</a></li>
+        <li><a href="carrello.html">Carrello</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Trovaci</h5>
+      <ul>
+        <li><p>Via Stelvio 51<br/>23100 Sondrio (SO)</p></li>
+        <li><a href="tel:+393394478342">+39 339 447 8342</a></li>
+        <li><a href="mailto:pietrosilvestri@gmail.com">pietrosilvestri@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Peter Food Wine &amp; Bar · Sondrio · Bevi responsabilmente · Vietata la vendita ai minori di 18 anni</span>
+    <div class="socials">
+      <a href="https://www.instagram.com/peterfoodwinebar/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/vineriaPeterr/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html" target="_blank" rel="noopener">Tripadvisor</a>
+    </div>
+    <span>P.IVA · Sondrio</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+<script src="assets/js/vini-data.js"></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>
