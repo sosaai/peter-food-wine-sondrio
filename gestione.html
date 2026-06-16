@@ -11,6 +11,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/gestione.css" />
+  <!-- SEO/social (auto) -->
+  <link rel="canonical" href="https://www.peterfoodwine.it/gestione.html" />
+  <meta property="og:url" content="https://www.peterfoodwine.it/gestione.html" />
+  <meta property="og:title" content="Gestionale · Peter Food Wine &amp; Bar" />
+  <meta property="og:description" content="Gestionale · Peter Food Wine &amp; Bar" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://www.peterfoodwine.it/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gestionale · Peter Food Wine &amp; Bar" />
+  <meta name="twitter:description" content="Gestionale · Peter Food Wine &amp; Bar" />
+  <meta name="twitter:image" content="https://www.peterfoodwine.it/assets/img/og-image.jpg" />
 </head>
 <body>
 
@@ -111,7 +124,7 @@
       </div>
       <div class="top-search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="top-search" type="search" placeholder="Cerca vino, cliente, ordine…" />
+        <input id="top-search" type="search" placeholder="Cerca vino, cliente, ordine…" aria-label="Cerca vino, cliente, ordine…">
       </div>
       <div class="notif-wrap">
         <button class="top-icon" id="bell" title="Notifiche">
@@ -198,7 +211,7 @@
         <div class="toolbar">
           <div class="search-mini grow">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="ord-search" type="search" placeholder="Cerca per cliente o numero ordine…" />
+            <input id="ord-search" type="search" placeholder="Cerca per cliente o numero ordine…" aria-label="Cerca per cliente o numero ordine…">
           </div>
           <div class="filter-chips" id="ord-filters">
             <button class="fchip active" data-f="all">Tutti</button>
@@ -223,7 +236,7 @@
         <div class="toolbar">
           <div class="search-mini grow">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="cat-search" type="search" placeholder="Cerca etichetta o cantina…" />
+            <input id="cat-search" type="search" placeholder="Cerca etichetta o cantina…" aria-label="Cerca etichetta o cantina…">
           </div>
           <div class="filter-chips" id="cat-filters">
             <button class="fchip active" data-f="all">Tutte</button>
@@ -264,7 +277,7 @@
         <div class="toolbar">
           <div class="search-mini grow">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="cli-search" type="search" placeholder="Cerca cliente, città, email…" />
+            <input id="cli-search" type="search" placeholder="Cerca cliente, città, email…" aria-label="Cerca cliente, città, email…">
           </div>
           <div class="filter-chips" id="cli-filters">
             <button class="fchip active" data-f="all">Tutti</button>
@@ -311,23 +324,23 @@
           <div class="panel">
             <div class="panel-head"><h3>Spedizioni &amp; sconti</h3></div>
             <div class="panel-body">
-              <div class="field"><label>Spedizione gratis sopra (€)</label><input type="number" value="80" /></div>
+              <div class="field"><label>Spedizione gratis sopra (€)</label><input type="number" value="80" aria-label="Spedizione gratis sopra (€)"></div>
               <div class="field-row">
-                <div class="field"><label>Costo spedizione (€)</label><input type="number" value="9" /></div>
-                <div class="field"><label>Sconto cartone (%)</label><input type="number" value="15" /></div>
+                <div class="field"><label>Costo spedizione (€)</label><input type="number" value="9" aria-label="Costo spedizione (€)"></div>
+                <div class="field"><label>Sconto cartone (%)</label><input type="number" value="15" aria-label="Sconto cartone (%)"></div>
               </div>
-              <div class="field"><label>Bottiglie per cartone</label><input type="number" value="6" /></div>
+              <div class="field"><label>Bottiglie per cartone</label><input type="number" value="6" aria-label="Bottiglie per cartone"></div>
               <button class="btn btn-primary" data-save>Salva impostazioni</button>
             </div>
           </div>
           <div class="panel">
             <div class="panel-head"><h3>Locale</h3></div>
             <div class="panel-body">
-              <div class="field"><label>Nome attività</label><input type="text" value="Peter Food Wine & Bar" /></div>
-              <div class="field"><label>Indirizzo</label><input type="text" value="Via Stelvio 51, 23100 Sondrio (SO)" /></div>
+              <div class="field"><label>Nome attività</label><input type="text" value="Peter Food Wine & Bar" aria-label="Nome attività"></div>
+              <div class="field"><label>Indirizzo</label><input type="text" value="Via Stelvio 51, 23100 Sondrio (SO)" aria-label="Indirizzo"></div>
               <div class="field-row">
-                <div class="field"><label>Telefono</label><input type="text" value="+39 339 447 8342" /></div>
-                <div class="field"><label>Giorno di riposo</label><input type="text" value="Mercoledì" /></div>
+                <div class="field"><label>Telefono</label><input type="text" value="+39 339 447 8342" aria-label="Telefono"></div>
+                <div class="field"><label>Giorno di riposo</label><input type="text" value="Mercoledì" aria-label="Giorno di riposo"></div>
               </div>
               <button class="btn btn-primary" data-save>Salva</button>
             </div>

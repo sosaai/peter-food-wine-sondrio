@@ -252,6 +252,20 @@
     .age-note { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--fg-muted); border: 1px solid var(--border-strong); padding: 8px 16px; border-radius: 100px; }
     .age-note .age-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 100px; background: var(--accent); color: #fff; font-weight: 500; letter-spacing: 0.04em; }
   </style>
+  <!-- SEO/social (auto) -->
+  <link rel="canonical" href="https://www.peterfoodwine.it/gift-card.html" />
+  <meta property="og:url" content="https://www.peterfoodwine.it/gift-card.html" />
+  <meta property="og:image" content="https://www.peterfoodwine.it/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Carte regalo &amp; box regalo — Peter Food Wine &amp; Bar · Sondrio" />
+  <meta name="twitter:description" content="Regala una bottiglia o un&#x27;esperienza da Peter Food Wine &amp; Bar. Gift card da 25, 50, 100 € o importo libero, e box regalo confezionati: Trio Valtellina, Bollicine &amp; Bresaola, Verticale di Sfursat. Validità 12 mesi, spendibili in enoteca, wine bar e degustazioni." />
+  <meta name="twitter:image" content="https://www.peterfoodwine.it/assets/img/og-image.jpg" />
+  <!-- Schema.org: dati verificati. Omessi finche non confermati da Peter: aggregateRating (n. recensioni), openingHours, priceRange. -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Peter Food Wine & Bar","url":"https://www.peterfoodwine.it/","image":"https://www.peterfoodwine.it/assets/img/og-image.jpg","logo":"https://www.peterfoodwine.it/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"Via Stelvio 51","postalCode":"23100","addressLocality":"Sondrio","addressRegion":"SO","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":46.1712,"longitude":9.8728},"telephone":"+393394478342","email":"pietrosilvestri@gmail.com","servesCuisine":["Italiana","Valtellinese","Enoteca"],"hasMenu":"https://www.peterfoodwine.it/menu.html","sameAs":["https://www.instagram.com/peterfoodwinebar/","https://www.facebook.com/vineriaPeterr/","https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html"]}
+  </script>
 </head>
 <body>
 
@@ -439,7 +453,7 @@
             </div>
           </div>
           <div class="form-row single" id="custom-wrap" style="display:none; margin-bottom: 18px;">
-            <div class="field"><label>Importo personalizzato (€)</label><input type="number" id="custom-amount" min="10" step="5" placeholder="Es. 200" /></div>
+            <div class="field"><label>Importo personalizzato (€)</label><input type="number" id="custom-amount" min="10" step="5" placeholder="Es. 200" aria-label="Importo personalizzato (€)"></div>
           </div>
 
           <div class="field" style="margin-bottom: 20px;">
@@ -452,15 +466,15 @@
           </div>
 
           <div class="form-row single">
-            <div class="field"><label>Messaggio (max 60 caratteri)</label><input type="text" id="gc-msg-input" maxlength="60" placeholder="Buona degustazione!" /></div>
+            <div class="field"><label>Messaggio (max 60 caratteri)</label><input type="text" id="gc-msg-input" maxlength="60" placeholder="Buona degustazione!" aria-label="Messaggio (max 60 caratteri)"></div>
           </div>
           <div class="form-row">
-            <div class="field"><label>Nome destinatario</label><input type="text" id="gc-to-input" placeholder="Es. Laura" /></div>
-            <div class="field"><label>Email destinatario</label><input type="email" name="email-dest" placeholder="laura@email.it" required /></div>
+            <div class="field"><label>Nome destinatario</label><input type="text" id="gc-to-input" placeholder="Es. Laura" aria-label="Nome destinatario"></div>
+            <div class="field"><label>Email destinatario</label><input type="email" name="email-dest" placeholder="laura@email.it" required aria-label="Email destinatario"></div>
           </div>
           <div class="form-row">
-            <div class="field"><label>Da parte di</label><input type="text" name="da" placeholder="Il tuo nome" required /></div>
-            <div class="field"><label>Data di invio</label><input type="date" name="data-invio" /></div>
+            <div class="field"><label>Da parte di</label><input type="text" name="da" placeholder="Il tuo nome" required aria-label="Da parte di"></div>
+            <div class="field"><label>Data di invio</label><input type="date" name="data-invio" aria-label="Data di invio"></div>
           </div>
 
           <div class="form-submit">
@@ -548,21 +562,21 @@
           </div>
         </div>
         <div class="form-row">
-          <div class="field"><label>Nome e cognome</label><input type="text" name="nome" placeholder="Il tuo nome" required /></div>
-          <div class="field"><label>Email</label><input type="email" name="email" placeholder="nome@email.it" required /></div>
+          <div class="field"><label>Nome e cognome</label><input type="text" name="nome" placeholder="Il tuo nome" required aria-label="Nome e cognome"></div>
+          <div class="field"><label>Email</label><input type="email" name="email" placeholder="nome@email.it" required aria-label="Email"></div>
         </div>
         <div class="form-row">
           <div class="field">
             <label>Ritiro o spedizione</label>
-            <select name="consegna">
+            <select name="consegna" aria-label="Ritiro o spedizione">
               <option>Ritiro in enoteca · Via Stelvio 51</option>
               <option>Spedizione in Italia</option>
             </select>
           </div>
-          <div class="field"><label>Telefono</label><input type="tel" name="telefono" placeholder="+39 ___ _______" /></div>
+          <div class="field"><label>Telefono</label><input type="tel" name="telefono" placeholder="+39 ___ _______" aria-label="Telefono"></div>
         </div>
         <div class="form-row single">
-          <div class="field"><label>Biglietto / note</label><textarea name="note" placeholder="Testo del biglietto, data in cui serve, indirizzo di spedizione..."></textarea></div>
+          <div class="field"><label>Biglietto / note</label><textarea name="note" placeholder="Testo del biglietto, data in cui serve, indirizzo di spedizione..." aria-label="Biglietto / note"></textarea></div>
         </div>
         <div class="form-submit">
           <button type="submit" class="btn btn-primary">Ordina il box<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>

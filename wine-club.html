@@ -176,6 +176,20 @@
     .age-note { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--fg-muted); border: 1px solid var(--border-strong); padding: 8px 16px; border-radius: 100px; }
     .age-note .age-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 100px; background: var(--accent); color: #fff; font-weight: 500; letter-spacing: 0.04em; }
   </style>
+  <!-- SEO/social (auto) -->
+  <link rel="canonical" href="https://www.peterfoodwine.it/wine-club.html" />
+  <meta property="og:url" content="https://www.peterfoodwine.it/wine-club.html" />
+  <meta property="og:image" content="https://www.peterfoodwine.it/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Club Cantina — l&#x27;abbonamento vini di Peter · Peter Food Wine &amp; Bar Sondrio" />
+  <meta name="twitter:description" content="Club Cantina di Peter Food Wine &amp; Bar: ogni mese le bottiglie selezionate da Peter Silvestri, sommelier AIS, a casa tua. Tre piani da 39 €/mese. Valtellina, Italia e bollicine, con schede di degustazione. Pausa e disdetta quando vuoi." />
+  <meta name="twitter:image" content="https://www.peterfoodwine.it/assets/img/og-image.jpg" />
+  <!-- Schema.org: dati verificati. Omessi finche non confermati da Peter: aggregateRating (n. recensioni), openingHours, priceRange. -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Peter Food Wine & Bar","url":"https://www.peterfoodwine.it/","image":"https://www.peterfoodwine.it/assets/img/og-image.jpg","logo":"https://www.peterfoodwine.it/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"Via Stelvio 51","postalCode":"23100","addressLocality":"Sondrio","addressRegion":"SO","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":46.1712,"longitude":9.8728},"telephone":"+393394478342","email":"pietrosilvestri@gmail.com","servesCuisine":["Italiana","Valtellinese","Enoteca"],"hasMenu":"https://www.peterfoodwine.it/menu.html","sameAs":["https://www.instagram.com/peterfoodwinebar/","https://www.facebook.com/vineriaPeterr/","https://www.tripadvisor.it/Restaurant_Review-g680959-d8846183-Reviews-Peter_Food_Wine_Bar-Sondrio_Province_of_Sondrio_Lombardy.html"]}
+  </script>
 </head>
 <body>
 
@@ -678,20 +692,20 @@
         </div>
 
         <div class="form-row">
-          <div class="field"><label>Nome</label><input type="text" name="nome" placeholder="Il tuo nome" required /></div>
-          <div class="field"><label>Cognome</label><input type="text" name="cognome" placeholder="Il tuo cognome" required /></div>
+          <div class="field"><label>Nome</label><input type="text" name="nome" placeholder="Il tuo nome" required aria-label="Nome"></div>
+          <div class="field"><label>Cognome</label><input type="text" name="cognome" placeholder="Il tuo cognome" required aria-label="Cognome"></div>
         </div>
         <div class="form-row">
-          <div class="field"><label>Email</label><input type="email" name="email" placeholder="nome@email.it" required /></div>
-          <div class="field"><label>Telefono</label><input type="tel" name="telefono" placeholder="+39 ___ _______" /></div>
+          <div class="field"><label>Email</label><input type="email" name="email" placeholder="nome@email.it" required aria-label="Email"></div>
+          <div class="field"><label>Telefono</label><input type="tel" name="telefono" placeholder="+39 ___ _______" aria-label="Telefono"></div>
         </div>
         <div class="form-row single">
-          <div class="field"><label>Indirizzo di spedizione</label><input type="text" name="indirizzo" placeholder="Via, numero civico, CAP, città" required /></div>
+          <div class="field"><label>Indirizzo di spedizione</label><input type="text" name="indirizzo" placeholder="Via, numero civico, CAP, città" required aria-label="Indirizzo di spedizione"></div>
         </div>
         <div class="form-row">
           <div class="field">
             <label>Preferenza vini</label>
-            <select name="preferenza">
+            <select name="preferenza" aria-label="Preferenza vini">
               <option>Carta bianca a Peter</option>
               <option>Più rossi</option>
               <option>Più bianchi & bollicine</option>
@@ -700,7 +714,7 @@
           </div>
           <div class="field">
             <label>Da quale mese</label>
-            <select name="mese">
+            <select name="mese" aria-label="Da quale mese">
               <option>Dal mese prossimo</option>
               <option>Tra due mesi</option>
               <option>Dopo conferma telefonica</option>
@@ -708,7 +722,7 @@
           </div>
         </div>
         <div class="form-row single">
-          <div class="field"><label>Note (regalo, allergeni, consegna)</label><textarea name="note" placeholder="Es. è un regalo per..., consegnare dopo le 17, niente vini solforati..."></textarea></div>
+          <div class="field"><label>Note (regalo, allergeni, consegna)</label><textarea name="note" placeholder="Es. è un regalo per..., consegnare dopo le 17, niente vini solforati..." aria-label="Note (regalo, allergeni, consegna)"></textarea></div>
         </div>
 
         <div class="form-submit">

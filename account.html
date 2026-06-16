@@ -262,6 +262,16 @@
     .dash-help .dh-txt .dh-s { font-size: 13.5px; color: var(--fg-muted); margin-top: 4px; }
     .dash-help .dh-cta { display: flex; gap: 10px; flex-wrap: wrap; }
   </style>
+  <!-- SEO/social (auto) -->
+  <link rel="canonical" href="https://www.peterfoodwine.it/account.html" />
+  <meta property="og:url" content="https://www.peterfoodwine.it/account.html" />
+  <meta property="og:image" content="https://www.peterfoodwine.it/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Il mio account — Ordini, Cantina e Wine Club · Peter Food Wine &amp; Bar Sondrio" />
+  <meta name="twitter:description" content="Area cliente di Peter Food Wine &amp; Bar: storico ordini, La mia Cantina con i vini salvati, stato dell&#x27;abbonamento Wine Club, dati personali e saldo gift card. Accedi o registrati allo shop dell&#x27;enoteca di Sondrio." />
+  <meta name="twitter:image" content="https://www.peterfoodwine.it/assets/img/og-image.jpg" />
 </head>
 <body>
 
@@ -373,8 +383,8 @@
 
         <!-- LOGIN -->
         <form class="auth-form active" id="form-login" novalidate>
-          <div class="field"><label>Email</label><input type="email" placeholder="nome@email.it" autocomplete="email" /></div>
-          <div class="field"><label>Password</label><input type="password" placeholder="••••••••" autocomplete="current-password" /></div>
+          <div class="field"><label>Email</label><input type="email" placeholder="nome@email.it" autocomplete="email" aria-label="Email"></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="••••••••" autocomplete="current-password" aria-label="Password"></div>
           <a href="#" class="forgot">Password dimenticata?</a>
           <button type="submit" class="btn btn-accent">Accedi<svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
           <div class="auth-or">oppure</div>
@@ -386,9 +396,9 @@
 
         <!-- REGISTER -->
         <form class="auth-form" id="form-register" novalidate>
-          <div class="field"><label>Nome e cognome</label><input type="text" placeholder="Mario Rossi" autocomplete="name" /></div>
-          <div class="field"><label>Email</label><input type="email" placeholder="nome@email.it" autocomplete="email" /></div>
-          <div class="field"><label>Password</label><input type="password" placeholder="Almeno 8 caratteri" autocomplete="new-password" /></div>
+          <div class="field"><label>Nome e cognome</label><input type="text" placeholder="Mario Rossi" autocomplete="name" aria-label="Nome e cognome"></div>
+          <div class="field"><label>Email</label><input type="email" placeholder="nome@email.it" autocomplete="email" aria-label="Email"></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="Almeno 8 caratteri" autocomplete="new-password" aria-label="Password"></div>
           <div class="field" style="flex-direction: row; align-items: flex-start; gap: 11px;">
             <input type="checkbox" id="reg-age" style="width: auto; margin-top: 4px;" />
             <label for="reg-age" style="text-transform: none; letter-spacing: 0; font-family: var(--font-sans); font-size: 12.5px; color: var(--fg-muted); line-height: 1.5;">Confermo di avere almeno 18 anni e accetto le condizioni. La vendita di alcolici ai minori di 18 anni è vietata dalla legge.</label>
@@ -624,22 +634,22 @@
             <form class="profile-form">
               <div class="form-section-label">Anagrafica</div>
               <div class="form-row">
-                <div class="field"><label>Nome</label><input type="text" value="Mario" /></div>
-                <div class="field"><label>Cognome</label><input type="text" value="Rossi" /></div>
+                <div class="field"><label>Nome</label><input type="text" value="Mario" aria-label="Nome"></div>
+                <div class="field"><label>Cognome</label><input type="text" value="Rossi" aria-label="Cognome"></div>
               </div>
               <div class="form-row">
-                <div class="field"><label>Email</label><input type="email" value="mario.rossi@email.it" /></div>
-                <div class="field"><label>Telefono</label><input type="tel" value="+39 333 12 34 567" /></div>
+                <div class="field"><label>Email</label><input type="email" value="mario.rossi@email.it" aria-label="Email"></div>
+                <div class="field"><label>Telefono</label><input type="tel" value="+39 333 12 34 567" aria-label="Telefono"></div>
               </div>
 
               <div class="form-section-label">Indirizzo di spedizione</div>
               <div class="form-row single">
-                <div class="field"><label>Indirizzo</label><input type="text" value="Via Roma 12" /></div>
+                <div class="field"><label>Indirizzo</label><input type="text" value="Via Roma 12" aria-label="Indirizzo"></div>
               </div>
               <div class="form-row triple">
-                <div class="field"><label>CAP</label><input type="text" value="23100" /></div>
-                <div class="field"><label>Città</label><input type="text" value="Sondrio" /></div>
-                <div class="field"><label>Provincia</label><input type="text" value="SO" /></div>
+                <div class="field"><label>CAP</label><input type="text" value="23100" aria-label="CAP"></div>
+                <div class="field"><label>Città</label><input type="text" value="Sondrio" aria-label="Città"></div>
+                <div class="field"><label>Provincia</label><input type="text" value="SO" aria-label="Provincia"></div>
               </div>
 
               <div class="form-section-label">Preferenze</div>
@@ -687,7 +697,7 @@
             <div style="margin-top: 30px;">
               <div class="form-section-label">Aggiungi una gift card</div>
               <div class="gift-redeem">
-                <input type="text" placeholder="Inserisci il codice (es. PW-GIFT-XXXX-XXXX)" />
+                <input type="text" placeholder="Inserisci il codice (es. PW-GIFT-XXXX-XXXX)" aria-label="Inserisci il codice (es. PW-GIFT-XXXX-XXXX)">
                 <button class="btn btn-ghost">Riscatta</button>
               </div>
             </div>

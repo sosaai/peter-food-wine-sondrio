@@ -13,7 +13,7 @@
   /* foreground */
   --fg: #f5ebd0;             /* avorio vino bianco */
   --fg-muted: #c4b08e;
-  --fg-dim: #7a6850;
+  --fg-dim: #8d7a5a;        /* schiarito per contrasto AA (≈4.8:1 su --bg) */
 
   /* accents */
   --accent: #a01916;         /* bordeaux del logo Peter */
